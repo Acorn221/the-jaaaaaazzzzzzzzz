@@ -1,5 +1,6 @@
 import { NO_NUMBER, ALSO_FITS, OTHER_MAKES, SERVICE, SHIMS, TOOL_SIZES, US_DIFFERS } from '../../data/extra'
 import { FIXINGS, type Fixing } from '../../data/fixings'
+import { pieceOf, type Piece } from '../../data/pieces'
 import { FIXING_NUMBERS, NUMBERS } from '../../data/numbers'
 import { TORQUES } from '../../data/torques'
 
@@ -32,6 +33,8 @@ export const toolOf = (f: Fixing) => pick(tools, f.id) ?? torqueOf(f)?.tool ?? '
 export const toolFor = (t: Torque) => t.tool || t.fixings.map(k => tools.get(k)).find(Boolean) || ''
 /** What a card without a number says. */
 const none = new Map(rows(NO_NUMBER).flatMap(([k, says]) => k.split(',').map(i => [i, says] as const)))
+/** Where a row of a card's numbers sits on the car. The first row is the card's own part unless the list says otherwise. */
+export const placeOfRow = (card: string, p: PartNumber): Piece | undefined => pieceOf(card, p.number) ?? (numbers.get(card)?.[0] === p ? { card } : undefined)
 export const noNumber = (id: string) => none.get(id) ?? 'No part number found. Ask a Honda dealer with your VIN.'
 export const usDiffers = new Map(rows(US_DIFFERS).map(([id, says]) => [id, says] as const))
 /** Shims to choose from by measuring, thin to thick. */

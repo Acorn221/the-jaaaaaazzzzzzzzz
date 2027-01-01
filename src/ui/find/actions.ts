@@ -1,5 +1,6 @@
 import { create } from 'zustand'
 import type { Fixing } from '../../data/fixings'
+import type { Piece } from '../../data/pieces'
 import { useArrived } from '../../perf/at'
 import { rig } from '../../scene/find/rig'
 import { shut, useUI, type Opening, type UI } from '../../store'
@@ -7,12 +8,17 @@ import { setMode } from '../controls'
 import type { Area } from './places'
 import { currentId, sideOf, TARGETS, type Target } from './targets'
 
+/** `box`: what to light, `name`: what its label says. */
+export interface Shown { card: string; number: string; name: string; piece: Piece }
 /** What the scene reports back: names of the parts in the way, and the fixing under the pointer or tapped. */
-export const useFound = create<{ blockers: string[]; late: boolean; hover: Fixing | null; pinned: Fixing | null; /** Marks on the car now */ marks: Fixing[]; /** The part the camera was taken to, until the person moves well away from it. */ there: string | null; /** The part that was last asked for by name, not tapped */ asked: string | null; /** The marks were switched on from a card, so they go when it closes. */ lent: boolean; /** Just these marks and no others, by id: set by the take-off mode */ only: string[] | null }>(() => ({ blockers: [], late: false, hover: null, pinned: null, marks: [], there: null, asked: null, lent: false, only: null }))
+export const useFound = create<{ blockers: string[]; late: boolean; hover: Fixing | null; pinned: Fixing | null; /** Marks on the car now */ marks: Fixing[]; /** The part the camera was taken to, until the person moves well away from it. */ there: string | null; /** The part that was last asked for by name, not tapped */ asked: string | null; /** The marks were switched on from a card, so they go when it closes. */ lent: boolean; /** Just these marks and no others, by id: set by the take-off mode */ only: string[] | null; /** The one piece of the picked part that a row of its part numbers asks for */ piece: Shown | null }>(() => ({ blockers: [], late: false, hover: null, pinned: null, marks: [], there: null, asked: null, lent: false, only: null, piece: null }))
 useUI.subscribe((u, was) => {
   if (!useFound.getState().lent) return
   if (!u.fixings) useFound.setState({ lent: false }); else if (!u.selected && was.selected) u.set({ fixings: false })
 })
+/** Lights one piece of the part on the card, and nothing else of it. Null goes back to the whole part. The view stays. */
+export function showPiece(p: Shown | null) { const was = useFound.getState().piece; if (p || was) useFound.setState({ piece: p, only: p?.piece.fix ?? (was?.piece.fix ? null : useFound.getState().only), pinned: null, hover: null }) }
+useUI.subscribe((u, was) => { if (u.selected !== was.selected || u.focus !== was.focus) showPiece(null) })
 /** The part's own marks on the car, from its card. */
 export function lendMarks(on: boolean) { const u = useUI.getState(); if (u.fixings === on) return; u.set({ fixings: on }); useFound.setState({ lent: on }) }
 
@@ -37,17 +43,26 @@ export function showMe(id: string, go = false) {
   if (useArrived.getState().at === 0) { later = useArrived.subscribe(s => { if (s.at > 0) { const u = useUI.getState(); later(); later = () => {}; if (currentId(u) === id) showMe(id, go) } }); return }
   if (go || useUI.getState().mode === 'drive') takeThere(id); else rig.want = { id, go: () => takeThere(id) }
 }
-/** Opens what covers a part and takes the camera there, once. */
-export function takeThere(id: string) {
+/** The door next to the piece, where the card itself would open the driver's. */
+function doorFor(open: Opening[], p?: Piece): Opening[] {
+  const c = p?.cut ?? (typeof p?.at === 'object' ? p.at : undefined), doors = open.filter(o => /^[FR][LR]$/.test(o)); if (!c || doors.length !== 1) return open
+  const z = c.map(b => (b[2] + b[5]) / 2), side = z.every(v => v > 0.15) ? 'R' : z.every(v => v < -0.15) ? 'L' : ''
+  return side ? open.map(o => (o === doors[0] ? (o[0] + side) as Opening : o)) : open
+}
+/** What `there` says after going to a piece. */
+export const spotOf = (p: Shown) => `${p.card}/${p.number}`
+/** Opens what covers a part and takes the camera there, once. `inside`: to the piece of it that is lit. */
+export function takeThere(id: string, inside = false) {
   const t = TARGETS.get(id); if (!t) return
+  const piece = inside ? useFound.getState().piece : null, by = (piece?.piece.card && TARGETS.get(piece.piece.card)) || t; if (!inside) showPiece(null)
   rig.want = null; if (useUI.getState().mode === 'drive') setMode('workshop')
   const u = useUI.getState(), { body, casing, explode, open, view, slice } = u
-  const need = doorsOf(t)
+  const need = doorFor(doorsOf(by), piece?.piece)
   // going on to another part without having looked round in between, "Go back" still leads to the view one had oneself
   const before = u.before && !rig.touched ? u.before : { cam: rig.snapshot(), off: rig.offset(), ui: { body, casing, explode, open, view, slice } }
-  useFound.setState({ pinned: null, hover: null, blockers: [], there: t.id, asked: t.id })
+  useFound.setState({ pinned: null, hover: null, blockers: [], there: piece ? spotOf(piece) : t.id, asked: t.id })
   u.set({
-    body: t.place.area === 'steel' ? 'frame' : 'solid', casing: 'solid', explode: 0, slice: null, open: { ...shut, ...Object.fromEntries(need.map(o => [o, true])) },
+    body: by.place.area === 'steel' ? 'frame' : 'solid', casing: 'solid', explode: 0, slice: null, open: { ...shut, ...Object.fromEntries(need.map(o => [o, true])) },
     selected: t.part, focus: focusOf(t), solo: 'auto', specs: false, hidden: u.hidden.filter(h => h !== t.part && h !== t.id), shot: u.shot + 1, before,
   })
 }
@@ -66,3 +81,4 @@ export function hidePart() {
 }
 export const showAll = () => useUI.getState().set({ hidden: [], solo: 'auto' })
 export const current = (u: UI) => { const id = currentId(u); return id ? TARGETS.get(id) ?? null : null }
+if (typeof window !== 'undefined') (window as any).__pieces = { showPiece, takeThere, choose }

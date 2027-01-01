@@ -2,14 +2,15 @@ import { Html } from '@react-three/drei'
 import { useFrame, useThree } from '@react-three/fiber'
 import { useEffect, useMemo, useRef } from 'react'
 import * as THREE from 'three'
+import { FIXINGS } from '../../data/fixings'
 import { useUI, type UI } from '../../store'
-import { current, useFound } from '../../ui/find/actions'
+import { current, useFound, type Shown } from '../../ui/find/actions'
 import type { Box } from '../../ui/find/places'
 import { useActs } from '../../ui/find/acts'
 import { TARGETS, type Target } from '../../ui/find/targets'
 import { Fixings } from './Fixings'
 import { poseFor } from './frame'
-import { boxOf, carMeshes, carRoot, find, hiddenMeshes, panelOf, partOf, seen, type Found } from './live'
+import { boxOf, join, carMeshes, carRoot, find, hiddenMeshes, panelOf, partOf, seen, type Found } from './live'
 import { drawn } from './pick'
 import { rig } from './rig'
 
@@ -118,12 +119,44 @@ class Sight {
   }
 }
 
+/** What is lit: the picked part, or the one piece of it that was asked for. */
+function seek(t: Target, root: THREE.Object3D, p: Shown | null): Found | null {
+  const w = p?.piece; if (!w) return find(t, root)
+  if (w.fix) { const f = find(t, root), at = FIXINGS.filter(x => w.fix!.includes(x.id)).map(x => x.at); return f && at.length ? { ...f, box: join(at.map(([x, y, z]): Box => [x - 0.01, y - 0.01, z - 0.01, x + 0.01, y + 0.01, z + 0.01])) } : f }
+  const card = w.card ?? (typeof w.at === 'string' ? w.at : undefined), cut = w.cut ?? (typeof w.at === 'object' ? w.at : undefined)
+  if (card) return find(TARGETS.get(card) ?? t, root)
+  return cut || w.names ? find(t, root, { id: `${p!.card}/${p!.number}`, names: w.names, cut, part: w.part }) : find(t, root)
+}
+/** Never so close that one cannot tell where on the car it is. */
+const roomy = (b: Box): Box => [0, 1, 2].reduce((o, k) => { const m = (b[k] as number + (b[k + 3] as number)) / 2, h = Math.max(0.07, ((b[k + 3] as number) - (b[k] as number)) / 2); o[k] = m - h; o[k + 3] = m + h; return o }, [...b] as number[]) as unknown as Box
+
+/** Rings of a fixed size round the lit piece, one on each side of the car if there are two: some pieces are small, or inside others. */
+function Rings({ found, root }: { found: () => Found | null; root: () => THREE.Object3D | null }) {
+  const pts = useRef<THREE.Points>(null!), [g, m] = useMemo(() => [new THREE.BufferGeometry().setAttribute('position', new THREE.Float32BufferAttribute(new Float32Array(6), 3)), new THREE.ShaderMaterial({ transparent: true, depthTest: false, depthWrite: false, uniforms: { size: { value: 44 } },
+    vertexShader: 'uniform float size; void main() { gl_Position = projectionMatrix * modelViewMatrix * vec4( position, 1.0 ); gl_PointSize = size; }',
+    fragmentShader: `void main() { float r = length( gl_PointCoord * 2.0 - 1.0 ), k = smoothstep( 0.98, 0.93, r ) * smoothstep( 0.68, 0.73, r ); if ( k < 0.02 ) discard; gl_FragColor = vec4( mix( vec3( 1.0 ), vec3( 1.0, 0.1, 0.014 ), smoothstep( 0.72, 0.76, r ) * smoothstep( 0.94, 0.9, r ) ), k );
+      #include <colorspace_fragment>
+    }` })] as const, [])
+  useEffect(() => () => { g.dispose(); m.dispose() }, [g, m])
+  useFrame(({ camera, size, viewport }) => {
+    const p = useFound.getState().piece, f = found(), r = root(), on = !!p && !p.piece.fix && !p.piece.card && typeof p.piece.at !== 'string' && !!f && !!r; pts.current.visible = on; if (!on) return
+    const boxes = (f.bits ?? f.meshes).map(x => boxOf(x, r)), mid = (b: Box) => (b[2] + b[5]) / 2, two = f.pair ? [boxes.filter(b => mid(b) > 0), boxes.filter(b => mid(b) <= 0)].filter(l => l.length) : [boxes], a = g.attributes.position as THREE.BufferAttribute; let n = 0
+    for (const l of two) {
+      const b = join(l), c = new THREE.Vector3((b[0] + b[3]) / 2, (b[1] + b[4]) / 2, mid(b)), far = c.clone().applyMatrix4(r.matrixWorld).distanceTo(camera.position), wide = Math.hypot(b[3] - b[0], b[4] - b[1], b[5] - b[2]) / far * camera.projectionMatrix.elements[5] * size.height / 2
+      if (wide < 60) a.setXYZ(n++, c.x, c.y, c.z) // a bigger one is seen without
+    }
+    g.setDrawRange(0, n); a.needsUpdate = true; m.uniforms.size.value = 44 * viewport.dpr
+  })
+  return <points ref={pts} geometry={g} material={m} frustumCulled={false} renderOrder={21} raycast={() => {}} visible={false} />
+}
+
 export function FindScene() {
   const { scene, camera, gl } = useThree(), setEvents = useThree(s => s.setEvents)
   const over = useRef<THREE.Group>(null!), tag = useRef<THREE.Group>(null!), wrap = useRef<THREE.Group>(null!)
   const S = useMemo(() => ({ painter: new Painter(), sight: new Sight(), root: null as THREE.Object3D | null, found: null as Found | null, id: null as string | null, dirty: true, n: 0, hid: new Map<string, Set<THREE.Mesh>>(), block: new Set<THREE.Object3D>(), eye: new THREE.Vector3(1e3, 0, 0), last: new THREE.Vector3(), still: 0, scanned: false, shot: 0, from: new THREE.Vector3(), far: 0,
     /** The flight that was asked for */ goal: null as { n: number; at: number; calm: number; eye: V3 | null; box: string } | null, /** Looks whether something can be seen from here */ peek: new Sight(), wait: 0, /** What was gone to: only for that things in the way are faded */ fade: null as string | null }), [])
-  const picked = useUI(u => { const t = current(u); return t && !t.id.startsWith('gb') && t.id !== 'body' ? t.name : null })
+  const piece = useFound(f => f.piece), part = useUI(u => { const t = current(u); return t && !t.id.startsWith('gb') && t.id !== 'body' ? t.name : null })
+  const picked = piece ? piece.name : part
   /** Once there, the label's holder stays and is only emptied: taking it away while React is drawing logs an error */
   const named = useRef(false); if (picked) named.current = true
 
@@ -140,27 +173,28 @@ export function FindScene() {
       if (u.shot !== was.shot) { S.fade = current(u)?.id ?? null; S.block = new Set(); S.scanned = false }
       if (u.selected !== was.selected || u.focus !== was.focus || u.solo !== was.solo || u.hidden !== was.hidden || u.body !== was.body || u.casing !== was.casing || u.open !== was.open) { S.dirty = true; S.scanned = false }
     })
-    return () => { stop(); acts(); S.painter.clear() }
+    const other = useFound.subscribe((f, was) => { if (f.piece !== was.piece) { S.found = null; S.dirty = true; S.scanned = false; S.sight.busy = false } })
+    return () => { stop(); acts(); other(); S.painter.clear() }
   }, [S, setEvents])
 
   /** Decides how every mesh is drawn. */
   const decide = (u: UI, t: Target | null, root: THREE.Object3D) => {
-    const want = new Map<THREE.Mesh, (was: Mat) => Mat>(), bits = S.found?.bits, own = new Set(bits ? [] : S.found?.meshes ?? []), kept = new Set(S.found?.meshes ?? []), bare = !!t && u.solo === 'auto' && !!useActs.getState().list[t.id]?.some(a => a.bare?.())
+    const want = new Map<THREE.Mesh, (was: Mat) => Mat>(), bits = S.found?.bits, own = new Set(bits ? [] : S.found?.meshes ?? []), kept = new Set(S.found?.meshes ?? []), one = useFound.getState().piece, bare = !!t && !one && u.solo === 'auto' && !!useActs.getState().list[t.id]?.some(a => a.bare?.())
     if (t && S.found && u.solo !== 'auto') for (const m of carMeshes(root)) {
       if (own.has(m)) continue
       const b = m.geometry.boundingSphere, big = (b?.radius ?? 1) * m.matrixWorld.getMaxScaleOnAxis() > 0.11
       want.set(m, () => (u.solo === 'ghost' && big && !m.userData.shade ? GHOST : NOTHING))
     }
     // what a small piece sits on stays, or nobody could tell where it is
-    else if (!bare) for (const o of S.block) if (!bits || partOf(o)?.userData.part !== t?.part) o.traverse(m => { if ((m as THREE.Mesh).isMesh && !kept.has(m as THREE.Mesh)) want.set(m as THREE.Mesh, () => GHOST) })
+    else if (!bare) for (const o of S.block) if (!bits || partOf(o)?.userData.part !== t?.part || (one && LARGE.has(t!.part))) o.traverse(m => { if ((m as THREE.Mesh).isMesh && !kept.has(m as THREE.Mesh)) want.set(m as THREE.Mesh, () => GHOST) })
     // what is mounted on a panel fades with it, or the number plate hangs in the air before the crash bar
     if (!bare && u.solo === 'auto') { const gone = new Set([...S.block].map(o => o.name).filter(Boolean)); if (gone.size) root.traverse(o => { if (gone.has(o.userData.on)) o.traverse(m => { if ((m as THREE.Mesh).isMesh && !kept.has(m as THREE.Mesh)) want.set(m as THREE.Mesh, () => GHOST) }) }) }
     for (const m of hiddenMeshes(u.hidden, TARGETS, root, S.hid)) want.set(m, () => NOTHING)
     // the whole bodyshell in orange would help nobody
-    if (t && !bare && t.id !== 'body' && !t.id.startsWith('gb')) for (const m of own) if (!m.userData.cap) want.set(m, litAny)
+    if (t && !bare && (one ? !one.piece.fix : t.id !== 'body' && !t.id.startsWith('gb'))) for (const m of own) if (!m.userData.cap) want.set(m, litAny)
     S.painter.paint(want)
     const gone = !!t && (u.hidden.includes(t.part) || u.hidden.includes(t.id)), shown = t && bits && !bare && !gone ? bits.filter(m => seen(m.userData.of)) : null
-    const g = over.current, list = shown ? [...shown, ...shown] : t && !bare && t.id !== 'body' ? [...own].filter(m => !(m as any).isInstancedMesh && seen(m)).slice(0, 90) : []
+    const g = over.current, list = shown ? [...shown, ...shown] : t && !bare && (one ? !one.piece.fix : t.id !== 'body') ? [...own].filter(m => !(m as any).isInstancedMesh && seen(m)).slice(0, 90) : []
     while (g.children.length > list.length) g.remove(g.children[g.children.length - 1])
     list.forEach((m, i) => {
       let o = g.children[i] as THREE.Mesh
@@ -177,7 +211,7 @@ export function FindScene() {
     const root = S.root; if (!root) return
     wrap.current.matrix.copy(root.matrixWorld); wrap.current.matrixWorldNeedsUpdate = true
     // parts are built in stages, so look again until it is there, and now and then for late pieces
-    if (t && (!S.found || S.n % 30 === 0 || S.goal)) { const f = find(t, root); if (f && (f.bits ?? f.meshes).length !== (S.found?.bits ?? S.found?.meshes ?? []).length) S.dirty = true; S.found = f
+    if (t && (!S.found || S.n % 30 === 0 || S.goal)) { const f = seek(t, root, useFound.getState().piece); if (f && (f.bits ?? f.meshes).length !== (S.found?.bits ?? S.found?.meshes ?? []).length) S.dirty = true; S.found = f
       if (useFound.getState().late === !!f) useFound.setState({ late: !f }) }
     if (S.dirty || (S.painter.size && S.n % 30 === 0)) { S.dirty = false; decide(u, t, root) }
     for (const o of over.current.children) { o.matrix.copy((o.userData.of as THREE.Mesh).matrixWorld); o.matrixWorldNeedsUpdate = true }
@@ -202,7 +236,7 @@ export function FindScene() {
     const g = S.goal
     if (g && (rig.touched || !t)) S.goal = null
     else if (g && t && ++g.n > 2) { // the card is laid out by now
-      const swings = !!S.found && !!panelOf(S.found.meshes[0]), b = swings ? S.found!.box : t.box ?? S.found?.box, key = b?.map(x => (x ?? 0).toFixed(3)).join() ?? ''
+      const one = useFound.getState().piece, swings = !!S.found && !!panelOf(S.found.meshes[0]), b = one ? S.found && roomy(S.found.box) : swings ? S.found!.box : t.box ?? S.found?.box, key = b?.map(x => (x ?? 0).toFixed(3)).join() ?? ''
       if (b && key !== g.box) {
         const first = !g.eye; if (!g.eye) { rig.measure(); g.eye = camera.position.clone().applyMatrix4(root.matrixWorld.clone().invert()).toArray() }
         const p = poseFor(b, t.place, g.eye), w = (q: V3) => new THREE.Vector3(...q).applyMatrix4(root.matrixWorld).toArray() as V3
@@ -216,7 +250,7 @@ export function FindScene() {
     if (camera.position.distanceTo(S.last) > 0.002) { S.last.copy(camera.position); S.still = now }
     // only for what was gone to: a part that was tapped can be seen already
     if (t && S.found && u.solo === 'auto' && t.id !== 'body' && S.fade === t.id) {
-      if (!S.sight.busy && now - S.still > 200 && !S.goal && !rig.flying() && (!S.scanned || S.eye.distanceTo(camera.position) > 0.06)) { S.scanned = true; S.eye.copy(camera.position); S.sight.start(camera.position, S.found.bits ?? S.found.meshes, S.found.box, root, carMeshes(root), t.place.plain, S.found.meshes) }
+      if (!S.sight.busy && now - S.still > 200 && !S.goal && !rig.flying() && (!S.scanned || S.eye.distanceTo(camera.position) > 0.06)) { S.scanned = true; S.eye.copy(camera.position); S.sight.start(camera.position, S.found.bits ?? S.found.meshes, S.found.box, root, carMeshes(root), t.place.plain && !useFound.getState().piece, S.found.meshes) }
       const got = S.sight.busy ? S.sight.step(7) : null
       if (got) {
         S.block = got; S.dirty = true
@@ -232,6 +266,7 @@ export function FindScene() {
       <group ref={wrap} matrixAutoUpdate={false}>
         <group ref={tag}>{named.current && <Html center zIndexRange={[5, 0]} style={{ pointerEvents: 'none' }}>{picked && <div className="tag" style={{ transform: 'translateY(-70%)' }}>{picked}</div>}</Html>}</group>
         <Fixings />
+        <Rings found={() => S.found} root={() => S.root} />
       </group>
     </>
   )
