@@ -64,7 +64,7 @@ export function Cut() {
     }
   }, [S, scene])
   useEffect(() => {
-    // every second picture of this scene is a reflection or a shadow: only the main one counts
+    // some pictures of this scene are shadows or the mirrors' views: only the main one counts
     const was = scene.onBeforeRender, mine: typeof was = (...a) => { was.apply(scene, a); if (a[2] === camera && !useCut.getState().ready) W.some(camera) }
     scene.onBeforeRender = mine; return () => { if (scene.onBeforeRender === mine) scene.onBeforeRender = was; useCut.setState({ ready: false }) }
   }, [W, scene, camera])

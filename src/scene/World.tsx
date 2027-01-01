@@ -1,4 +1,4 @@
-import { Environment, Lightformer, MeshReflectorMaterial } from '@react-three/drei'
+import { Environment, Lightformer } from '@react-three/drei'
 import { useFrame, useThree } from '@react-three/fiber'
 import { useEffect, useMemo, useRef } from 'react'
 import * as THREE from 'three'
@@ -83,16 +83,7 @@ function Studio({ size }: { size: number }) {
   )
 }
 
-function PolishedFloor({ mirror }: { mirror: boolean }) {
-  return (
-    <mesh rotation={[-Math.PI / 2, 0, 0]} receiveShadow>
-      <circleGeometry args={[45, 64]} />
-      {mirror
-        ? <MeshReflectorMaterial color="#b3bbc1" roughness={0.8} metalness={0} resolution={1024} blur={[420, 260]} mixBlur={1.6} mixStrength={0.6} mixContrast={1} mirror={0.5} depthScale={1} minDepthThreshold={0.85} maxDepthThreshold={1} />
-        : <meshStandardMaterial color="#8a9298" roughness={0.8} />}
-    </mesh>
-  )
-}
+const PlainFloor = () => <mesh rotation={[-Math.PI / 2, 0, 0]} receiveShadow><circleGeometry args={[45, 64]} /><meshStandardMaterial color="#8a9298" roughness={0.8} /></mesh>
 
 /** Workshop light from the floor, for looking at the underside: fades up in the chassis view, or when the camera drops below
  * the sills, and stays off on the road. The lamps are always mounted, since changing their number rebuilds every shader.
@@ -174,7 +165,7 @@ export function World() {
       {/* the road, at the height where the loaded tyres meet it */}
       <group position={[0, GROUND_Y, 0]}>{drive ? <CarPark night={night} /> : (
         <>
-          {DARK ? <StageFloor mirror={tier === 'high'} /> : <PolishedFloor mirror={tier === 'high'} />}
+          {DARK ? <StageFloor /> : <PlainFloor />}
           {tier === 'phone' ? whole && <SoftPatch /> : <Contact resolution={tier === 'low' ? 256 : 512} />}
         </>
       )}</group>

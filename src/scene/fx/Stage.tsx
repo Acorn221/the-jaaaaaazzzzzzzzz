@@ -5,7 +5,6 @@ import { useUI } from '../../store'
 import { useWiring } from '../../ui/wiring/state'
 import { LOOK as L } from './studio'
 import { useQuality, type Tier } from './quality'
-import { Mirror } from './Mirror'
 import { calm } from './surface'
 import { workLightOn } from './worklight'
 
@@ -82,19 +81,12 @@ function pool() {
   }
   const t = new THREE.DataTexture(d, n, n); t.colorSpace = THREE.SRGBColorSpace; t.magFilter = THREE.LinearFilter; t.minFilter = THREE.LinearMipmapLinearFilter; t.generateMipmaps = true; t.anisotropy = 8; t.needsUpdate = true; return t
 }
-/** The mirrored floor of the high level comes out darker than a plain one: this brings the plain one down to it, so that a change of level
-    does not show. From the brightness of both in pictures of the same view. */
+/** How bright the floor is. It mirrors nothing: that drew the whole car a second time for every frame, and was slow. */
 const PLAIN = 0.79
-const MIRROR = { resolution: 1024, blur: L.blur as [number, number], mixBlur: 1.2, mixStrength: L.mirror, mixContrast: 1, mirror: 0.35, depthScale: 1.1, minDepthThreshold: 0.4, maxDepthThreshold: 1.25 }
-export function StageFloor({ mirror }: { mirror: boolean }) {
-  const map = useMemo(pool, []), mesh = useRef<THREE.Mesh>(null!); useEffect(() => () => map.dispose(), [map])
-  useFrame(() => { const m = mesh.current.material as THREE.MeshStandardMaterial; m.color.lerpColors(WHITE, DIM, calm.value).multiplyScalar(mirror ? 1 : PLAIN); m.emissive.copy(CALM).multiplyScalar(calm.value * 0.88) })
-  return (
-    <mesh ref={mesh} rotation={[-Math.PI / 2, 0, 0]} renderOrder={-5} receiveShadow><planeGeometry args={[SPAN, SPAN]} />
-      {mirror ? <Mirror floor={mesh} look={MIRROR} map={map} roughness={L.rough} />
-        : <meshStandardMaterial map={map} transparent roughness={L.rough} />}
-    </mesh>
-  )
+export function StageFloor() {
+  const map = useMemo(pool, []), mat = useRef<THREE.MeshStandardMaterial>(null!); useEffect(() => () => map.dispose(), [map])
+  useFrame(() => { mat.current.color.lerpColors(WHITE, DIM, calm.value).multiplyScalar(PLAIN); mat.current.emissive.copy(CALM).multiplyScalar(calm.value * 0.88) })
+  return <mesh rotation={[-Math.PI / 2, 0, 0]} renderOrder={-5} receiveShadow><planeGeometry args={[SPAN, SPAN]} /><meshStandardMaterial ref={mat} map={map} transparent roughness={L.rough} /></mesh>
 }
 /** For people who ask their device for less movement: the light changes, but does not fade. */
 const STILL = typeof matchMedia !== 'undefined' && matchMedia('(prefers-reduced-motion: reduce)').matches
