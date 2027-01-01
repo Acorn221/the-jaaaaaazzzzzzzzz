@@ -1,0 +1,259 @@
+--- a/src/perf/batcher.ts
++++ b/src/perf/batcher.ts
+@@ -39,6 +39,8 @@
+ /** Pixels a coarser copy may stray by, and the radius in pixels under which a part is left out. */
+ const LIMITS: Record<Tier | 'phone', [number, number]> = { phone: [0.9, 2.8], high: [0.35, 0.35], medium: [0.5, 0.5], low: [0.7, 0.7] }
+ const STRAY = [0, ...ERRORS]
++/** Seconds to wait before the copy thread's file is asked for again. */
++const PAUSES = [2, 4, 8, 16, 32, 60, 60, 60]
+ const viewport = new THREE.Vector4()
+ 
+ function aim(gl: THREE.WebGLRenderer, camera: THREE.Camera, main: boolean, shadow: boolean) {
+@@ -123,6 +125,10 @@
+     const v = this.verts - m.unusedVertexCount + verts, x = this.idx - m.unusedIndexCount + idx
+     if (v > this.verts || x > this.idx) { if (v > this.verts) this.verts = Math.ceil(v * (1 + grow)); if (x > this.idx) this.idx = Math.ceil(x * (1 + grow)); m.setGeometrySize(this.verts, this.idx) }
+   }
++  /** Corners and indices kept free, and how many are in use. */
++  get spare() { const m = this.mesh; return [m.unusedVertexCount, m.unusedIndexCount, this.verts - m.unusedVertexCount, this.idx - m.unusedIndexCount] as const }
++  /** Gives back the spare room. The arrays go to the card once more. */
++  fit() { const [, , v, x] = this.spare; this.verts = v; this.idx = x; this.mesh.setGeometrySize(v, x); this.watch() }
+ }
+ 
+ const version = (g: THREE.BufferGeometry) => (g.attributes.position as THREE.BufferAttribute).version
+@@ -164,7 +170,7 @@
+   private frame = 0; private quiet = 0; private open = 0; private lid = 0; private hide: Set<string> | null = null
+   private worker: Worker | null = null; private waiting = new Map<number, [Bucket, THREE.BufferGeometry, Geom]>(); private jobs = 0
+   private wanted: [Bucket, THREE.BufferGeometry, Geom][] = []
+-  /** Coarse copies wait for this, so that making them does not slow down loading. */
++  /** Coarse copies wait for this, so that making them does not slow down loading. A phone starts them as soon as the outside is up: drawing everything in full costs it more. */
+   loaded = false
+   private ready: [Bucket, THREE.BufferGeometry, Geom, LodResult][] = []
+   /** Largest thing that cast a shadow and moved since the shadow map was drawn. */
+@@ -173,15 +179,16 @@
+ 
+   constructor(private scene: THREE.Scene) {
+     this.group.name = 'batches'; this.group.matrixAutoUpdate = false; scene.add(this.group)
++    globalThis.addEventListener?.('online', this.online)
+   }
+   set full(on: boolean) { full = on; this.moved = Infinity }
+-  get stats() { return { queued: this.queue.size, sealed: [...this.buckets.values()].filter(b => b.sealed).length, meshes: this.items.size, batches: this.buckets.size, pending: this.queue.size + this.wanted.length + this.waiting.size + this.ready.length } }
++  get stats() { return { queued: this.queue.size, sealed: [...this.buckets.values()].filter(b => b.sealed).length, meshes: this.items.size, batches: this.buckets.size, pending: this.queue.size + (this.again === Infinity ? 0 : this.wanted.length) + this.waiting.size + this.ready.length } }
+ 
+   /** Lists batches for tuning: material, flags, parts, triangles at each level. */
+   report() { return [...this.buckets].map(([k, b]) => [k.split('|').slice(1).join('|'), b.mat.type, '#' + ((b.mat as any).color?.getHexString() ?? ''), b.items.size, [0, 1, 2, 3].map(l => [...b.items].reduce((t, i) => t + (b.mesh.getGeometryRangeAt(i.geom.ids[Math.min(l, i.geom.ids.length - 1)])?.count ?? 0) / 3, 0) | 0)]) }
+ 
+   dispose() {
+-    this.worker?.terminate(); this.scene.remove(this.group)
++    this.worker?.terminate(); this.scene.remove(this.group); globalThis.removeEventListener?.('online', this.online)
+     for (const i of this.items.values()) i.mesh.layers.set(0)
+     for (const o of this.shut) o.layers.set(0)
+     for (const m of this.queue) m.layers.set(0)
+@@ -204,11 +211,30 @@
+       if (i.shown) { i.shown = false; if (i.mesh.castShadow) this.moved = Math.max(this.moved, i.r) }
+       if (this.frame - i.seen > 200) { let o: THREE.Object3D | null = i.mesh; while (o && o !== this.scene) o = o.parent; if (!o) this.release(i); else i.seen = this.frame - 1 }
+     }
+-    if (next && this.loaded) for (let k = 0; k < 8 && this.wanted.length; k++) this.order(...this.wanted.pop()!)
++    if (next && (this.loaded || (thinned && this.gentle))) {
++      if (thinned && this.unsorted) this.rank()
++      for (let k = 0; k < 8 && this.wanted.length && performance.now() >= this.again; k++) this.order(...this.wanted.pop()!)
++    }
+     if (next && this.ready.length) this.refine()
+     if (next && this.worker) { this.lazy = this.waiting.size || this.wanted.length ? 0 : this.lazy + 1; if (this.lazy > 240) { this.worker.terminate(); this.worker = null; this.lazy = 0 } }
+   }
+ 
++  private unsorted = false
++  /** Puts the batches whose copies save the most triangles for the work they take at the end of the list, where the next is taken from. A batch is
++      refined once all its copies are back, so its shapes stay together. */
++  private rank() {
++    this.unsorted = false
++    const work = new Map<Bucket, number>(), worth = new Map<Bucket, number>()
++    for (const [b, , g] of this.wanted) work.set(b, (work.get(b) ?? 0) + g.tris)
++    for (const [b, w] of work) {
++      const f = b.mat as THREE.MeshPhysicalMaterial, shiny = f.isMeshStandardMaterial && (f.roughness < 0.45 || f.clearcoat > 0); let t = 0
++      // large glossy parts of the ready-made phone shapes stay as they are in the picture, and gain in the shadow only
++      for (const i of b.items) if (i.shown && i.geom.ids.length < 2 && i.geom.tris >= 150) t += i.geom.tris * (+!(CHECKED && shiny && i.r > 0.25) + +i.mesh.castShadow)
++      worth.set(b, t / Math.max(1, w))
++    }
++    const at = new Map([...worth].sort((x, y) => x[1] - y[1]).map(([b], k) => [b, k]))
++    this.wanted.sort((x, y) => at.get(x[0])! - at.get(y[0])!)
++  }
+   /** Looking down on the closed car from outside. High quality shows the underside in the polished floor, so nothing goes there. */
+   private outside() {
+     if (!this.camera || useQuality.getState().tier === 'high') return false
+@@ -239,11 +265,15 @@
+   private bare: THREE.Object3D[] = []
+   /** Drops the page's copy of finished batches. */
+   private tidy() {
+-    const busy = new Set([...this.waiting.values(), ...this.wanted, ...this.ready].map(w => w[0]))
++    const busy = new Set([...this.waiting.values(), ...this.wanted, ...this.ready].map(w => w[0])); let moved = 0
+     for (const [key, b] of this.buckets) if (!busy.has(b)) {
+       // every part has left it, for good or for another material: an empty batch is still gone through each frame, and keeps its memory. While parts
+       // are queued, an empty one may be new and waiting for its shader.
+-      if (!b.items.size) { if (!this.queue.size) { b.mesh.removeFromParent(); b.mesh.dispose(); this.buckets.delete(key) } } else if (!b.sealed) b.seal()
++      if (!b.items.size) { if (!this.queue.size) { b.mesh.removeFromParent(); b.mesh.dispose(); this.buckets.delete(key) } } else if (!b.sealed) {
++        // on a phone the room left while parts were arriving is given back first, a few batches at a time
++        const [v, x, used, idx] = b.spare
++        if (!thinned || (v <= used * 0.05 && x <= idx * 0.05)) b.seal(); else if (!moved || moved + used < 60000) { moved += used; b.fit() }
++      }
+     }
+   }
+   private begun = new Set<string>()
+@@ -342,7 +372,7 @@
+         if (!geom) {
+           if (!g.boundingSphere) g.computeBoundingSphere()
+           geom = { ids: [b.mesh.addGeometry(this.trim(g, b.names))], version: version(g), center: g.boundingSphere!.center, radius: g.boundingSphere!.radius, tris: (g.index?.count ?? sizeOf(g)[0]) / 3 }
+-          b.geoms.set(g, geom); this.wanted.push([b, g, geom])
++          b.geoms.set(g, geom); this.wanted.push([b, g, geom]); this.unsorted = true
+         }
+         const i: Item = { mesh: m, geo: g, mat: m.material as THREE.Material, bucket: b, id: b.mesh.addInstance(geom.ids[0]), geom, seen: this.frame, shown: true, swapped: 0, world: new Float64Array(m.matrixWorld.elements) /* as exact as the original, or nothing ever counts as still */, c: new THREE.Vector3(), r: 0 }
+         this.items.set(m, i); b.items.add(i); m.layers.set(BATCHED); this.place(i)
+@@ -384,13 +414,22 @@
+   }
+ 
+   private broken = false; private lazy = 0
++  /** Failed tries to fetch the thread's file, and when the next may start. After the last pause it waits until the browser is online again. */
++  private tries = 0; private again = 0
++  private online = () => { if (this.again) { this.tries = 0; this.again = 0 } }
+   /** The thread that makes coarse copies. It is stopped once it has had nothing to do for a while, and started again when it is needed. */
+   private thread() {
+-    if (this.worker || this.broken) return this.worker
++    if (this.worker || this.broken || performance.now() < this.again) return this.worker
+     try {
+       const w = this.worker = new Worker(new URL('./lod.worker.ts', import.meta.url), { type: 'module' })
+-      w.onmessage = (e: MessageEvent<LodResult>) => { const q = this.waiting.get(e.data.id); this.waiting.delete(e.data.id); if (q) this.ready.push([...q, e.data]) }
+-      w.onerror = () => { this.broken = true; this.worker = null; this.waiting.clear() } // full detail everywhere
++      w.onmessage = (e: MessageEvent<LodResult>) => { this.tries = this.again = 0; const q = this.waiting.get(e.data.id); this.waiting.delete(e.data.id); if (q) this.ready.push([...q, e.data]) }
++      w.onerror = e => {
++        this.worker = null
++        if (e.message) { this.broken = true; this.waiting.clear(); return } // a fault in its code: full detail everywhere
++        // its file did not arrive: what was asked for goes back in the list
++        this.again = this.tries < PAUSES.length ? performance.now() + PAUSES[this.tries++] * 1000 : Infinity
++        this.wanted.push(...this.waiting.values()); this.waiting.clear(); this.unsorted = true
++      }
+     } catch { this.broken = true }
+     return this.worker
+   }
+@@ -400,7 +439,7 @@
+     if (!(p.array instanceof Float32Array) || p.itemSize !== 3 || p.normalized || (n && !(n.array instanceof Float32Array))) return
+     const i = g.index ? new Uint32Array(g.index.array) : Uint32Array.from({ length: p.count }, (_, k) => k)
+     const job: LodJob = { id: ++this.jobs, p: p.array.slice(0, p.count * 3), n: n ? (n.array as Float32Array).slice(0, p.count * 3) : null, i }
+-    const w = this.thread(); if (!w) return
++    const w = this.thread(); if (!w) { if (!this.broken) this.wanted.push([b, g, geom]); return }
+     this.waiting.set(job.id, [b, g, geom])
+     w.postMessage(job, [job.p.buffer, job.i.buffer, ...(job.n ? [job.n.buffer] : [])] as Transferable[])
+   }
+@@ -411,7 +450,7 @@
+     const mine = this.ready.filter(r => r[0] === b); this.ready = this.ready.filter(r => r[0] !== b)
+     let v = 0, x = 0
+     for (const [, , , r] of mine) for (const l of r.levels) if (l) { v += l.from.length; x += l.i.length }
+-    if (v) b.room(0, v, x)
++    if (v) b.room(0, v, x, thinned && this.gentle ? 0.6 : 0)
+     for (const [, g, geom, r] of mine) for (const l of r.levels) {
+       if (!l) { geom.ids.push(geom.ids[geom.ids.length - 1]); continue }
+       const c = new THREE.BufferGeometry(), from = l.from
+--- /dev/null
++++ b/src/perf/copies.test.ts
+@@ -0,0 +1,103 @@
++import * as THREE from 'three'
++import { afterEach, expect, test, vi } from 'vitest'
++import type { LodJob, LodResult } from './lod'
++
++/* When and in what order the simpler copies are made. The thread that makes them is a stand-in here, so that a copy comes back exactly when a test says so. */
++const jobs: LodJob[] = []
++let answer: (r: LodResult) => void = () => {}, fail: (e: { message?: string }) => void = () => {}
++class Thread {
++  onmessage: ((e: { data: LodResult }) => void) | null = null
++  onerror: ((e: { message?: string }) => void) | null = null
++  constructor() { answer = r => this.onmessage?.({ data: r }); fail = e => this.onerror?.(e) }
++  postMessage(j: LodJob) { jobs.push(j) }
++  terminate() {}
++}
++afterEach(() => { vi.doUnmock('../scene/fx/quality'); vi.resetModules(); vi.unstubAllGlobals(); vi.restoreAllMocks(); jobs.length = 0 })
++
++const gl = { shadowMap: { needsUpdate: true }, getCurrentViewport: (v: THREE.Vector4) => v.set(0, 0, 800, 600) } as unknown as THREE.WebGLRenderer
++async function page(thinned: boolean) {
++  vi.resetModules(); vi.stubGlobal('Worker', Thread)
++  vi.doMock('../scene/fx/quality', async real => ({ ...await real<object>(), thinned }))
++  const { Batcher, BATCHED } = await import('./batcher'), scene = new THREE.Scene(), cam = new THREE.PerspectiveCamera(), x = new Batcher(scene); x.camera = cam
++  const draw = (n = 1) => { for (let k = 0; k < n; k++) { x.after(); scene.updateMatrixWorld(); x.sync(true); x.before(gl, cam); x.after() } }
++  /** `n` meshes that share one shape and a material of their own, so a batch of their own. */
++  const add = (sides: number, n = 1, mat = new THREE.MeshStandardMaterial(), shadow = false) => { const g = new THREE.SphereGeometry(1, sides, 16); return Array.from({ length: n }, () => { const m = new THREE.Mesh(g, mat); m.castShadow = shadow; scene.add(m); return m }) }
++  /** The outside of the car is up and parts are still arriving. */
++  const arriving = () => { x.gentle = true; draw() }
++  return { x, scene, draw, add, arriving, BATCHED }
++}
++/** Which shapes were asked for, by the number of sides they were made with. */
++const asked = () => jobs.map(j => j.p.length / 3 / 17 - 1)
++/** Sends a copy back with only the first `n` triangles. */
++const reply = (j: LodJob, n = 10) => { const i = j.i.slice(0, n * 3), from = [...new Set(i)]; answer({ id: j.id, levels: [{ i: i.map(k => from.indexOf(k)), from: Uint32Array.from(from) }, null, null] as LodResult['levels'] }) }
++const levels = (x: { report(): unknown[][] }) => x.report().map(b => (b[4] as number[]).slice(0, 2))
++
++test('on a phone the copies start as soon as the outside is up, those that save most first', async () => {
++  const { x, add, draw, arriving } = await page(true)
++  add(20, 3); add(22, 1, undefined, true); add(24) // drawn three times; once and in the shadow; once
++  draw(3); expect(jobs.length).toBe(0) // the outside is not up yet
++  arriving(); expect(x.loaded).toBe(false); expect(asked()).toEqual([20, 22, 24])
++})
++test('anywhere else they wait until everything has loaded, and keep their old order', async () => {
++  const { x, add, draw, arriving } = await page(false)
++  add(20, 3); add(22, 1, undefined, true); add(24); draw()
++  arriving(); draw(5); expect(jobs.length).toBe(0)
++  x.gentle = false; x.loaded = true; draw(); expect(asked()).toEqual([24, 22, 20])
++})
++test('parts that arrive later are put in order as well', async () => {
++  const { x, add, draw, arriving } = await page(true)
++  add(20); draw(); arriving(); expect(asked()).toEqual([20])
++  x.gentle = false; add(26, 4); add(28); draw(); arriving(); expect(asked()).toEqual([20, 26, 28])
++})
++test('the shapes of one batch are asked for together and used once all are back', async () => {
++  const { x, add, draw, arriving } = await page(true), one = new THREE.MeshStandardMaterial()
++  add(20, 1, one); add(30, 2); add(22, 1, one); draw(); arriving(); expect(asked()[0]).toBe(30); expect(asked().slice(1).sort()).toEqual([20, 22])
++  const mine = jobs.slice(1), whole = levels(x).find(l => l[0] === 600 + 660)!
++  reply(mine[0]); draw(3); expect(levels(x)).toContainEqual([whole[0], whole[0]])
++  reply(mine[1]); draw(3); expect(levels(x)).toContainEqual([whole[0], 20])
++})
++test('a part that disappears while its copy is being made leaves nothing behind', async () => {
++  const { x, scene, add, draw, arriving } = await page(true), [m] = add(20); add(24)
++  draw(); arriving(); scene.remove(m); draw(220); expect(x.stats.meshes).toBe(1); expect(m.layers.mask).toBe(1)
++  for (const j of jobs) reply(j)
++  draw(5); expect(x.stats.pending).toBe(0)
++  x.gentle = false; x.loaded = true; draw(40); expect(x.stats.batches).toBe(1)
++  scene.add(m); draw(2); expect(x.shown(m)).toBe(true) // and it can come back
++})
++test('a part given another shape meanwhile does not get the copy of the old one', async () => {
++  const { x, add, draw, arriving, BATCHED } = await page(true), [m] = add(20); draw(); arriving(); const old = jobs[0]
++  m.geometry = new THREE.SphereGeometry(1, 32, 16); x.gentle = false; draw(3); x.gentle = true; draw(); expect(asked()).toEqual([20, 32])
++  const full = m.geometry.index!.count / 3
++  reply(old); draw(3); expect(x.shown(m)).toBe(true); expect(m.layers.mask).toBe(1 << BATCHED); expect(levels(x)).toEqual([[full, full]])
++  reply(jobs[1], 12); draw(3); expect(levels(x)).toEqual([[full, 12]])
++})
++test('a part whose corners are rewritten meanwhile goes on drawing itself', async () => {
++  const { x, add, draw, arriving } = await page(true), [m] = add(20); draw(); arriving()
++  m.geometry.attributes.position.setX(0, 3); m.geometry.attributes.position.needsUpdate = true; draw(); expect(x.shown(m)).toBe(false); expect(m.layers.mask).toBe(1)
++  reply(jobs[0]); draw(5); expect(x.shown(m)).toBe(false); expect(m.layers.mask).toBe(1); expect(x.stats.pending).toBe(0)
++})
++test('when the file of the copy thread is lost with the signal, it is asked for again after a pause, and nothing is forgotten', async () => {
++  let now = 1000; vi.spyOn(performance, 'now').mockImplementation(() => now)
++  const { x, add, draw, arriving } = await page(true); add(20, 2); add(24); draw(); arriving(); expect(asked()).toEqual([20, 24])
++  fail({}); draw(5); expect(jobs.length).toBe(2); expect(x.stats.pending).toBe(2) // no storm of requests
++  now += 2100; draw(); expect(asked()).toEqual([20, 24, 20, 24])
++  for (const j of jobs.slice(2)) reply(j)
++  draw(5); expect(x.stats.pending).toBe(0); expect(levels(x).map(l => l[1])).toEqual([20, 10])
++})
++test('after many failed tries it rests until the browser is online again', async () => {
++  let now = 1000; vi.spyOn(performance, 'now').mockImplementation(() => now); const heard: Record<string, () => void> = {}; vi.stubGlobal('addEventListener', (k: string, f: () => void) => { heard[k] = f })
++  const { x, add, draw, arriving } = await page(true); add(20); draw(); arriving(); let n = 0
++  for (; n < 30; n++) { const was = jobs.length; fail({}); now += 61000; draw(); if (jobs.length === was) break }
++  expect(n).toBe(8); expect(x.stats.pending).toBe(0) // the page counts as settled, in full detail
++  heard.online(); draw(); expect(jobs.length).toBe(10); reply(jobs[9]); draw(5); expect(levels(x)[0][1]).toBe(10)
++})
++test('a fault in the code of the copy thread is not tried again', async () => {
++  let now = 1000; vi.spyOn(performance, 'now').mockImplementation(() => now)
++  const { x, add, draw, arriving } = await page(true); add(20); draw(); arriving(); fail({ message: 'x is not defined' }); now += 1e6; draw(5); expect(jobs.length).toBe(1); expect(x.stats.pending).toBe(0)
++})
++test('the spare room is given back on a phone once everything is in', async () => {
++  const { x, add, draw, arriving } = await page(true), one = new THREE.MeshStandardMaterial(); add(20, 1, one); add(22, 1, one); draw(); arriving()
++  for (const j of jobs) reply(j)
++  draw(3); const b = [...(x as unknown as { buckets: Map<string, { spare: readonly number[]; mesh: THREE.BatchedMesh }> }).buckets.values()][0], was = levels(x)
++  expect(b.spare[0]).toBeGreaterThan(0); x.gentle = false; x.loaded = true; draw(45); expect(b.spare.slice(0, 2)).toEqual([0, 0]); expect(levels(x)).toEqual(was)
++})

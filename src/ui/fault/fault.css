@@ -1,0 +1,35 @@
+.fault h2{margin:0}
+.fault .answer{font-size:22px;font-weight:650;line-height:1.2;margin:8px 0 2px;display:flex;flex-wrap:wrap;gap:4px 10px;align-items:center}
+.fault .answer .mark{font-weight:400}
+.fault>p{margin-top:6px}
+.fault .big{font-size:16px;font-weight:600}
+.fault .count{color:var(--soft);font-size:13px}
+.fault .boxmap{display:block;width:100%;margin-top:8px;cursor:pointer;touch-action:manipulation}
+.boxmap .edge{fill:#23272b}
+.boxmap rect{fill:#e8edf3;stroke:#23272b;stroke-width:.4}
+.boxmap .relay rect{fill:#8b96a3}
+.boxmap .empty rect{fill:#4a525b}
+.boxmap .on rect{fill:#ff5a1f;stroke:#fff;stroke-width:1.2}
+.boxmap text{font:600 5px "Segoe UI",system-ui,sans-serif;fill:#17202b;text-anchor:middle;dominant-baseline:central;pointer-events:none}
+.boxmap.small{height:112px}
+.boxmap.small rect{fill:#8b96a3}
+.boxmap.small .empty rect{fill:#4a525b}
+.boxmap.small .on rect{fill:#ff5a1f}
+.boxmap .big path{stroke:#ff5a1f;stroke-width:2}
+.boxmap .big circle{fill:#ff5a1f;stroke:#fff;stroke-width:1.2}
+.boxmap .big text{font-size:13px;fill:#17202b}
+.fault .numbers{display:grid;grid-template-columns:repeat(auto-fill,minmax(44px,1fr));gap:6px;margin-top:8px}
+.fault .numbers .btn{padding:0;min-width:0}
+.fault .list .btn{width:100%;text-align:left;margin-top:6px;height:auto;min-height:44px;padding:8px 12px;white-space:normal}
+.fault .list small{display:block;color:var(--soft)}
+.fault .nav{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px;position:sticky;bottom:-14px;background:var(--panel);padding:8px 0}
+.fault .nav .btn{flex:1}
+.fault .nav .main{flex:2}
+.fault .nav .btn{padding:0 8px}
+.fault ul{margin:6px 0 0;padding-left:18px}
+.fault li+li{margin-top:4px}
+.fault details{margin-top:12px}
+.fault summary{cursor:pointer;min-height:32px}
+@media (max-width:900px) and (orientation:portrait){.fault.part{max-height:56dvh;overflow:auto;padding:10px 12px}.fault .nav{bottom:-10px}}
+.hud:has(.fault) .trail{display:none}
+.fault .mark.garage{display:inline-block;margin-top:4px;color:#a3121f;font-size:12.5px;font-weight:600}

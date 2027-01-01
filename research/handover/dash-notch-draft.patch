@@ -1,0 +1,34 @@
+--- a/src/scene/interior/dash/surround.ts
++++ b/src/scene/interior/dash/surround.ts
+@@ -94,10 +94,10 @@
+   return [p[0] + n[0] * h, p[1] + n[1] * h, z]
+ }
+ /** Half opening for the steering column. */
+-const COLUMN = 0.863
++const COLUMN = LOW, NOTCH = 0.0775 // EST: 2 to 3 mm round the column's cover, whose size is DRAWING; the opening runs up to the foot of the dials
+ function half(side: -1 | 1) {
+   const outer = side < 0 ? LEFT : RIGHT, cols = 34, steps = (a: number, b: number, n: number, f = (u: number) => u) => Array.from({ length: n + 1 }, (_, i) => lerp(a, b, f(i / n)))
+-  const inner = { column: (s: number) => DRIVER_Z + side * lerp(0.066, 0.058, ss(COLUMN - 0.012, COLUMN, s)), middle: () => DRIVER_Z, dials: (s: number) => DRIVER_Z + side * opening(s)[side < 0 ? 0 : 1] }
++  const inner = { column: (s: number) => DRIVER_Z + side * NOTCH, middle: () => DRIVER_Z, dials: (s: number) => DRIVER_Z + side * opening(s)[side < 0 ? 0 : 1] }
+   /* Rows of one band, between the outline and an inner edge. Bands meet along the top of the column notch and the foot of the dials.
+      Normals come from the surface itself, so the uneven mesh around the openings does not show. */
+   const band = (rows: number[], edge: (s: number) => number, back: number, first: boolean, last: boolean, split: number) => {
+@@ -115,7 +115,7 @@
+         for (let j = 0; j < 84; j++) put(lerp(a, 0.118, lerp(j / 84, 1 - Math.cos((j / 84) * Math.PI * 0.5), 0.2)), sink)
+         for (let j = 0; j <= 26; j++) put(lerp(0.118, m, (j / 26) ** (1 + 0.5 * ss(0.155, 0.23, m))), sink)
+       } else for (let j = 0; j <= cols; j++) { const t = j / cols; put(lerp(a, m, lerp(t, (1 - Math.cos(t * Math.PI)) / 2, 0.8)), sink) }
+-      if (split > 0) for (let j = 1; j <= 5; j++) put(lerp(m, DRIVER_Z + side * (s < COLUMN ? Math.abs(b - DRIVER_Z) : 0.058), j / 5), sink)
++      if (split > 0) for (let j = 1; j <= 5; j++) put(lerp(m, DRIVER_Z + side * (s < COLUMN ? Math.abs(b - DRIVER_Z) : NOTCH), j / 5), sink)
+       if (split > 1) for (let j = 1; j <= 6; j++) put(lerp(DRIVER_Z + side * 0.058, DRIVER_Z, j / 6), sink)
+       put(b, s > 1.1 ? Math.max(sink, back) : sink + back); return v
+     }
+@@ -123,8 +123,7 @@
+     const g = grid(out, side > 0); g.setAttribute('normal', new THREE.Float32BufferAttribute(N, 3)); return g
+   }
+   return merge([
+-    band([...steps(0.762, 0.78, 9, u => 1 - Math.cos((u * Math.PI) / 2)), ...steps(0.784, 0.835, side < 0 ? 14 : 8), ...steps(0.841, COLUMN, 4)], inner.column, 0.012, true, false, 1),
+-    band(steps(COLUMN, LOW, 7), inner.middle, 0, false, false, 2),
++    band([...steps(0.762, 0.78, 9, u => 1 - Math.cos((u * Math.PI) / 2)), ...steps(0.784, 0.835, side < 0 ? 14 : 8), ...steps(0.841, COLUMN, 9)], inner.column, 0.012, true, false, 1),
+     band([...steps(LOW, 0.91, 12, u => u * u), ...steps(0.914, 1.0, 30), ...steps(1.004, 1.12, 24), ...steps(1.123, END, 11, u => Math.sin((u * Math.PI) / 2))], inner.dials, 0.012, false, true, 0),
+   ])
+ }

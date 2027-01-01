@@ -1,0 +1,27 @@
+/* Take a part off: read in daylight, pressed with gloves. Builds on ui/rebuild/rebuild.css. */
+.take{color:#000}
+.take small,.take .note,.take .phase{color:#333d49}
+.take .take-top{display:flex;align-items:center;gap:8px;padding:6px 8px 6px 16px;border-bottom:1px solid var(--line)}
+.take .take-top h2{flex:1}
+.take .big{min-height:56px;border:2px solid #56636f}
+.take .go{border-color:var(--blue)}
+.take .say{font-size:23px;line-height:1.3;font-weight:650;margin:4px 0 8px}
+.take .seek{width:100%;height:56px;padding:0 14px;font-size:19px;border:2px solid #000;border-radius:var(--r);background:#fff;margin-bottom:10px}
+.take .line{display:flex;width:100%;align-items:center;margin-top:8px;text-align:left}
+.take .two-sides{flex-wrap:wrap;gap:4px 8px}
+.take .two-sides span{flex:1 0 100%;font-weight:650}
+.take .two-sides .big,.take .pick-one .big{flex:1;padding:0 6px;font-size:16px}
+.take .pick-one{display:flex;gap:8px;margin:0 0 8px}
+.take .pick-one .big[aria-pressed=true]{background:#000;border-color:#000}
+.take .facts li{padding:7px 0;border-top:1px solid var(--line)}
+.take .fixrow{display:flex;gap:12px;padding:9px 0;border-top:1px solid var(--line)}
+.take .fixrow.on{background:#ffe9df}
+.take .fixrow .fix{flex:none;width:28px;height:28px}
+.take .fixrow .plug{flex:none;width:24px;height:24px;margin:2px;border:3px solid #000;border-radius:4px;background:linear-gradient(#000 0 0) center/4px 12px no-repeat}
+.take .fixrow .how{font-size:16px;color:#000}
+.take .refuse{margin:10px 0;padding:10px 12px;border:2px solid var(--red);border-radius:var(--r);background:#fff}
+.take .no{padding:8px 0;border-top:1px solid var(--line)}
+.paper{position:fixed;right:0;bottom:0;width:1px;height:1px;border:0;opacity:0}
+@media (max-width:900px){.take.step:not(.tall){height:50dvh}.take .sq{display:block}.take .say{font-size:21px}.take .take-top{padding:2px 6px 2px 14px}.take .take-top .big{min-height:48px}}
+.take .phase span:last-child{white-space:nowrap}
+.take .est{padding:1px 7px;border:2px dashed #333d49;border-radius:4px;font-size:14px;color:#000}

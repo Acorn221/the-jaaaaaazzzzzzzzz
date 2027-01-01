@@ -1,0 +1,10 @@
+--- a/data/fixings/boot.ts	2026-12-31 23:15:03.189267087 +0000
++++ b/data/fixings/boot.ts	2026-12-31 23:15:03.190267082 +0000
+@@ -46,6 +46,6 @@
+     ['gate-handle-1', [-1.7836, 0.955, -0.07], [1, 0, 0]], ['gate-handle-2', [-1.7836, 0.955, 0.005], [1, 0, 0]]]),
+   ...set('screw', 'Tailgate catch on the body, screw', 'body', { tool: 'Phillips screwdriver', torque: '22 N·m (8 x 1.25 mm)', how: 'Mark where the catch sits first: it sets how the tailgate shuts.', level: 'estimated', note: 'Honda workshop manual (2002 to 2005). Position estimated.' }, [
+     ['lid-striker-1', [-1.78, 0.607, -0.022], [0, 1, 0]], ['lid-striker-2', [-1.78, 0.607, 0.022], [0, 1, 0]]]),
+-  ...set('nut', 'Tailgate hinge, nut on the body', 'tailgate', { torque: '22 N·m (8 x 1.25 mm)', how: 'Take off the trims round the rear windows and pull the rear of the roof lining down gently: it creases easily. Two people: the tailgate is heavy and the gas struts push it. Support it before you loosen anything, and do one hinge at a time. Mark where the hinge sits.', level: 'estimated', note: 'Honda workshop manual (2002 to 2005). Position estimated.' }, [
++  ...set('nut', 'Tailgate hinge, nut on the body', 'tailgate', { torque: '22 N·m (8 x 1.25 mm)', how: 'Take off the trims round the rear windows and pull the rear of the roof lining down gently: it creases easily. If a child seat anchor sits on the same studs, take off its 2 nuts and the anchor first. Two people: the tailgate is heavy and the gas struts push it. Support it before you loosen anything, and do one hinge at a time. Mark where the hinge sits.', level: 'estimated', note: 'Honda workshop manual (2002 to 2005). Position estimated.' }, [
+     ['lid-hinge-nut-1-R', [-1.456, 1.4081, 0.279], [0, -1, 0]], ['lid-hinge-nut-2-R', [-1.456, 1.4081, 0.311], [0, -1, 0]], ['lid-hinge-nut-1-L', [-1.456, 1.4081, -0.279], [0, -1, 0]], ['lid-hinge-nut-2-L', [-1.456, 1.4081, -0.311], [0, -1, 0]]]),
+ ]

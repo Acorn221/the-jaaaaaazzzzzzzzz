@@ -1,0 +1,132 @@
+--- a/src/data/takeoff/index.ts
++++ b/src/data/takeoff/index.ts
+@@ -43,5 +43,5 @@
+ /** Doors and lids that are open at a step, and what is off the car before it: worked out from the way off, so both directions agree. */
+ export function stateAt(id: string, key: string) {
+   const all = route(id, 'on').reverse(), i = all.findIndex(s => s.key === key), before = all.slice(0, i), open = all.slice(0, i + 1).flatMap(s => s.open ?? [])
+-  return { open: [...new Set(open)], off: before.flatMap(s => s.off ?? []), glove: [...before].reverse().find(s => s.glove !== undefined)?.glove ?? 0 }
++  return { open: [...new Set(open)], off: before.flatMap(s => s.off ?? []), glass: [...all.slice(0, i + 1)].reverse().find(s => s.glass !== undefined)?.glass ?? 0, glove: [...before].reverse().find(s => s.glove !== undefined)?.glove ?? 0 }
+ }
+--- a/src/data/takeoff/list.ts
++++ b/src/data/takeoff/list.ts
+@@ -1,2 +1,2 @@
+ /** Cards in the finder that have a way off, and where it starts. This is all that is loaded with the page; takeoff.test.ts keeps it in step with parts.ts. */
+-export const HAS_WAY: Record<string, string> = { frontBumper: 'frontBumper', headlamps: 'headlamp-R', rearBumper: 'rearBumper', tailLamps: 'tailLamp-R', battery: 'battery', gloveInner: 'gloveInner', hvFilter: 'pollenFilter', cowlCover: 'cowlCover', wiperMotor: 'wiperMotor', coils: 'coils', doorTrim: 'doorTrim-R', mirrors: 'mirror-R' }
++export const HAS_WAY: Record<string, string> = { frontBumper: 'frontBumper', headlamps: 'headlamp-R', rearBumper: 'rearBumper', tailLamps: 'tailLamp-R', battery: 'battery', gloveInner: 'gloveInner', hvFilter: 'pollenFilter', cowlCover: 'cowlCover', wiperMotor: 'wiperMotor', coils: 'coils', windowRegulator: 'regulator-R', doorTrim: 'doorTrim-R', mirrors: 'mirror-R' }
+--- a/src/data/takeoff/parts.ts
++++ b/src/data/takeoff/parts.ts
+@@ -12,7 +12,7 @@
+   bumperF: man('Front Bumper Removal/Installation'), bumperR: man('Rear Bumper Removal/Installation'), head: man('Headlight Replacement'), tail: man('Taillight Replacement'),
+   hood: man('Hood Opener Cable Replacement'), handle: man('Tailgate Handle Replacement; Tailgate Latch Replacement; Tailgate Lock Cylinder Replacement'), leads: man('Starter Replacement, the steps for the battery leads'),
+   wiper: man('Windshield Wiper Motor Replacement'), cowl: man('Cowl Covers Replacement'), coil: man('Ignition Coil Removal/Installation'),
+-  door: man('Front Door Panel Removal/Installation'),
++  door: man('Front Door Panel Removal/Installation'), window: man('Front Door Glass and Regulator Replacement'),
+   mirror: { name: 'Owners on two forums', page: 'fitfreak.net 53436, clubjazz.org 13950', car: 'US cars with the same body, and a UK 2009 Jazz, the next model' },
+   mirrorList: { name: 'US Honda parts list, 2008', car: 'US car with the same body' },
+   srs: man('Front Passenger\'s Airbag Replacement'),
+@@ -211,7 +211,32 @@
+   id: 'lead', name: 'Negative battery lead', why: 'airbag parts are near', card: 'battery', helper: true, first: ['ready'], holds: [], keep: [], buy: [], check: [], unknown: battery.unknown,
+   steps: [battery.steps[0], MINUS_WAIT],
+ }
+-export const TAKE: TakePart[] = [...headlamp, frontBumper, ...tailLamp, rearBumper, battery, gloveInner, pollenFilter, ...doorTrim, ...mirror, cowlCover, wiperMotor, coils]
++/* The glass has to come part of the way down first, and that needs power: the step puts the battery lead back on for the moment, as for trying a headlight. No airbag plug is apart then. */
++const regulator = SIDES.map(([s, side, who]): TakePart => {
++  const m = s === 'R' ? 1 : -1, ride = s === 'R' ? 'FR' as const : 'FL' as const, box = (a: [number, number, number, number, number, number]): [number, number, number, number, number, number] => (s === 'R' ? a : [a[0], a[1], -a[5], a[3], a[4], -a[2]])
++  const from: V3 = [-0.25, 0.15, -m], works = box([0.05, 0.45, 0.62, 0.65, 0.96, 0.78])
++  return {
++    id: 'regulator-' + s, name: `Front window regulator, ${side} (${who} side)`, card: 'windowRegulator', pair: 'Front window regulator', side, num: [`Front, ${side}`], first: ['doorTrim-' + s], holds: ['windowRegulator'],
++    leave: Object.fromEntries(FIXINGS.filter(f => f.holds === 'windowRegulator' && f.id.endsWith('-' + s) && !/^(front-window|glass-front)-/.test(f.id)).map(f => [f.id, 'the rear door, or the guide of the glass, which stays'])),
++    steps: [
++      { id: 'sheet', text: 'Peel the plastic sheet off the door as far as you need.', fit: 'Press the plastic sheet back down all round, or water gets in.', ride, off: [{ of: 'windowRegulator', panel: ride, whole: 'door-film' }, { of: 'windowRegulator', panel: ride, whole: 'door-glue' }], out: [0, 0, -m], from, look: works, fov: 45, level: 'sourced', sources: ['window'] },
++      { id: 'lower', text: 'Plug the window switch in and fit the negative battery lead for the moment. Lower the glass until both its bolts show in the openings of the door.', fit: 'With the power on for the moment, run the glass up and down. It must run freely and close evenly. If not, move it on its bolts.', ride, glass: 0.65, from, look: works, fov: 45, level: 'estimated', sources: ['window', 'practice'], warnings: ['Keep fingers out of the door while the glass moves.'] },
++      { id: 'dead', text: 'Take the key out and the battery lead off again. Wait 3 minutes, then unplug the switch.', fit: 'Plug the window switch in and fit the negative battery lead for the moment.', ride, from, look: works, fov: 45, level: 'estimated', sources: ['practice'] },
++      { id: 'glass-bolts', text: 'Have a helper hold the glass. Undo its 2 bolts.', fit: 'Have a helper hold the glass, and fit its 2 bolts.', ride, fix: both(['glass-front-1', 'glass-front-2'], s), quiet: true, hands: 2, from, look: works, fov: 45, level: 'derived', sources: ['window'], warnings: ['The glass drops into the door if nobody holds it.'] },
++      { id: 'glass', text: 'Pull the glass up and out through the window slot.', fit: 'Lower the glass into the door through the window slot.', ride, off: [{ of: 'windowRegulator', panel: ride, whole: 'door-glass' }], out: [0, 1, 0], hands: 2, tools: ['Gloves'], from, look: box([-0.2, 0.5, 0.5, 0.75, 1.75, 0.8]), fov: 45, level: 'sourced', sources: ['window'] },
++      { id: 'plug', text: 'Unplug the window motor and free its wiring clip from the door.', fit: 'Clip the wiring to the door and plug the window motor in.', ride, plugs: ['Window motor'], from, look: works, fov: 45, level: 'sourced', sources: ['window'] },
++      { id: 'loosen', text: 'Loosen 4 bolts but leave them in: 3 round the motor and the rear one at the top of the rail.', fit: 'Tighten the 4 bolts: 3 round the motor and the rear one at the top of the rail.', ride, fix: both(['front-window-1', 'front-window-5', 'front-window-6', 'front-window-7'], s), quiet: true, from, look: works, fov: 45, level: 'derived', sources: ['window'] },
++      { id: 'bolts', text: 'Hold the regulator. Take out 3 bolts: the front one at the top of the rail and the 2 at its foot.', fit: 'Fit 3 bolts: the front one at the top of the rail and the 2 at its foot.', ride, fix: both(['front-window-2', 'front-window-3', 'front-window-4'], s), quiet: true, from, look: works, fov: 45, level: 'derived', sources: ['window'] },
++      { id: 'off', text: 'Unhook the regulator and bring it out through the opening in the door, with its motor.', fit: 'Grease the sliding parts of the regulator. Then bring it into the door with its motor and hook its 4 bolts in.', ride, off: [{ of: 'windowRegulator', panel: ride, names: ['door-rail', 'door-motor', 'door-cables'] }, { of: 'windowRegulator', panel: ride, whole: 'door-carrier' }], out: [0, 0, -m], from, look: works, fov: 45, level: 'sourced', sources: ['window'] },
++    ],
++    keep: ['5 bolts that come out, in two kinds: 2 of the glass, 3 of the regulator', 'The glass, if yours is broken too'],
++    buy: [`Left and right differ. This is the ${side} one, on the ${who} side.`, 'Turn the motor on 12 V if the yard can. Look for frayed cable and broken plastic guides.'],
++    check: ['The glass runs all the way up and down without catching.', 'The plastic sheet is stuck down all round.'],
++    unknown: ['How to teach the driver\'s window its one-touch closing again.', 'How to reach the bolts of the glass if the motor is dead and the window is shut.'],
++    flat: 'The glass cannot be lowered. Choose a car with that window part of the way down, or bring a jump pack.',
++  }
++})
++export const TAKE: TakePart[] = [...headlamp, frontBumper, ...tailLamp, rearBumper, battery, gloveInner, pollenFilter, ...doorTrim, ...mirror, cowlCover, wiperMotor, coils, ...regulator]
+ /** Written, but not shown yet: on their way out they still touch something. Move each to TAKE, and its card to list.ts, once the check in scene/takeoff finds nothing. */
+ export const LATER: TakePart[] = []
+ /** Work that comes first, and is not in the list of parts */
+--- a/src/data/takeoff/types.ts
++++ b/src/data/takeoff/types.ts
+@@ -19,6 +19,7 @@
+   /** how wide the view is, degrees */ fov?: number
+   /** work on an open door: `look`, `from`, `out` and the marks are given for the shut door and swing with it */ ride?: Door
+   /** doors and lids open from this step on */ open?: Opening[]
++  /** how far the window of the door in `ride` is down from this step on: 0 shut, 1 open */ glass?: number
+   /** how far the glovebox is taken apart once this step is done */ glove?: 0 | 1 | 2 | 3 | 4
+   /** besides those the fixings name */ tools?: string[]
+   hands?: 2; under?: true
+--- a/src/data/takeoff/takeoff.test.ts
++++ b/src/data/takeoff/takeoff.test.ts
+@@ -50,7 +50,7 @@
+ })
+ it('keeps doors open and parts off in both directions', () => {
+   const s = stateAt('headlamp-R', 'headlamp-R/off'); expect(s.open).toEqual(['bonnet']); expect(s.off.map(o => o.of)).toEqual(['frontBumper', 'headlamps'])
+-  expect(stateAt('frontBumper', 'frontBumper/bonnet')).toEqual({ open: ['bonnet'], off: [], glove: 0 })
++  expect(stateAt('frontBumper', 'frontBumper/bonnet')).toEqual({ open: ['bonnet'], off: [], glass: 0, glove: 0 })
+   expect(stateAt('pollenFilter', 'pollenFilter/tray-out').glove).toBe(2)
+ })
+ it('gives no steps for dangerous work', () => {
+--- a/src/scene/body/doors/Door.tsx
++++ b/src/scene/body/doors/Door.tsx
+@@ -48,7 +48,7 @@
+       <mesh name="door-film" geometry={t.film} material={D.film} renderOrder={1} /><mesh name="door-glue" geometry={t.glue} material={M.rubber} />
+       <Part id="doorLatch"><mesh name="door-latch" geometry={g.latch} material={M.steel} /><mesh name="door-claw" geometry={g.claw} material={M.dark} /><mesh name="door-rods" geometry={g.rods} material={D.zinc} /></Part>
+       <Part id="impactBeam"><mesh name="door-beam" geometry={g.beam} material={D.zinc} /></Part>
+-      <Part id="windowRegulator"><mesh name="door-rail" geometry={g.rail} material={D.zinc} /><mesh name="door-rail" geometry={p.guides} material={D.zinc} /><mesh name="door-motor" geometry={g.motor} material={M.blackPart} /><mesh name="door-actuator" geometry={g.actuator} material={M.blackPart} /><mesh name="door-cables" geometry={g.cables} material={M.rubber} /></Part>
++      <Part id="windowRegulator"><mesh name="door-rail" geometry={g.rail} material={D.zinc} /><mesh name="door-guides" geometry={p.guides} material={D.zinc} /><mesh name="door-motor" geometry={g.motor} material={M.blackPart} /><mesh name="door-actuator" geometry={g.actuator} material={M.blackPart} /><mesh name="door-cables" geometry={g.cables} material={M.rubber} /></Part>
+     </>
+   )
+ }
+--- a/src/scene/takeoff/TakeOff.tsx
++++ b/src/scene/takeoff/TakeOff.tsx
+@@ -5,6 +5,7 @@
+ import { shut, useUI, type Opening } from '../../store'
+ import { useFound } from '../../ui/find/actions'
+ import type { Box } from '../../ui/find/places'
++import { windows } from '../body/doors/windows'
+ import { useWiring } from '../../ui/wiring/state'
+ import { currentId, TARGETS } from '../../ui/find/targets'
+ import { HAS_WAY } from '../../data/takeoff/list'
+@@ -63,6 +64,7 @@
+   useEffect(() => {
+     const { body, casing, explode, fixings, view, solo, open, hidden } = useUI.getState(), glove = useGlove.getState().step
+     const mine = () => useUI.getState().set({ body: 'solid', casing: 'solid', explode: 0, fixings: false, view: 'car', selected: null, focus: null, solo: 'auto', specs: false, before: null, hidden: [], open: shut })
++    const panes = { ...windows.want }
+     mine(); useWiring.setState({ on: false, picked: null }); let left = false
+     const stop = useUI.subscribe((u, was) => {
+       if (u.viewTick !== was.viewTick || u.mode !== was.mode || u.shot !== was.shot) { left = true; closeTake(); return }
+@@ -72,7 +74,7 @@
+       if (useTake.getState().page === 'pick') { if (HAS_WAY[card]) openJob(HAS_WAY[card]); else useTake.setState({ hit: card }) }
+     })
+     return () => {
+-      stop(); S.painter.clear(); useFound.setState({ only: null, pinned: null, hover: null }); useGlove.getState().go(glove)
++      stop(); S.painter.clear(); useFound.setState({ only: null, pinned: null, hover: null }); useGlove.getState().go(glove); Object.assign(windows.want, panes)
+       if (left) useUI.getState().set({ fixings }); else { useUI.getState().set({ body, casing, explode, fixings, view, solo, open, hidden })}
+     }
+   }, [S])
+@@ -84,10 +86,11 @@
+     if (fresh || u.again !== S.again) { S.t = 0; S.again = u.again }
+     if (fresh) {
+       S.key = key; S.count = -1; S.way = u.way; if (stop) { S.fly = performance.now(); rig.touched = false }
+-      const now = u.id && u.page !== 'pick' ? stateAt(u.id, stop?.key ?? all[0].key) : { open: [] as Opening[], glove: 0 }
++      const now = u.id && u.page !== 'pick' ? stateAt(u.id, stop?.key ?? all[0].key) : { open: [] as Opening[], glass: 0, glove: 0 }
+       // the job page shows the finished sight: the part in question, with what covers it open
+       const open = u.page === 'job' ? stateAt(u.id!, last.key).open : now.open
+       useUI.getState().set({ open: { ...shut, ...Object.fromEntries(open.map(o => [o, true])) } })
++      { const g = (stop ?? all.find(x => x.ride))?.ride; for (const d of ['FR', 'FL'] as const) windows.set(d, stop && g === d ? now.glass : 0) }
+       useGlove.getState().go((stop ? (u.way === 'off' ? stop.glove ?? now.glove : now.glove) : u.page === 'job' && all.some(s => s.glove) ? 1 : 0) as GloveStep)
+       useFound.setState({ only: stop?.fix ?? [], pinned: null, hover: null })
+      

@@ -1,0 +1,127 @@
+--- a/src/scene/chassis/geo.ts
++++ b/src/scene/chassis/geo.ts
+@@ -76,7 +76,7 @@
+ /** The same profile with its bends rounded. */
+ const roundAt = (x: number) => { let y = floorAt(x); for (const { x: c, d, w } of BENDS) if (Math.abs(x - c) < w) y += (d * (w - Math.abs(x - c)) ** 2) / (4 * w); return y }
+ /** Opening in the toe board for the steering shaft: half its size, and where the shaft crosses. From BOARD in rack/layout.ts; the grommet there covers it. */
+-const SHAFT_HOLE = { z: 0.2534, half: 0.026, t: 0.1836 }
++const SHAFT_HOLE = { z: 0.2465, half: 0.026, t: 0.1836 }
+ /** Linear table, x falling. */
+ const table = (t: [number, number][]) => (x: number) => { if (x >= t[0][0]) return t[0][1]; for (let i = 1; i < t.length; i++) { const [a, u] = t[i - 1], [b, v] = t[i]; if (x >= b) return v + ((u - v) * (x - b)) / (a - b) } return t[t.length - 1][1] }
+ /** Floor over the tank, metres above the base line. CHART: HUMP is the drawing's middle contour, SPINE its top one, read to about 5 mm. EST: which part of the width each belongs to. */
+--- a/src/scene/chassis/Underbody.tsx
++++ b/src/scene/chassis/Underbody.tsx
+@@ -4,6 +4,7 @@
+ import { M } from '../mats'
+ import { Part } from '../Part'
+ import { bundle, ROW, below, fuelClimb } from './Pipes'
++import { FEED_START, pumpTop, VAPOUR_START } from './pumpTop'
+ import { canister, vapourEnd } from './canister'
+ import { CHART_BASE } from './ride'
+ import { bevelled, cyl, floorTop, latheZ, merge, PRESS, rbox, tube, type V3 } from './geo'
+@@ -55,11 +56,12 @@
+     strapBolts: merge(SIDES.flatMap(s => [bolt(front + 0.038, CHART_BASE - 0.0055, s * strapZ(front)), bolt(x0, CHART_BASE - 0.034, s * strapZ(back))])),
+     // screwed ring that holds the pump, with its hoses' stubs
+     ring: merge([latheZ([[P.r, -0.004], [P.r + 0.004, 0.002], [P.r + 0.004, 0.009], [P.r - 0.004, 0.0105], [P.r - 0.02, 0.009], [P.r - 0.022, 0.006], [0, 0.006]], 72), ...Array.from({ length: 24 }, (_, i) => rbox(0.004, 0.008, 0.007, 0.001).translate(P.r + 0.0045, 0, 0.005).rotateZ((i / 24) * PI * 2))]).rotateX(-PI / 2).translate(P.x, TANK.top - 0.004, P.z),
+-    stubs: merge([tube([[P.x + 0.02, TANK.top - 0.002, 0.02], [P.x + 0.03, TANK.top + 0.004, 0.03], [P.x + 0.075, TANK.top + 0.004, 0.05]], 0.0045, 24, 10), latheZ([[0, 0.012], [0.016, 0.011], [0.018, 0.004], [0.026, 0.003], [0.026, 0]], 36).rotateX(-PI / 2).translate(0.09, TANK.top - 0.004, 0.03)]),
++    stubs: merge([latheZ([[0, 0.012], [0.016, 0.011], [0.018, 0.004], [0.026, 0.003], [0.026, 0]], 36).rotateX(-PI / 2).translate(0.09, TANK.top - 0.004, 0.03)]),
+     port: latheZ([[0.034, 0], [0.034, 0.006], [0.024, 0.008], [0.0205, 0.012], [0.0205, 0.02]], 40).rotateY(-PI / 2).translate(qx + 0.002, qy, qz),
+     bellows: merge([tube(neck.slice(0, 6), 0.0165, 90, 20), ...Array.from({ length: 5 }, (_, i) => new THREE.TorusGeometry(0.0168, 0.003, 10, 32).rotateY(PI / 2).rotateZ(0.12).translate(qx - 0.016 - i * 0.0085, qy - 0.001 - i * 0.0012, qz + 0.002 + i * 0.001))]),
+     neck: merge([tube(steel, 0.0155, 120, 20), tube(vent, 0.0065, 110, 12)]),
+     // feed and vapour line: from the pump over the front of the tank, then in the bundle to the left of the tunnel, and through the bulkhead: the feed up to the engine, the vapour line to the charcoal canister (canister.ts)
++    pumpTop: pumpTop(),
+     fuelLines: merge([0, 1].map(k => tube(fuelLine(k), 0.004, 260, 8))),
+     canister: canister(),
+     covers: merge([cover(C.L, [[0.77, -0.2, 0.18], [0.77, -0.25, 0.18], [0.74, -0.31, 0.2], [0.55, -0.31, 0.12]]), cover(C.R, [[0.77, 0.235, 0.13], [0.77, 0.285, 0.15]], C.yR)]),
+@@ -71,10 +73,11 @@
+   }
+ }
+ /** Fuel feed and vapour line from the pump over the tank's front edge: x, height above the tank's top, z. EST: midway between tank and floor, round the outside of the pump's lead and its grommet (0.268, -0.052) */
++const lift = (l: V3[]) => l.map(([x, h, z]): V3 => [x, TANK.top + h, z])
+ const OVER_TANK: V3[][] = [
+-  [[0.222, 0.0115, 0.02], [0.24, 0.012, 0.002], [0.262, 0.012, -0.012], [0.286, 0.012, -0.029], [0.2985, 0.0115, -0.05], [0.3, 0.008, -0.075], [0.299, -0.003, -0.095], [0.298, -0.0125, -0.114], [0.2995, -0.0145, -0.13], [0.312, -0.0205, -0.164]],
+-  [[0.219, 0.0115, 0.0055], [0.239, 0.012, -0.0125], [0.262, 0.012, -0.0255], [0.279, 0.012, -0.037], [0.2865, 0.0115, -0.054], [0.2875, 0.008, -0.075], [0.286, -0.003, -0.095], [0.285, -0.0125, -0.114], [0.286, -0.0145, -0.13], [0.296, -0.0142, -0.162], [0.308, -0.0182, -0.186]],
+-].map(l => l.map(([x, h, z]): V3 => [x, TANK.top + h, z]))
++  [...FEED_START, ...lift([[0.3, 0.008, -0.075], [0.299, -0.003, -0.095], [0.298, -0.0125, -0.114], [0.2995, -0.0145, -0.13], [0.312, -0.0205, -0.164]])],
++  [...VAPOUR_START, ...lift([[0.28, -0.0125, -0.116], [0.286, -0.0145, -0.133], [0.296, -0.0142, -0.162], [0.308, -0.0182, -0.186]])],
++]
+ /** Middle line of the fuel feed (`n` 0) or the vapour line (1), from the pump to the engine or the canister */
+ export const fuelLine = (n: number): V3[] => { const k = n + 2, o = k * 0.0095, e = n * 0.006, r = ROW[k]; return [...OVER_TANK[n], ...[below(0.33 - e, -0.194 - r * 0.9, 0.0085), below(0.375, -0.232 - r, 0.0075), below(0.402, -0.234 - r, 0.007)], ...bundle(k, false).reverse(), ...(n ? vapourEnd(o) : fuelClimb(0, o))] }
+ /** Bolts of the flat brace, right side: at the sill's end and on the rear rail. */
+@@ -113,7 +116,7 @@
+     <>
+       <Part id="tank" explode={[0, -0.1, 0]} label={[0.36, 0.3, 0]}>
+         <mesh geometry={G.tank} material={M.tank} castShadow receiveShadow /><mesh geometry={G.straps} material={zinc} /><mesh geometry={G.strapBolts} material={M.steel} /><mesh geometry={G.ring} material={M.blackPart} /><mesh geometry={G.stubs} material={M.plug} />
+-        <mesh geometry={G.port} material={M.blackPart} /><mesh geometry={G.bellows} material={hose} /><mesh geometry={G.neck} material={M.dark} /><mesh geometry={G.fuelLines} material={M.steelDark} />
++        <mesh geometry={G.port} material={M.blackPart} /><mesh geometry={G.bellows} material={hose} /><mesh geometry={G.neck} material={M.dark} /><mesh geometry={G.fuelLines} material={M.steelDark} /><mesh geometry={G.pumpTop.ends} material={M.blackPart} /><mesh geometry={G.pumpTop.fitting} material={M.liner} />
+         {/* in the engine bay */}<mesh geometry={G.canister.box} material={M.blackPart} castShadow /><mesh geometry={G.canister.hoses} material={M.hose} /><mesh geometry={G.canister.bracket} material={M.steelDark} /><mesh geometry={G.canister.bolt} material={M.steel} />
+       </Part>
+       <mesh geometry={G.links} material={M.steelDark} /><mesh geometry={G.linkBolts} material={M.steel} />
+--- a/src/scene/chassis/pumpTop.ts
++++ b/src/scene/chassis/pumpTop.ts
+@@ -0,0 +1,20 @@
++import * as THREE from 'three'
++import { cyl, merge, tube, type V3 } from './geo'
++import { TANK } from './tank'
++
++/**
++ * Pump's top: three pipe ends and two round bosses. DRAWING (Honda workshop manual SAA2E07A20326428301KBAD02 and KBAD04, scaled on the lock ring; about 5 mm):
++ * the feed's end points forwards and takes a quick-connect fitting, the vapour line's and the filler breather's point backwards. Which way round it sits in the car is
++ * read from KBAD02 and SAA2E07A20326428001MAAD02. EST: heights, pipe sizes.
++ */
++const { pump: P, top } = TANK, LID = top + 0.002, Y = top + 0.0125
++export const PUMP_ENDS = { feed: { at: [P.x - 0.032, -0.01], tip: P.x + 0.011 }, vapour: { at: [P.x - 0.01, 0.013], tip: P.x - 0.042 }, breather: { at: [P.x + 0.012, 0.037], tip: P.x - 0.018 } } as const
++export const BOSSES = [[P.x - 0.008, -0.039], [P.x + 0.032, 0.015]] as const // the second is the electrical plug's place in the drawing
++export function pumpTop() {
++  const end = ({ at: [x, z], tip }: { at: readonly [number, number]; tip: number }) => merge([cyl(0.0062, Y - LID, 20).translate(x, (Y + LID) / 2, z), new THREE.SphereGeometry(0.0062, 16, 10).translate(x, Y, z), tube([[x, Y, z], [tip, Y, z]], 0.004, 6, 12)])
++  const f = PUMP_ENDS.feed, fit = (r: number, a: number, b: number) => cyl(r, b - a, 24).rotateZ(Math.PI / 2).translate((a + b) / 2, Y, f.at[1])
++  return { ends: merge([end(PUMP_ENDS.feed), end(PUMP_ENDS.vapour), end(PUMP_ENDS.breather), cyl(0.0085, 0.006, 24).translate(BOSSES[0][0], LID + 0.003, BOSSES[0][1])]), fitting: merge([fit(0.0068, f.tip - 0.016, f.tip + 0.008), fit(0.0055, f.tip + 0.008, f.tip + 0.02)]) }
++}
++/** Lines from the pump's ends to where they lie side by side over the tank: x, height above the tank's top, z. EST between those ends */
++export const FEED_START: V3[] = [[PUMP_ENDS.feed.tip + 0.004, Y, -0.01], [0.24, Y, -0.01], [0.268, Y, -0.014], [0.289, Y, -0.028], [0.299, Y - 0.001, -0.05]]
++export const VAPOUR_START: V3[] = [[PUMP_ENDS.vapour.tip + 0.012, Y, 0.013], [0.143, Y - 0.002, 0.012], [0.127, Y - 0.001, 0.002], [0.12, Y - 0.001, -0.018], [0.13, Y - 0.003, -0.046], [0.149, Y - 0.005, -0.072], [0.178, Y - 0.007, -0.087], [0.215, Y - 0.008, -0.092], [0.248, Y - 0.01, -0.094], [0.27, Y - 0.018, -0.105]]
+--- a/src/scene/interior/controls/rods.ts
++++ b/src/scene/interior/controls/rods.ts
+@@ -25,7 +25,7 @@
+  * Lower joint of the steering column, car axes, EST: beyond the pads, close to the toe board, so that the shaft crosses the pedal arms high up and a
+  * 100 mm wide shoe has room on either pad (clear.test.ts). The pinion in chassis/rack/layout.ts points at it.
+  */
+-export const JOINT_LOW: V3 = [1.0146, 0.4964, 0.2902]
++export const JOINT_LOW: V3 = [1.0146, 0.4964, 0.2802]
+ /** Lower end of the steering column, 0.36 down from the wheel (EST) */
+ export const COLUMN_END = 0.36, SHAFT_TOP: V3 = [WHEEL.at[0] + COLUMN_END * Math.cos(WHEEL.tilt), WHEEL.at[1] - COLUMN_END * Math.sin(WHEEL.tilt), WHEEL.z]
+ /** Clutch pad's face: 150 mm high with a stroke of 130 to 140 mm (MANUAL, right-hand drive); its level is EST, see Controls.tsx */
+--- a/src/scene/interior/dash/surround.ts
++++ b/src/scene/interior/dash/surround.ts
+@@ -94,10 +94,10 @@
+   return [p[0] + n[0] * h, p[1] + n[1] * h, z]
+ }
+ /** Half opening for the steering column. */
+-const COLUMN = 0.863
++const COLUMN = LOW, NOTCH = 0.0775 // EST: 2 to 3 mm round the column's cover, whose size is DRAWING; the opening runs up to the foot of the dials
+ function half(side: -1 | 1) {
+   const outer = side < 0 ? LEFT : RIGHT, cols = 34, steps = (a: number, b: number, n: number, f = (u: number) => u) => Array.from({ length: n + 1 }, (_, i) => lerp(a, b, f(i / n)))
+-  const inner = { column: (s: number) => DRIVER_Z + side * lerp(0.066, 0.058, ss(COLUMN - 0.012, COLUMN, s)), middle: () => DRIVER_Z, dials: (s: number) => DRIVER_Z + side * opening(s)[side < 0 ? 0 : 1] }
++  const inner = { column: (s: number) => DRIVER_Z + side * NOTCH, middle: () => DRIVER_Z, dials: (s: number) => DRIVER_Z + side * opening(s)[side < 0 ? 0 : 1] }
+   /* Rows of one band, between the outline and an inner edge. Bands meet along the top of the column notch and the foot of the dials.
+      Normals come from the surface itself, so the uneven mesh around the openings does not show. */
+   const band = (rows: number[], edge: (s: number) => number, back: number, first: boolean, last: boolean, split: number) => {
+@@ -115,7 +115,7 @@
+         for (let j = 0; j < 84; j++) put(lerp(a, 0.118, lerp(j / 84, 1 - Math.cos((j / 84) * Math.PI * 0.5), 0.2)), sink)
+         for (let j = 0; j <= 26; j++) put(lerp(0.118, m, (j / 26) ** (1 + 0.5 * ss(0.155, 0.23, m))), sink)
+       } else for (let j = 0; j <= cols; j++) { const t = j / cols; put(lerp(a, m, lerp(t, (1 - Math.cos(t * Math.PI)) / 2, 0.8)), sink) }
+-      if (split > 0) for (let j = 1; j <= 5; j++) put(lerp(m, DRIVER_Z + side * (s < COLUMN ? Math.abs(b - DRIVER_Z) : 0.058), j / 5), sink)
++      if (split > 0) for (let j = 1; j <= 5; j++) put(lerp(m, DRIVER_Z + side * (s < COLUMN ? Math.abs(b - DRIVER_Z) : NOTCH), j / 5), sink)
+       if (split > 1) for (let j = 1; j <= 6; j++) put(lerp(DRIVER_Z + side * 0.058, DRIVER_Z, j / 6), sink)
+       put(b, s > 1.1 ? Math.max(sink, back) : sink + back); return v
+     }
+@@ -123,8 +123,7 @@
+     const g = grid(out, side > 0); g.setAttribute('normal', new THREE.Float32BufferAttribute(N, 3)); return g
+   }
+   return merge([
+-    band([...steps(0.762, 0.78, 9, u => 1 - Math.cos((u * Math.PI) / 2)), ...steps(0.784, 0.835, side < 0 ? 14 : 8), ...steps(0.841, COLUMN, 4)], inner.column, 0.012, true, false, 1),
+-    band(steps(COLUMN, LOW, 7), inner.middle, 0, false, false, 2),
++    band([...steps(0.762, 0.78, 9, u => 1 - Math.cos((u * Math.PI) / 2)), ...steps(0.784, 0.835, side < 0 ? 14 : 8), ...steps(0.841, COLUMN, 9)], inner.column, 0.012, true, false, 1),
+     band([...steps(LOW, 0.91, 12, u => u * u), ...steps(0.914, 1.0, 30), ...steps(1.004, 1.12, 24), ...steps(1.123, END, 11, u => Math.sin((u * Math.PI) / 2))], inner.dials, 0.012, false, true, 0),
+   ])
+ }

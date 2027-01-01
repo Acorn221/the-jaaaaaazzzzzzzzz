@@ -1,0 +1,102 @@
+UK view,title,line,name (cut by site),part number,later number,in the model,"where, or why not"
+85374,HEATER UNIT (RH),1,"SUB CORD, HEATER",32157SAAD01,,left out,Short wiring lead inside the unit. Its route is not known.
+85374,HEATER UNIT (RH),2,"CASE, EXPANSION VALVE COVER",79027SAAE01,,built,hvValveCover
+85374,HEATER UNIT (RH),3,HEATER SUB ASSY.,79106SAA013,,part of another,"hvCase, with hvMatrixCover, hvEvapDuct, hvFlaps and hvLinkage, which Honda does not list separately"
+85374,HEATER UNIT (RH),4,"CORE COMP., HEATER",79110SAAJ01,,built,hvMatrix
+85374,HEATER UNIT (RH),7,PACKING,79191SAA003,,part of another,"hvSeal, if this is the outlet seal. The drawing matched to the list does not settle which seal this number is."
+85374,HEATER UNIT (RH),8,"RESISTOR, BLOWER",79330SAAJ01,,built,hvResistor
+85374,HEATER UNIT (RH),10,PIPE SUB ASSY.,80212SAA003,,built,hvAcPipes
+85374,HEATER UNIT (RH),12,EVAPORATOR SUB ASSY.,80213SAA003,,built,hvEvaporator
+85374,HEATER UNIT (RH),14,"VALVE ASSY., EXPANSION",80221SAA013,,built,hvValve
+85374,HEATER UNIT (RH),15,"TRAY, EVAPORATOR",80230SAAE01,,built,hvEvapTray
+85374,HEATER UNIT (RH),16,"HOSE, DRAIN",80271SAA900,,built,hvDrain
+85374,HEATER UNIT (RH),17,"CLAMP, DRAIN HOSE",80272SAA901,,part of another,hvDrain
+85374,HEATER UNIT (RH),18,THERMOSTAT SUB ASSY.,80432SAAE01,,built,hvSensor
+85374,HEATER UNIT (RH),23,"O-RING SET (5/8"")",80871SAA003,,part of another,hvValve (its two green rings stand for the whole set)
+85374,HEATER UNIT (RH),24,"O-RING (5/8"")",80871SN7003,,part of another,hvValve
+85374,HEATER UNIT (RH),25,"O-RING (1/2"")",80872SN7003,,left out,Too small to see and hidden once the joint is closed.
+85374,HEATER UNIT (RH),26,"O-RING SET, 8MM",80873SAA003,,part of another,hvValve
+85374,HEATER UNIT (RH),27,"O-RING, 8MM",80873SN7003,,part of another,hvValve
+85374,HEATER UNIT (RH),28,"BOLT, SOCKET",90110SAA003,,part of another,hvAcPipes (long bolts through the flange)
+85374,HEATER UNIT (RH),29,"SCREW, TAPPING, 4X16",90127S3N003,,part of another,"screws on hvMatrixCover, hvEvapDuct, hvResistor and hvValveCover; which size goes where is not known"
+85374,HEATER UNIT (RH),30,"SCREW-WASHER, 4X16",90133SR3003,,part of another,as line 29
+85374,HEATER UNIT (RH),31,"NUT-WASHER, 6MM (PAINT CU",90321SV4003,,left out,A nut for the unit. Which mounting point has it is not known.
+85374,HEATER UNIT (RH),32,"CLIP, COUPLER (NATURAL)",91533S04003,,left out,Wiring clip. Its place is not known.
+85374,HEATER UNIT (RH),33,"CLIP, HARNESS BAND (GRAY)",91548S84003,,left out,Wiring clip. Its place is not known.
+85374,HEATER UNIT (RH),34,"SCREW, TAPPING, 4X16 (PO)",9391314420,,part of another,as line 29
+85181,WATER HOSE (RH),1,"HOSE, WATER IN.",79721SAA900,,part of another,"hvHoses, lower hose"
+85181,WATER HOSE (RH),2,"HOSE, WATER OUTLET",79725SAA000,,part of another,"hvHoses, upper hose"
+85181,WATER HOSE (RH),3,"GROMMET, HEATER PIPE",79731SAAE00,,part of another,hvHoses
+85181,WATER HOSE (RH),4,"CLIP, WATER HOSE",90661S04003,,part of another,"hvHoses, engine end of the lower hose"
+85181,WATER HOSE (RH),5,"CLAMP, WATER HOSE (21.7MM",91405PK1003,19513PE0003,part of another,hvHoses
+85373,HEATER BLOWER (RH),1,SCREW-WASHER,79121SW5003,,part of another,hvBlower screws
+85373,HEATER BLOWER (RH),2,BLOWER ASSY.,79300SAAE01,,part of another,"the whole of hvBlower, hvFan, hvFilter and hvFilterTray"
+85373,HEATER BLOWER (RH),3,BLOWER SUB ASSY.,79305SAA013,,built,hvBlower
+85373,HEATER BLOWER (RH),4,"MOTOR ASSY., FAN",79310SAA003,,built,hvFan
+85373,HEATER BLOWER (RH),6,"DUCT, INTAKE",79810SAAJ01,,built,hvIntake
+85373,HEATER BLOWER (RH),7,ELEMENT FILTER,80291SAAE01,80291SAA506HE,built,hvFilter
+85373,HEATER BLOWER (RH),8,"LID, BLOWER",80292SAAJ01,,built,hvFilterTray
+85373,HEATER BLOWER (RH),9,"SCREW, TAPPING, 4X16",90127S3N003,,part of another,hvFan or hvBlower screws; which size goes where is not known
+85373,HEATER BLOWER (RH),10,"SCREW, TAPPING, 5X16",90132SR3003,,part of another,as line 9
+85373,HEATER BLOWER (RH),11,"SCREW-WASHER, 4X16",90133SR3003,,part of another,as line 9
+85373,HEATER BLOWER (RH),12,"GROMMET, SCREW, 4MM (YELL",90665SM4000,,left out,"Screw grommet, hidden behind its screw."
+85373,HEATER BLOWER (RH),13,"CLIP, TRIM, 5MM *NH120L *",91564SH3003ZT,,left out,Trim clip. Its place is not known.
+85373,HEATER BLOWER (RH),14,"BOLT-WASHER, 6X16",934050601608,,part of another,hvBlower (mounting bolts)
+85373,HEATER BLOWER (RH),15,"SCREW, TAPPING, 4X12",9390344320,,part of another,as line 9
+85262,AIR CONDITIONER (HOSES/PIPES)(RH),1,"BRACKET, ENGINE ROOM WIRE HARNESS",32202SLA000,,left out,Wiring bracket. Its place is not known.
+85262,AIR CONDITIONER (HOSES/PIPES)(RH),2,"LABEL, AIR CONDITIONER CA",80050SP0000,,part of another,"engine bay, not a card of its own"
+85262,AIR CONDITIONER (HOSES/PIPES)(RH),3,"HOSE COMP., SUCTION",80311SAA003,,part of another,"engine bay hoses, not a card of its own"
+85262,AIR CONDITIONER (HOSES/PIPES)(RH),4,"HOSE COMP., DISCHARGE",80315SAA013,,left out,Discharge hose. Low at the front of the engine; no drawing or photo of its route was used.
+85262,AIR CONDITIONER (HOSES/PIPES)(RH),5,"PIPE COMP., SUCTION",80321SAAE01,,part of another,"engine bay pipes, not a card of its own"
+85262,AIR CONDITIONER (HOSES/PIPES)(RH),6,"PIPE COMP. A, RECEIVER",80341SAA023,,part of another,engine bay pipes: one thin pipe stands for both lengths
+85262,AIR CONDITIONER (HOSES/PIPES)(RH),7,"PIPE COMP. B, RECEIVER",80342SAAE03,,part of another,engine bay pipes: one thin pipe stands for both lengths
+85262,AIR CONDITIONER (HOSES/PIPES)(RH),9,"CLAMP A, SUCTION PIPE",80361SK7010,,left out,Pipe clamp. Its place is not known.
+85262,AIR CONDITIONER (HOSES/PIPES)(RH),10,"BRACKET C, AIR CONDITIONER PIPE",80363SAA000,,left out,Pipe bracket. Its place is not known.
+85262,AIR CONDITIONER (HOSES/PIPES)(RH),11,"CLAMP, SUCTION PIPE",80366SAA000,,left out,Pipe clamp. Its place is not known.
+85262,AIR CONDITIONER (HOSES/PIPES)(RH),12,"GROMMET, AIR CONDITIONER",80380SAAE00,,part of another,hvAcPipes (grommet)
+85262,AIR CONDITIONER (HOSES/PIPES)(RH),13,"CLAMP, RECEIVER PIPE",80381SV7A01,,left out,Pipe clamp. Its place is not known.
+85262,AIR CONDITIONER (HOSES/PIPES)(RH),14,"SWITCH ASSY., PRESSURE (D",80440S3N003,,left out,Pressure switch. Its place on this car is not known.
+85262,AIR CONDITIONER (HOSES/PIPES)(RH),15,"CAP H, VALVE",80865SN7003,,part of another,engine bay pipes (service cap)
+85262,AIR CONDITIONER (HOSES/PIPES)(RH),16,"CAP L, VALVE",80866SAA003,,left out,Second service cap. Its place on this car is not known.
+85262,AIR CONDITIONER (HOSES/PIPES)(RH),17,"O-RING SET (5/8"")",80871SAA003,,left out,Too small to see and hidden once the joint is closed.
+85262,AIR CONDITIONER (HOSES/PIPES)(RH),18,"O-RING (5/8"")",80871SN7003,,left out,Too small to see and hidden once the joint is closed.
+85262,AIR CONDITIONER (HOSES/PIPES)(RH),19,"O-RING (1/2"")",80872SN7003,,left out,Too small to see and hidden once the joint is closed.
+85262,AIR CONDITIONER (HOSES/PIPES)(RH),20,"O-RING SET, 8MM",80873SAA003,,left out,Too small to see and hidden once the joint is closed.
+85262,AIR CONDITIONER (HOSES/PIPES)(RH),21,"O-RING, 8MM",80873SN7003,,left out,Too small to see and hidden once the joint is closed.
+85262,AIR CONDITIONER (HOSES/PIPES)(RH),22,"BOLT, EARTH, 6X12",90153SE0003,,left out,Earth bolt. Its place is not known.
+85262,AIR CONDITIONER (HOSES/PIPES)(RH),24,"CLAMP, JACK BAR",91505SF4003,,left out,Clamp. Its place is not known.
+85262,AIR CONDITIONER (HOSES/PIPES)(RH),25,"CLIP, 8MM",91548SR3003,,left out,Pipe clip. Its place is not known.
+85262,AIR CONDITIONER (HOSES/PIPES)(RH),26,"CLIP, RECEIVER PIPE",91548S3N003,,left out,Pipe clip. Its place is not known.
+85262,AIR CONDITIONER (HOSES/PIPES)(RH),27,"BOLT-WASHER, 6X16",934030601604,,left out,Bolt for the brackets that are left out.
+85262,AIR CONDITIONER (HOSES/PIPES)(RH),28,"BOLT-WASHER, 6X16",934030601608,,left out,Bolt for the brackets that are left out.
+85262,AIR CONDITIONER (HOSES/PIPES)(RH),29,"NUT, FLANGE, 6MM",9405006080,,left out,Nut for the brackets that are left out.
+85262,AIR CONDITIONER (HOSES/PIPES)(RH),30,"BOLT, FLANGE, 6X12",957010601208,,left out,Bolt for the brackets that are left out.
+85262,AIR CONDITIONER (HOSES/PIPES)(RH),31,"BOLT, FLANGE, 6X25",957010602508,,left out,Bolt for the brackets that are left out.
+85202,DUCT (RH),1,"DUCT ASSY., INSTRUMENT",77400SAA013,,built,hvDucts
+85202,DUCT (RH),2,"OUTLET ASSY., DRIVER SIDE",79891SAA003,,part of another,"hvFeet, right"
+85202,DUCT (RH),3,"OUTLET ASSY., PASSENGER SIDE",79892SAA003,,part of another,"hvFeet, left"
+85202,DUCT (RH),4,"DUCT ASSY., R. RR. HEATER",83331SAA003,,part of another,"hvRear, right"
+85202,DUCT (RH),5,"DUCT ASSY., L. RR. HEATER LOWER",83332SAA003,,part of another,"hvRear, left"
+85202,DUCT (RH),6,"DUCT ASSY., RR. HEATER UP",83333SAAG01,,part of another,"hvRear, upper"
+85202,DUCT (RH),7,"CLIP, ROOF, 7MM *NH120L *",90671S0D003ZF,,part of another,hvRear clips; which of the three clip numbers goes where is not known
+85202,DUCT (RH),8,"CLIP, INNER WEATHERSTRIP",90687SH2003,,part of another,as line 7
+85202,DUCT (RH),9,"CLIP, DOOR LINING (NATURA",91560S0XA01,,part of another,as line 7
+85202,DUCT (RH),10,"SCREW, TAPPING, 4X16 (PO)",9391314420,,part of another,hvDucts screws
+85372,HEATER CONTROL (RH),1,BULB COMP. (14V 40MA),35851SAA003,,left out,"Bulb inside the heater panel, not visible."
+85372,HEATER CONTROL (RH),2,BULB COMP. (14V 70MA),35853SAA013,,left out,"Bulb inside the heater panel, not visible."
+85372,HEATER CONTROL (RH),3,BASE COMP. *NH593L*,79501SAA003ZD,,part of another,heater (front of the panel; the frame behind it is not drawn). The air slider stops for fresh air as in photos; its stop for recirculated air is estimated.
+85372,HEATER CONTROL (RH),5,"SWITCH ASSY., HEATER FAN",79570SAA003,,part of another,heater (the fan knob works; the switch behind it is not drawn)
+85372,HEATER CONTROL (RH),6,"KNOB, HEATER CONTROL (MAN",79581SAA003ZD,,part of another,heater (three knobs)
+85372,HEATER CONTROL (RH),7,"DISPLAY, FRESH *NH593L *",79604SAA003ZD,,part of another,heater (marks on the panel)
+85372,HEATER CONTROL (RH),8,"DISPLAY, RECIRCULAR *NH59",79605SAA003ZD,,part of another,heater (marks on the panel)
+85372,HEATER CONTROL (RH),9,"DISPLAY, MODE (MANUAL) *NH600L*",79606SAAJ01ZA,,part of another,heater (marks round the knob)
+85372,HEATER CONTROL (RH),10,"DISPLAY, TEMPERATURE (MANUAL) *NH600L*",79607SAAJ01ZA,,part of another,heater (marks round the knob)
+85372,HEATER CONTROL (RH),11,"DISPLAY, FAN (MANUAL) *NH600L*",79608SAAJ01ZA,,part of another,heater (marks round the knob)
+85372,HEATER CONTROL (RH),12,"BULB, WEDGE (13.5V 150MA)",79671SAA003,,left out,"Bulb inside the heater panel, not visible."
+85372,HEATER CONTROL (RH),13,"CABLE, FRESH & RECIRCULAR",79675SAA003,,part of another,hvCables
+85372,HEATER CONTROL (RH),14,"CABLE, TEMPERATURE CONTROL",79680SAA003,,part of another,hvCables
+85372,HEATER CONTROL (RH),15,"CABLE, MODE CONTROL",79685SAA003,,part of another,hvCables
+85372,HEATER CONTROL (RH),16,"SWITCH ASSY., AIR CONDITIONER *NH593L*",80410SAAE02ZD,,part of another,heater (A/C button)
+85372,HEATER CONTROL (RH),17,"CLIP, HARNESS",91531SAA003,,left out,Wiring clip behind the panel.
+85372,HEATER CONTROL (RH),18,"GROMMET, SCREW, 4MM",91640SM4003,,left out,"Screw grommet, hidden."
+85372,HEATER CONTROL (RH),19,"SCREW, TAPPING, 4X16 (PO)",9391314420,,left out,Screws behind the panel. Their places are not known.

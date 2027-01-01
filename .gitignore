@@ -1,0 +1,17 @@
+node_modules
+dist
+*.tsbuildinfo
+.claude/
+
+# Kept on this computer only.
+# Other people's photos, alone or beside the model:
+research/photos-front/*.png
+research/photos-front/*.jpg
+research/photos-underside/*.jpg
+research/handover/bonnet-hinge.jpg
+research/handover/bonnet-hinge.png
+research/handover/shot-fx-gentler-lamps.jpg
+# A parts seller's full list, not needed to run or test:
+research/parts_us.csv
+# Working log:
+research/handover/00-NEXT.md

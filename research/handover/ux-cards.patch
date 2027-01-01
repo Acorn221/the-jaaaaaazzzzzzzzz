@@ -1,0 +1,548 @@
+diff --color -ruN a/data/fixings/boot.ts b/data/fixings/boot.ts
+--- a/data/fixings/boot.ts	2026-12-31 23:52:35.969432349 +0000
++++ b/data/fixings/boot.ts	2026-12-31 23:52:35.988432253 +0000
+@@ -22,9 +22,9 @@
+     ['boot-side-clip-4-R', [-0.95, 0.56, 0.602], [0, 0, -1]], ['boot-side-clip-4-L', [-0.95, 0.56, -0.602], [0, 0, 1]]]),
+   ...set('clip', 'Boot side trim, clip at the rear edge', 'bootTrim', { tool: 'Trim tool', how: 'Pull the trim off next to the clip, with a trim tool behind it.', level: 'estimated', note: 'Honda workshop manual (2002 to 2005), interior trim drawing: 1 on each side, at the edge of the boot opening.' }, [
+     ['boot-side-clip-5-R', [-1.66, 0.8, 0.495], [0.762, 0.14, -0.632]], ['boot-side-clip-5-L', [-1.66, 0.8, -0.4874], [0.48, 0.26, 0.84]]]),
+-  ...set('bolt', 'Rear seat belt, upper anchor bolt', 'bootTrim', { torque: '32 N·m (7/16-20 UNF)', how: 'Lift its cover first. It has to come out before the trim round the rear window does. The belt must not be twisted when it goes back.', level: 'derived', note: 'Honda workshop manual (2002 to 2005), interior trim drawing: 1 on each side, and the torque.' }, [
++  ...set('bolt', 'Rear seat belt, upper anchor bolt', 'bootTrim', { also: ['seatBelts'], torque: '32 N·m (7/16-20 UNF)', how: 'Lift its cover first. It has to come out before the trim round the rear window does. The belt must not be twisted when it goes back.', level: 'derived', note: 'Honda workshop manual (2002 to 2005), interior trim drawing: 1 on each side, and the torque.' }, [
+     ['belt-rear-upper-R', [-1.03, 1.33, 0.4906], [0, 0, -1]], ['belt-rear-upper-L', [-1.03, 1.33, -0.4906], [0, 0, 1]]]),
+-  ...set('bolt', 'Rear seat belt, lower anchor bolt', 'bootTrim', { torque: '32 N·m (7/16-20 UNF)', how: 'It has to come out before the boot side trim does. The belt must not be twisted when it goes back.', level: 'derived', note: 'Honda workshop manual (2002 to 2005), interior trim drawing: 1 on each side, and the torque.' }, [
++  ...set('bolt', 'Rear seat belt, lower anchor bolt', 'bootTrim', { also: ['seatBelts'], torque: '32 N·m (7/16-20 UNF)', how: 'It has to come out before the boot side trim does. The belt must not be twisted when it goes back.', level: 'derived', note: 'Honda workshop manual (2002 to 2005), interior trim drawing: 1 on each side, and the torque.' }, [
+     ['belt-rear-lower-R', [-0.85, 0.515, 0.645], [0, 0, -1]], ['belt-rear-lower-L', [-0.85, 0.515, -0.645], [0, 0, 1]]]),
+   ...set('clip', 'Tailgate lower trim, clip along the bottom', 'gateTrim', { tool: 'Trim tool', how: 'Take the pull pocket out first. Then pull the panel straight off next to each clip.', level: 'estimated', note: 'Honda workshop manual (2002 to 2005), interior trim drawing: 10 clips of this kind round the panel.' }, [
+     ['gate-clip-1', [-1.7352, 0.672, -0.14], [1, 0, 0]], ['gate-clip-2', [-1.7388, 0.672, -0.07], [1, 0, 0]], ['gate-clip-3', [-1.7389, 0.672, 0.066], [1, 0, 0]], ['gate-clip-4', [-1.7348, 0.672, 0.147], [1, 0, 0]]]),
+diff --color -ruN a/data/fixings/cabin.ts b/data/fixings/cabin.ts
+--- a/data/fixings/cabin.ts	2026-12-31 23:52:35.969432349 +0000
++++ b/data/fixings/cabin.ts	2026-12-31 23:52:35.988432253 +0000
+@@ -88,9 +88,9 @@
+     ['sill-rear-1-R', [-0.58, 0.3514, 0.67], [0.1, 0.751, 0.653]], ['sill-rear-1-L', [-0.58, 0.3514, -0.67], [0.1, 0.751, -0.653]]]),
+   ...set('clip', 'Rear door sill trim, lower clip', 'rearSillTrim', { tool: 'Trim tool', how: 'Pull the trim up and inwards next to each clip.', level: 'estimated', note: 'Honda workshop manual (2002 to 2005), interior trim drawing: 3 clips on this trim.' }, [
+     ['sill-rear-2-R', [-0.46, 0.35, 0.6377], [-0.03, -0.26, -0.965]], ['sill-rear-2-L', [-0.46, 0.35, -0.6377], [-0.03, -0.26, 0.965]], ['sill-rear-3-R', [-0.7, 0.37, 0.6766], [-0.24, -0.4, -0.884]], ['sill-rear-3-L', [-0.7, 0.37, -0.6766], [-0.24, -0.4, 0.884]]]),
+-  ...set('bolt', 'Front seat belt, upper anchor bolt', 'beltAdjuster', { also: ['cabinTrim'], torque: '32 N·m (7/16-20 UNF)', how: 'Lift its cover first. Honda puts thread lock on this bolt. The belt must not be twisted when it goes back. The reel low on this pillar has a pretensioner that can fire. Before you take anything apart: key out, negative battery lead off, then wait at least 3 minutes. Do not pull at or unplug anything yellow.', level: 'derived', note: 'The warning about the reel is general workshop practice: Honda gives the 3 minutes for its airbags. Honda workshop manual (2002 to 2005), interior trim drawing: 1 on each side, and the torque.' }, [
++  ...set('bolt', 'Front seat belt, upper anchor bolt', 'beltAdjuster', { also: ['cabinTrim', 'seatBelts'], torque: '32 N·m (7/16-20 UNF)', how: 'Lift its cover first. Honda puts thread lock on this bolt. The belt must not be twisted when it goes back. The reel low on this pillar has a pretensioner that can fire. Before you take anything apart: key out, negative battery lead off, then wait at least 3 minutes. Do not pull at or unplug anything yellow.', level: 'derived', note: 'The warning about the reel is general workshop practice: Honda gives the 3 minutes for its airbags. Honda workshop manual (2002 to 2005), interior trim drawing: 1 on each side, and the torque.' }, [
+     ['belt-front-upper-R', [-0.31, 1.2, 0.4991], [-0.05, 0.3, -0.953]], ['belt-front-upper-L', [-0.31, 1.2, -0.4991], [-0.05, 0.3, 0.953]]]),
+-  ...set('bolt', 'Front seat belt, lower anchor bolt', 'pretensioner', { also: ['cabinTrim'], torque: '32 N·m (7/16-20 UNF)', how: 'It holds the end of the belt, low on the centre pillar. The belt must not be twisted when it goes back. The reel low on this pillar has a pretensioner that can fire. Before you take anything apart: key out, negative battery lead off, then wait at least 3 minutes. Do not pull at or unplug anything yellow.', level: 'estimated', note: 'The warning about the reel is general workshop practice: Honda gives the 3 minutes for its airbags. Honda workshop manual (2002 to 2005), interior trim drawing: 1 on each side, and the torque.' }, [
++  ...set('bolt', 'Front seat belt, lower anchor bolt', 'pretensioner', { also: ['cabinTrim', 'seatBelts'], torque: '32 N·m (7/16-20 UNF)', how: 'It holds the end of the belt, low on the centre pillar. The belt must not be twisted when it goes back. The reel low on this pillar has a pretensioner that can fire. Before you take anything apart: key out, negative battery lead off, then wait at least 3 minutes. Do not pull at or unplug anything yellow.', level: 'estimated', note: 'The warning about the reel is general workshop practice: Honda gives the 3 minutes for its airbags. Honda workshop manual (2002 to 2005), interior trim drawing: 1 on each side, and the torque.' }, [
+     ['belt-front-lower-R', [-0.26, 0.42, 0.6216], [0, 0, -1]], ['belt-front-lower-L', [-0.26, 0.42, -0.6216], [0, 0, 1]]]),
+   ...set('bolt', 'Steering wheel, bolt in the middle', 'steering', { torque: '39 N·m', how: 'The driver\'s airbag comes off first. The airbag can go off: take the negative battery lead off and wait at least 3 minutes first. If you have not done this before, leave it to a garage. Set the wheels straight ahead and mark how the wheel sits on its shaft.', level: 'derived', note: 'Honda workshop manual (2002 to 2005): 1 bolt and the torque.' }, [
+     ['wheel-bolt', [0.4297, 0.926, 0.33], [-0.936, 0.353, 0]]]),
+diff --color -ruN a/data/fixings/doors.ts b/data/fixings/doors.ts
+--- a/data/fixings/doors.ts	2026-12-31 23:52:35.969432349 +0000
++++ b/data/fixings/doors.ts	2026-12-31 23:52:35.988432253 +0000
+@@ -28,17 +28,17 @@
+     ['front-latch-1-R', [-0.2086, 0.643, 0.7641], [-1, 0, 0]], ['front-latch-1-L', [-0.2086, 0.643, -0.7641], [-1, 0, 0]], ['front-latch-2-R', [-0.2074, 0.703, 0.7582], [-1, 0, 0]], ['front-latch-2-L', [-0.2074, 0.703, -0.7582], [-1, 0, 0]], ['front-latch-3-R', [-0.2074, 0.703, 0.7722], [-1, 0, 0]], ['front-latch-3-L', [-0.2074, 0.703, -0.7722], [-1, 0, 0]]]),
+   ...set('screw', 'Rear door latch, screw', 'doorLatch', { tool: 'Phillips screwdriver', how: 'On the rear edge of the open door.', level: 'derived', note: 'Honda parts list and a photo.' }, [
+     ['rear-latch-1-R', [-1.1196, 0.831, 0.7556], [-1, 0, 0]], ['rear-latch-1-L', [-1.1196, 0.831, -0.7556], [-1, 0, 0]], ['rear-latch-2-R', [-1.1196, 0.831, 0.7696], [-1, 0, 0]], ['rear-latch-2-L', [-1.1196, 0.831, -0.7696], [-1, 0, 0]], ['rear-latch-3-R', [-1.1176, 0.771, 0.7756], [-1, 0, 0]], ['rear-latch-3-L', [-1.1176, 0.771, -0.7756], [-1, 0, 0]]]),
+-  ...ofItsDoor(set('bolt', 'Front door hinge, bolt on the door', 'body', { how: 'Hold the door up while you undo them, and mark where the hinge sits: it sets how the door lines up.', level: 'derived', note: 'Honda parts list and a photo. No torque found.' }, [
++  ...ofItsDoor(set('bolt', 'Front door hinge, bolt on the door', 'body', { also: ['doorHinges'], how: 'Hold the door up while you undo them, and mark where the hinge sits: it sets how the door lines up.', level: 'derived', note: 'Honda parts list and a photo. No torque found.' }, [
+     ['hinge-door-front-1-R', [0.7873, 0.3965, 0.7635], [1, 0, 0]], ['hinge-door-front-1-L', [0.7873, 0.3965, -0.7635], [1, 0, 0]], ['hinge-door-front-2-R', [0.7976, 0.4835, 0.7732], [1, 0, 0]], ['hinge-door-front-2-L', [0.7976, 0.4835, -0.7732], [1, 0, 0]], ['hinge-door-front-3-R', [0.8042, 0.6865, 0.766], [1, 0, 0]], ['hinge-door-front-3-L', [0.8042, 0.6865, -0.766], [1, 0, 0]], ['hinge-door-front-4-R', [0.7999, 0.7735, 0.7614], [1, 0, 0]], ['hinge-door-front-4-L', [0.7999, 0.7735, -0.7614], [1, 0, 0]]])),
+-  ...ofItsDoor(set('bolt', 'Rear door hinge, bolt on the door', 'body', { how: 'Hold the door up while you undo them, and mark where the hinge sits: it sets how the door lines up.', level: 'derived', note: 'Honda parts list and a photo. The bolts on the car\'s body: not marked. No torque found.' }, [
++  ...ofItsDoor(set('bolt', 'Rear door hinge, bolt on the door', 'body', { also: ['doorHinges'], how: 'Hold the door up while you undo them, and mark where the hinge sits: it sets how the door lines up.', level: 'derived', note: 'Honda parts list and a photo. The bolts on the car\'s body: not marked. No torque found.' }, [
+     ['hinge-door-rear-1-R', [-0.2418, 0.4565, 0.7573], [1, 0, 0]], ['hinge-door-rear-1-L', [-0.2418, 0.4565, -0.7573], [1, 0, 0]], ['hinge-door-rear-2-R', [-0.2374, 0.5435, 0.7628], [1, 0, 0]], ['hinge-door-rear-2-L', [-0.2374, 0.5435, -0.7628], [1, 0, 0]], ['hinge-door-rear-3-R', [-0.2339, 0.7465, 0.769], [1, 0, 0]], ['hinge-door-rear-3-L', [-0.2339, 0.7465, -0.769], [1, 0, 0]], ['hinge-door-rear-4-R', [-0.2389, 0.8335, 0.7664], [1, 0, 0]], ['hinge-door-rear-4-L', [-0.2389, 0.8335, -0.7664], [1, 0, 0]]])),
+-  ...ofItsDoor(set('bolt', 'Front door hinge, bolt on the body', 'body', { how: 'Hold the door up while you undo them, and mark where the hinge sits: it sets how the door lines up.', level: 'estimated', note: 'Honda parts list. Position estimated. No torque found.' }, [
++  ...ofItsDoor(set('bolt', 'Front door hinge, bolt on the body', 'body', { also: ['doorHinges'], how: 'Hold the door up while you undo them, and mark where the hinge sits: it sets how the door lines up.', level: 'estimated', note: 'Honda parts list. Position estimated. No torque found.' }, [
+     ['hinge-body-front-1-R', [0.845, 0.426, 0.7535], [0, 0, 1]], ['hinge-body-front-1-L', [0.845, 0.426, -0.7535], [0, 0, -1]], ['hinge-body-front-2-R', [0.845, 0.454, 0.7535], [0, 0, 1]], ['hinge-body-front-2-L', [0.845, 0.454, -0.7535], [0, 0, -1]], ['hinge-body-front-3-R', [0.845, 0.716, 0.7535], [0, 0, 1]], ['hinge-body-front-3-L', [0.845, 0.716, -0.7535], [0, 0, -1]], ['hinge-body-front-4-R', [0.845, 0.744, 0.7535], [0, 0, 1]], ['hinge-body-front-4-L', [0.845, 0.744, -0.7535], [0, 0, -1]]])),
+-  ...ofItsDoor(set('bolt', 'Front door check strap, bolt on the body', 'body', { how: 'Hold the door: without the strap it can swing too far and dent the wing.', level: 'estimated', note: 'Photo. Position estimated. No torque found.' }, [
++  ...ofItsDoor(set('bolt', 'Front door check strap, bolt on the body', 'body', { also: ['checkStrap'], how: 'Hold the door: without the strap it can swing too far and dent the wing.', level: 'estimated', note: 'Photo. Position estimated. No torque found.' }, [
+     ['strap-front-R', [0.852, 0.61, 0.7535], [0, 0, 1]], ['strap-front-L', [0.852, 0.61, -0.7535], [0, 0, -1]]])),
+-  ...set('screw', 'Front door striker, screw', 'body', { how: 'Mark where the striker sits before you loosen it. It sets how the door shuts.', level: 'derived', note: 'Honda parts list and a photo. No torque found.' }, [
++  ...set('screw', 'Front door striker, screw', 'body', { also: ['striker'], how: 'Mark where the striker sits before you loosen it. It sets how the door shuts.', level: 'derived', note: 'Honda parts list and a photo.' }, [
+     ['striker-front-1-R', [-0.174, 0.6525, 0.7272], [0, 0, 1]], ['striker-front-1-L', [-0.174, 0.6525, -0.7272], [0, 0, -1]], ['striker-front-2-R', [-0.174, 0.6915, 0.7272], [0, 0, 1]], ['striker-front-2-L', [-0.174, 0.6915, -0.7272], [0, 0, -1]]]),
+-  ...set('screw', 'Rear door striker, screw', 'body', { how: 'Mark where the striker sits before you loosen it. It sets how the door shuts.', level: 'derived', note: 'Honda parts list and a photo. No torque found.' }, [
++  ...set('screw', 'Rear door striker, screw', 'body', { also: ['striker'], how: 'Mark where the striker sits before you loosen it. It sets how the door shuts.', level: 'derived', note: 'Honda parts list and a photo.' }, [
+     ['striker-rear-1-R', [-1.082, 0.7805, 0.7303], [0, 0, 1]], ['striker-rear-1-L', [-1.082, 0.7805, -0.7303], [0, 0, -1]], ['striker-rear-2-R', [-1.082, 0.8195, 0.7303], [0, 0, 1]], ['striker-rear-2-L', [-1.082, 0.8195, -0.7303], [0, 0, -1]]]),
+   ...set('bolt', 'Front window glass, bolt to the regulator', 'windowRegulator', { torque: '9.8 N·m (6 x 1.0 mm)', how: 'Take off the trim and the plastic sheet. Switch the window until both show in the holes of the door. Hold the glass: it drops when they are out.', level: 'derived', note: 'Honda workshop manual (2002 to 2005): 2 bolts and the torque.' }, [
+     ['glass-front-1-R', [0.1753, 0.875, 0.734], [0, 0, -1]], ['glass-front-1-L', [0.1753, 0.875, -0.734], [0, 0, 1]], ['glass-front-2-R', [0.2453, 0.875, 0.734], [0, 0, -1]], ['glass-front-2-L', [0.2453, 0.875, -0.734], [0, 0, 1]]]),
+diff --color -ruN a/data/numbers.ts b/data/numbers.ts
+--- a/data/numbers.ts	2026-12-31 23:52:35.969432349 +0000
++++ b/data/numbers.ts	2026-12-31 23:52:35.989432247 +0000
+@@ -746,6 +746,34 @@
+ Front belt with reel, left | 81850SAAE11ZA | 1
+ Buckle, right front | 81455SAAG11ZA | 1
+ Buckle, left front | 81855SAAG21ZA | 1
++@seatBelts
++Front belt with reel, right | 81450SAAE11ZA | 1
++Front belt with reel, left | 81850SAAE11ZA | 1
++Buckle, right front | 81455SAAG11ZA | 1
++Buckle, left front | 81855SAAG21ZA | 1
++Rear belt, right | 82450SAAG01ZA | 1
++Rear belt, left | 82850SAAG01ZA | 1
++Rear belt, middle | 82480SAAG01ZA | 1
++Buckle, right rear | 82455SAA004ZA | 1
++Buckle, left rear | 82855SAAG01ZA | 1
++@doorHinges
++Front right, upper | 67410S3N003ZZ | 1
++Front right, lower | 67420S3N003ZZ | 1
++Front left, upper | 67450S3N003ZZ | 1
++Front left, lower | 67460S3N003ZZ | 1
++Rear right, upper | 67910S5A003ZZ | 1
++Rear right, lower | 67920S5A003ZZ | 1
++Rear left, upper | 67950S5A003ZZ | 1
++Rear left, lower | 67960S5A003ZZ | 1
++@checkStrap
++Front right | 72340SAAJ01 | 1
++Front left | 72380SAAJ01 | 1
++Rear right | 72840SAAJ01 | 1
++Rear left | 72880SAAJ01 | 1
++@striker
++Striker | 72135S5A003
++@acLabel
++Air conditioning caution label | 80050SP0000 | 1
+ @beltAdjuster
+ Height adjuster | 81460S4KA02ZD | 2
+ Cover | 81461S4KA02ZD | 2
+diff --color -ruN a/data/torques.ts b/data/torques.ts
+--- a/data/torques.ts	2026-12-31 23:52:35.970432344 +0000
++++ b/data/torques.ts	2026-12-31 23:52:35.989432247 +0000
+@@ -263,7 +263,7 @@
+ @impactSensor
+ Front sensors, Torx bolts | {9.8} | | New bolts. | 00H46400027195KBAD02
+ Side sensors, Torx bolt | {9.8} | | New bolt. | 00H46400055411KBAD02
+-@pretensioner,beltAdjuster
++@pretensioner,beltAdjuster,seatBelts
+ Front belt, upper and lower anchor bolts | {32} | 7/16-20 UNF | | K0J26273400000KDAD01 | belt-front-upper,belt-front-lower
+ Rear belt, upper and lower anchor bolts | {32} | 7/16-20 UNF | | K0J26273400000KDAD02 K0J26273400000KDAD03 | belt-rear-upper,belt-rear-lower
+ @seats
+@@ -296,13 +296,15 @@
+ @doorLatch
+ Latch screws | {5} | 6 x 1.0 mm | | 00J16126720801KBAD07
+ Striker screws | {18} | 8 x 1.25 mm | Honda 2008 US manual, same bolt. | US08 1923001 1930001
++@striker
++Striker screws | {18} | 8 x 1.25 mm | Honda 2008 US manual, same bolt. | US08 1923001 1930001 | striker-front,striker-rear
+ @windowRegulator
+ Regulator bolts | {8} | 6 x 1.0 mm | | 00J54400020371KBAD02 | front-window
+ Front glass bolts | {9.8} | 6 x 1.0 mm | | 00J54400020371KBAD01 | glass-front
+ Rear glass bolts | {9.8} | 6 x 1.0 mm | | 00J54400020371KBAD04 | glass-rear
+ Rear regulator bolts | {8} | 6 x 1.0 mm | | 00J54400020371KBAD09 | rear-window
+ Rear glass channel, bolts and nut | {8} | 6 x 1.0 mm | | 00J54400020371KBAD05 | channel-rear
+-@doorFR,doorFL,doorRR,doorRL
++@doorFR,doorFL,doorRR,doorRL,doorHinges
+ Hinge bolts | No torque found
+ @bonnetCatch
+ Catch bolts | {9.8} | 6 x 1.0 mm | | 00J18533231801KBAD01 | bonnet-lock
+diff --color -ruN a/scene/bay/noseShown.ts b/scene/bay/noseShown.ts
+--- a/scene/bay/noseShown.ts	2026-12-31 23:52:35.981432288 +0000
++++ b/scene/bay/noseShown.ts	2026-12-31 23:52:36.000432192 +0000
+@@ -1,9 +1,10 @@
+ import type { UI } from '../../store'
++import { SPOTS } from '../../ui/find/spots'
+ 
+ /** Cards of the steel at the front, shared with the frame view (frame/items.ts). */
+ export const FRONT = ['frBeam', 'frSupport', 'frPanel', 'frLampPanel', 'frUpperRail'] as const
+ type Seen = Pick<UI, 'body' | 'explode' | 'selected' | 'hidden' | 'solo'>
+ /** The painted shell no longer covers this steel: see-through, gone, pulled apart, hidden by hand, or faded for a piece that was picked. */
+-export const bared = (u: Seen) => u.body !== 'solid' || u.explode > 0 || u.solo !== 'auto' || u.hidden.includes('body') || (FRONT as readonly (string | null)[]).includes(u.selected)
++export const bared = (u: Seen) => u.body !== 'solid' || u.explode > 0 || u.solo !== 'auto' || u.hidden.some(h => h === 'body' || SPOTS[h]?.part === 'body') || (FRONT as readonly (string | null)[]).includes(u.selected)
+ /** When phones fetch it. */
+ export const wanted = (u: Seen & Pick<UI, 'open'>) => u.open.bonnet || bared(u)
+diff --color -ruN a/scene/find/clicks.test.ts b/scene/find/clicks.test.ts
+--- a/scene/find/clicks.test.ts	2026-12-31 23:52:35.973432329 +0000
++++ b/scene/find/clicks.test.ts	2026-12-31 23:52:35.992432232 +0000
+@@ -3,16 +3,19 @@
+ import { SPOTS } from '../../ui/find/spots'
+ import { TARGETS } from '../../ui/find/targets'
+ import { buildCar } from './car.testkit'
+-import { boxOf, carMeshes, find, partOf, seen } from './live'
++import { boxOf, canHide, carMeshes, find, hiddenMeshes, partOf, seen } from './live'
+ import { loose } from './pick'
+ 
+ /* Builds the whole car, so it takes about a minute. What it guards: whatever is drawn can be clicked, and whatever can be searched is drawn. */
+ 
+ /** Meshes that no click picks, by name, each with the reason. Keep it short. */
+ const NO_CARD: Record<string, string> = {
+-  ...Object.fromEntries('ac-label b-pillar-trim bonnet-stops bulkhead bulkhead-felt carpet filler-conduit filler-guard floor-beam floor-mats front-label front-sill-trim inner-wing mount-pocket rail-links rear-cross-member seat-belt towing-eye wing-grommets'.split(' ').map(n => [n, 'its card comes with the next step'])),
+ }
+ const OPEN = { FL: true, FR: true, RL: true, RR: true, bonnet: true, boot: true, flap: true }, SHUT = Object.fromEntries(Object.keys(OPEN).map(k => [k, false]))
++/** Parts with pieces much longer than the box on their card, in metres. That box leaves out leads, hoses and cables, or shows one side of a pair that is one shape. */
++const LONG: Record<string, number> = { battery: 1.4, coolantTank: 0.4, ecu: 0.7, handbrake: 1.1, lever: 1.1, srsUnit: 1.5, tank: 2.1, throttle: 0.9, frAPost: 2.9, frHousing: 3.1, frLampPanel: 1.6, frPlugs: 1.8, frUpperRail: 1.8 }
++/** What "Hide it" does on each card */
++const stays = new Set<string>(), much = new Set<string>(), shy = new Set<string>()
+ const bare = new Set<string>(), used = new Set<string>(), here = new Set<string>(), held = new Set<string>()
+ /** Inside a <Tap>, which opens its card by itself */
+ const tapped = (m: Object3D) => { for (let o: Object3D | null = m; o; o = o.parent) if (o.userData.tap) { if (!TARGETS.has(o.userData.tap)) lost.add(o.userData.tap); return true } return false }, lost = new Set<string>()
+@@ -26,7 +29,13 @@
+       const b = boxOf(m, car), why = m.name ? (m.name in NO_CARD ? m.name : '') : ''
+       if (why) used.add(why); else bare.add(`${m.name || 'no name'} at ${b.map(x => x!.toFixed(2)).join(' ')}`)
+     }
+-    for (const t of TARGETS.values()) if (find(t, car)) here.add(t.id)
++    for (const t of TARGETS.values()) { const f = find(t, car); if (!f) continue; here.add(t.id)
++      if (!canHide(t.id)) { if (!f.bits) shy.add(t.id); continue }
++      const gone = hiddenMeshes([t.id], TARGETS, car, new Map()), size = (b: ArrayLike<number | undefined>) => Math.hypot(b[3]! - b[0]!, b[4]! - b[1]!, b[5]! - b[2]!)
++      if (f.meshes.some(m => !gone.has(m))) stays.add(t.id)
++      // against the box measured in the running car (boxes.ts), so that this does not only repeat what the hiding does
++      if (t.id !== 'body') for (const m of gone) if (!m.userData.cap && t.box && size(boxOf(m, car)) > (LONG[t.id] ?? size(t.box) * 1.5 + 0.1)) much.add(`${t.id}: ${m.name || 'no name'} ${size(boxOf(m, car)).toFixed(2)} m, card ${size(t.box).toFixed(2)} m`)
++    }
+     for (const [id, s] of Object.entries(SPOTS)) for (const n of s.mesh.names ?? []) if (all.some((m: Mesh) => m.name === n && (s.part ? under(m, s.part) : !partOf(m)))) held.add(`${id}: ${n}`)
+   }
+   look()
+@@ -34,6 +43,19 @@
+ }, 400000)
+ it('everything that is drawn can be clicked, or is on the list of exceptions', () => { expect([...bare]).toEqual([]); expect([...lost]).toEqual([]) })
+ it('the list of exceptions holds nothing that is gone', () => { expect(Object.keys(NO_CARD).filter(k => !used.has(k))).toEqual([]) })
++it('"Hide it" hides the thing itself, on every card that offers it', () => { expect([...stays]).toEqual([]); expect([...shy]).toEqual([]) })
++it('"Hide it" leaves the bodyshell alone for what is only on it, and takes the carpet away', () => {
++  const car = kit.car, gone = (id: string) => [...hiddenMeshes([id], TARGETS, car, new Map())], body = gone('body')
++  for (const id of ['striker', 'doorHinges', 'checkStrap', 'doorBoot', 'doorLabels', 'jambPlugs', 'pillarCover', 'aerial', 'frontBumper']) expect(gone(id).length, id).toBeLessThan(body.length / 4)
++  expect(new Set(gone('carpet').map(m => m.name))).toEqual(new Set(['carpet']))
++})
++it('what is hidden stays hidden when it moves out of its place, until it is asked for again', () => {
++  const had = new Map(), first = hiddenMeshes(['frontBumper'], TARGETS, kit.car, had); expect(first.size).toBeGreaterThan(0)
++  const m = [...first][0], x = m.position.x; m.position.x += 2; kit.car.updateMatrixWorld(true)
++  expect(hiddenMeshes(['frontBumper'], TARGETS, kit.car, had).has(m)).toBe(true); m.position.x = x; kit.car.updateMatrixWorld(true)
++  expect(hiddenMeshes([], TARGETS, kit.car, had).size).toBe(0)
++})
++it('"Hide it" hides not much more than that', () => { expect([...much]).toEqual([]) })
+ it('every entry of the finder has something drawn for it', () => { expect([...TARGETS.keys()].filter(k => !here.has(k))).toEqual([]) })
+ it('every mesh name an entry looks for is where it looks', () => { expect(Object.entries(SPOTS).flatMap(([id, s]) => (s.mesh.names ?? []).map(n => `${id}: ${n}`)).filter(k => !held.has(k))).toEqual([]) })
+ 
+diff --color -ruN a/scene/find/FindScene.tsx b/scene/find/FindScene.tsx
+--- a/scene/find/FindScene.tsx	2026-12-31 23:52:35.973432329 +0000
++++ b/scene/find/FindScene.tsx	2026-12-31 23:52:35.992432232 +0000
+@@ -9,7 +9,7 @@
+ import { TARGETS, type Target } from '../../ui/find/targets'
+ import { Fixings } from './Fixings'
+ import { poseFor } from './frame'
+-import { boxOf, carMeshes, carRoot, find, panelOf, partOf, seen, type Found } from './live'
++import { boxOf, carMeshes, carRoot, find, hiddenMeshes, panelOf, partOf, seen, type Found } from './live'
+ import { drawn } from './pick'
+ import { rig } from './rig'
+ 
+@@ -121,7 +121,7 @@
+ export function FindScene() {
+   const { scene, camera, gl } = useThree(), setEvents = useThree(s => s.setEvents)
+   const over = useRef<THREE.Group>(null!), tag = useRef<THREE.Group>(null!), wrap = useRef<THREE.Group>(null!)
+-  const S = useMemo(() => ({ painter: new Painter(), sight: new Sight(), root: null as THREE.Object3D | null, found: null as Found | null, id: null as string | null, dirty: true, n: 0, block: new Set<THREE.Object3D>(), eye: new THREE.Vector3(1e3, 0, 0), last: new THREE.Vector3(), still: 0, scanned: false, shot: 0, from: new THREE.Vector3(), far: 0,
++  const S = useMemo(() => ({ painter: new Painter(), sight: new Sight(), root: null as THREE.Object3D | null, found: null as Found | null, id: null as string | null, dirty: true, n: 0, hid: new Map<string, Set<THREE.Mesh>>(), block: new Set<THREE.Object3D>(), eye: new THREE.Vector3(1e3, 0, 0), last: new THREE.Vector3(), still: 0, scanned: false, shot: 0, from: new THREE.Vector3(), far: 0,
+     /** The flight that was asked for */ goal: null as { n: number; at: number; calm: number; eye: V3 | null; box: string } | null, /** Looks whether something can be seen from here */ peek: new Sight(), wait: 0, /** What was gone to: only for that things in the way are faded */ fade: null as string | null }), [])
+   const picked = useUI(u => { const t = current(u); return t && !t.id.startsWith('gb') && t.id !== 'body' ? t.name : null })
+   /** Once there, the label's holder stays and is only emptied: taking it away while React is drawing logs an error */
+@@ -155,11 +155,11 @@
+     else if (!bare) for (const o of S.block) if (!bits || partOf(o)?.userData.part !== t?.part) o.traverse(m => { if ((m as THREE.Mesh).isMesh && !kept.has(m as THREE.Mesh)) want.set(m as THREE.Mesh, () => GHOST) })
+     // what is mounted on a panel fades with it, or the number plate hangs in the air before the crash bar
+     if (!bare && u.solo === 'auto') { const gone = new Set([...S.block].map(o => o.name).filter(Boolean)); if (gone.size) root.traverse(o => { if (gone.has(o.userData.on)) o.traverse(m => { if ((m as THREE.Mesh).isMesh && !kept.has(m as THREE.Mesh)) want.set(m as THREE.Mesh, () => GHOST) }) }) }
+-    if (u.hidden.length) root.traverse(o => { if (u.hidden.includes(o.userData.part)) o.traverse(m => { if ((m as THREE.Mesh).isMesh) want.set(m as THREE.Mesh, () => NOTHING) }) })
++    for (const m of hiddenMeshes(u.hidden, TARGETS, root, S.hid)) want.set(m, () => NOTHING)
+     // the whole bodyshell in orange would help nobody
+     if (t && !bare && t.id !== 'body' && !t.id.startsWith('gb')) for (const m of own) if (!m.userData.cap) want.set(m, litAny)
+     S.painter.paint(want)
+-    const gone = !!t && u.hidden.includes(t.part), shown = t && bits && !bare && !gone ? bits.filter(m => seen(m.userData.of)) : null
++    const gone = !!t && (u.hidden.includes(t.part) || u.hidden.includes(t.id)), shown = t && bits && !bare && !gone ? bits.filter(m => seen(m.userData.of)) : null
+     const g = over.current, list = shown ? [...shown, ...shown] : t && !bare && t.id !== 'body' ? [...own].filter(m => !(m as any).isInstancedMesh && seen(m)).slice(0, 90) : []
+     while (g.children.length > list.length) g.remove(g.children[g.children.length - 1])
+     list.forEach((m, i) => {
+diff --color -ruN a/scene/find/Fixings.tsx b/scene/find/Fixings.tsx
+--- a/scene/find/Fixings.tsx	2026-12-31 23:52:35.973432329 +0000
++++ b/scene/find/Fixings.tsx	2026-12-31 23:52:35.992432232 +0000
+@@ -62,7 +62,7 @@
+     if (!on) return []
+     if (only) return FIXINGS.filter(f => only.includes(f.id))
+     const ids = new Set(shown.split(',')), own = (f: Fixing) => TARGETS.get(f.holds)?.part ?? f.holds
+-    return FIXINGS.filter(f => (part ? [f.holds, ...(f.also ?? [])].some(h => holdsFor(h, TARGETS.get(part)!)) : !hidden.includes(own(f)) && ids.has(own(f) in PARTS ? own(f) : 'body')))
++    return FIXINGS.filter(f => (part ? [f.holds, ...(f.also ?? [])].some(h => holdsFor(h, TARGETS.get(part)!)) : !hidden.includes(own(f)) && !hidden.includes(f.holds) && ids.has(own(f) in PARTS ? own(f) : 'body')))
+   }, [on, part, hidden, shown, only])
+   const mat = useMemo(material, []), pts = useRef<THREE.Points>(null!)
+   const geo = useMemo(() => {
+diff --color -ruN a/scene/find/live.ts b/scene/find/live.ts
+--- a/scene/find/live.ts	2026-12-31 23:52:35.973432329 +0000
++++ b/scene/find/live.ts	2026-12-31 23:52:35.992432232 +0000
+@@ -74,4 +74,18 @@
+   const from = (m: THREE.Mesh): THREE.Mesh => (spot?.mesh.cut ? m.userData.of : m)
+   return { meshes: [...new Set(list.map(x => from(x.m)))], bits: spot?.mesh.cut ? list.map(x => x.m) : undefined, box: join(look.map(x => x.b)), pair, inner: !list.some(x => seen(from(x.m))) }
+ }
++/** Whether a card's thing can be hidden: not what is only a piece of a bigger mesh. */
++export const canHide = (id: string) => !SPOTS[id]?.mesh.cut
++/** The meshes of everything on the hidden list. A part goes with all it holds, a piece with a card of its own by itself.
++    `had` remembers them, because a piece found by its place would come back once the car is pulled apart or a door opens. */
++export function hiddenMeshes(ids: string[], targets: ReadonlyMap<string, Target>, root: THREE.Object3D, had: Map<string, Set<THREE.Mesh>>) {
++  for (const id of had.keys()) if (!ids.includes(id)) had.delete(id)
++  for (const id of ids) {
++    if (!canHide(id)) continue
++    const set = had.get(id) ?? new Set<THREE.Mesh>(), t = targets.get(id); had.set(id, set)
++    if (SPOTS[id]) { if (t) for (const m of find(t, root)?.meshes ?? []) set.add(m) }
++    else root.traverse(o => { if (o.userData.part === id) o.traverse(m => { if ((m as THREE.Mesh).isMesh) set.add(m as THREE.Mesh) }) })
++  }
++  return new Set([...had.values()].flatMap(s => [...s]))
++}
+ export const toWorld = (p: V, root: THREE.Object3D) => new THREE.Vector3(...p).applyMatrix4(root.matrixWorld)
+diff --color -ruN a/ui/find/actions.ts b/ui/find/actions.ts
+--- a/ui/find/actions.ts	2026-12-31 23:52:35.983432278 +0000
++++ b/ui/find/actions.ts	2026-12-31 23:52:36.008432151 +0000
+@@ -27,7 +27,7 @@
+ export function choose(id: string) {
+   const t = TARGETS.get(id), u = useUI.getState(); if (!t) return
+   later(); later = () => {}; rig.want = null
+-  useFound.setState({ pinned: null, hover: null, there: null }); u.set({ selected: t.part, focus: focusOf(t), solo: 'auto', hidden: u.hidden.filter(h => h !== t.part) })
++  useFound.setState({ pinned: null, hover: null, there: null }); u.set({ selected: t.part, focus: focusOf(t), solo: 'auto', hidden: u.hidden.filter(h => h !== t.part && h !== t.id) })
+ }
+ /** For something chosen by name, from the search, a list or a shortcut. If it can be seen well enough from here nothing moves; else the camera goes there. `go`: do not look first, as for a link.
+     Before the car is up only the card opens; the rest follows by itself, so that the flight starts from something and nothing gets ahead of the outside. */
+@@ -48,7 +48,7 @@
+   useFound.setState({ pinned: null, hover: null, blockers: [], there: t.id, asked: t.id })
+   u.set({
+     body: t.place.area === 'steel' ? 'frame' : 'solid', casing: 'solid', explode: 0, open: { ...shut, ...Object.fromEntries(need.map(o => [o, true])) },
+-    selected: t.part, focus: focusOf(t), solo: 'auto', specs: false, hidden: u.hidden.filter(h => h !== t.part), shot: u.shot + 1, before,
++    selected: t.part, focus: focusOf(t), solo: 'auto', specs: false, hidden: u.hidden.filter(h => h !== t.part && h !== t.id), shot: u.shot + 1, before,
+   })
+ }
+ /** Back to exactly the view one had before being taken to a part. */
+@@ -60,9 +60,9 @@
+ }
+ export const close = () => { rig.want = null; useFound.setState({ pinned: null, there: null }); useUI.getState().set({ selected: null, focus: null, solo: 'auto' }) }
+ export function hidePart() {
+-  const u = useUI.getState(); if (!u.selected) return
++  const u = useUI.getState(), id = currentId(u); if (!id) return
+   useFound.setState({ pinned: null, hover: null })
+-  u.set({ hidden: [...new Set([...u.hidden, u.selected])], selected: null, focus: null, solo: 'auto' })
++  u.set({ hidden: [...new Set([...u.hidden, id])], selected: null, focus: null, solo: 'auto' })
+ }
+ export const showAll = () => useUI.getState().set({ hidden: [], solo: 'auto' })
+ export const current = (u: UI) => { const id = currentId(u); return id ? TARGETS.get(id) ?? null : null }
+diff --color -ruN a/ui/find/boxes.ts b/ui/find/boxes.ts
+--- a/ui/find/boxes.ts	2026-12-31 23:52:35.983432278 +0000
++++ b/ui/find/boxes.ts	2026-12-31 23:52:36.008432151 +0000
+@@ -422,6 +422,30 @@
+   luggageCover: [-1.704, 1.003, -0.613, -1.184, 1.053, 0.613],
+   bootSeal: [-1.829, 0.599, -0.581, -1.499, 1.401, 0.581],
+   aerial: [-0.024, 1.481, -0.016, 0.27, 1.6, 0.016],
++  innerWing: [1.072, 0.406, -0.74, 1.85, 0.96, 0.74],
++  bulkhead: [1.062, 0.458, -0.727, 1.136, 0.975, 0.727],
++  mountPocket: [1.288, 0.529, 0.456, 1.486, 0.667, 0.541],
++  bonnetStops: [1.697, 0.724, -0.447, 1.724, 0.731, 0.447],
++  frontLabel: [1.717, 0.722, 0.066, 1.75, 0.723, 0.186],
++  acLabel: [1.72, 0.722, -0.142, 1.745, 0.723, -0.08],
++  carpet: [-0.965, 0.225, -0.661, 1.116, 0.675, 0.661],
++  floorMats: [-0.62, 0.225, -0.43, -0.26, 0.233, 0.43],
++  seatBelts: [-1.06, 0.355, 0.491, -0.221, 1.355, 0.669, 1],
++  bPillarTrim: [-0.387, 0.965, 0.423, -0.259, 1.476, 0.647, 1],
++  frontSillTrim: [-0.334, 0.247, 0.615, 0.815, 0.985, 0.689, 1],
++  rearCrossMember: [-1.751, 0.366, -0.48, -1.665, 0.415, 0.48],
++  towingEye: [-1.759, 0.274, -0.051, -1.727, 0.403, 0.027],
++  railLinks: [-0.879, 0.183, -0.703, -0.798, 0.226, 0.703],
++  floorBeam: [-0.247, 0.149, -0.291, -0.164, 0.169, 0.306],
++  fillerGuard: [-0.69, 0.169, -0.117, -0.262, 0.214, 0.103],
++  fillerConduit: [-1.435, 0.166, -0.522, -0.698, 0.313, 0.039],
++  doorHinges: [-0.271, 0.414, 0.721, 0.869, 0.816, 0.787, 1],
++  checkStrap: [0.755, 0.603, 0.737, 0.813, 0.617, 0.767, 1],
++  doorBoot: [0.757, 0.521, 0.732, 0.826, 0.549, 0.766, 1],
++  striker: [-1.104, 0.642, 0.723, -0.152, 0.83, 0.765, 1],
++  doorLabels: [-1.059, 0.558, 0.731, -0.152, 0.699, 0.768, 1],
++  jambPlugs: [-1.046, 0.68, 0.745, -0.995, 0.752, 0.76, 1],
++  pillarCover: [-0.371, 0.345, 0.589, 0.052, 1.084, 0.691, 1],
+ }
+ /** Shut away inside a casing. */
+ export const INNER = new Set<string>('gbSealInput gbBearingMainFront gbWasher36 gbWasher26 gbMainshaft gbNeedle3 gbGear3 gbRing3 gbSpring3 gbHub34 gbSleeve34 gbSpring4 gbRing4 gbGear4 gbNeedle4 gbCollar45 gbNeedle5 gbGear5 gbRing5 gbSpring5 gbHub5 gbSleeve5 gbSpringR gbRingR gbCollar5 gbConeRing gbBearingMainRear gbShimMain gbOilGuideM gbGutter gbOilGuideC gbNeedleCounter gbCountershaft gbNeedle1 gbGear1 gbDamper1 gbRing1 gbSpring1 gbHub12 gbSleeve12 gbSpring2 gbRing2 gbDamper2 gbCollar2 gbNeedle2 gbGear2 gbGear3c gbGear4c gbGear5c gbBearingCounterIn gbBearingCounterOut gbSnapRing gbWasher22 gbLocknut gbFork12 gbFork34 gbFork5 gbPiece5R gbWasher8 gbBolt8 gbBall gbBallSpring gbIdler gbIdlerShaft gbReverseFork gbReverseForkBolt gbLockCam gbLockCamBolt gbSelectSpringCollar gbSelectSpring gbSelectSpringPlate gbInterlock gbShiftArm gbWasherArm gbBoltArm gbMagnet gbCarrier gbFinalGear gbFinalBolt gbSpeedoGear gbShimDiff gbPinionShaft gbPinion gbSideGear'.split(' '))
+diff --color -ruN a/ui/find/Card.tsx b/ui/find/Card.tsx
+--- a/ui/find/Card.tsx	2026-12-31 23:52:35.983432278 +0000
++++ b/ui/find/Card.tsx	2026-12-31 23:52:36.008432151 +0000
+@@ -13,6 +13,7 @@
+ import { HowWeKnow, Numbers } from '../numbers/Numbers'
+ import { HEAD_NOTE, useActs, useSeatNote } from './acts'
+ import { GUESSED, left, warned } from './guessed'
++import { SPOTS } from './spots'
+ import { careOf, holdsFor, neighbour, PAIRED, reachOf, whereIs } from './targets'
+ 
+ /** Restores what was on screen, or brings back parts that were hidden. */
+@@ -70,7 +71,7 @@
+         <Locator box={t.box} pair={PAIRED.has(t.id)} where={where} />
+         <button type="button" className="btn wide" aria-pressed={solo === 'only'} onClick={() => way('only')}>Show it alone</button>
+         <details className="extra" open={extra} onToggle={e => setExtra(e.currentTarget.open)}><summary>More for this part</summary>
+-          <div className="pair"><button type="button" className="btn" aria-pressed={solo === 'ghost'} onClick={() => way('ghost')}>Fade the rest</button><button type="button" className="btn" onClick={hidePart}>Hide it</button></div>
++          <div className="pair"><button type="button" className="btn" aria-pressed={solo === 'ghost'} onClick={() => way('ghost')}>Fade the rest</button>{!SPOTS[t.id]?.mesh.cut && <button type="button" className="btn" onClick={hidePart}>Hide it</button>}</div>
+           <div className="pair"><button type="button" className="btn" onClick={() => step(-1)}>Previous nearby</button><button type="button" className="btn" onClick={() => step(1)}>Next nearby</button></div>
+           <button type="button" className="btn wide" onClick={copy}>{copied ? 'Link copied' : 'Copy a link to this part'}</button>
+         </details>
+diff --color -ruN a/ui/find/care.test.ts b/ui/find/care.test.ts
+--- a/ui/find/care.test.ts	2026-12-31 23:52:35.983432278 +0000
++++ b/ui/find/care.test.ts	2026-12-31 23:52:36.008432151 +0000
+@@ -6,15 +6,15 @@
+ 
+ /** What can hurt someone, by kind, and the cards that must say so in the notice that shows without a tap. A card that goes missing here has lost its warning in a merge: put the warning back, do not shorten the list. */
+ const GROUPS: [string, string, RegExp][] = [
+-  ['airbag nearby', 'steering seats seatFootCovers dash glovebox gloveInner radio cluster cabinTrim beltAdjuster wiperLever lightLever hazardSwitch', /airbag.*negative battery lead off.*at least 3 minutes.*yellow/i],
+-  ['airbag itself', 'airbag sideAirbag srsUnit pretensioner impactSensor', /never knock, unplug or test.*can go off/i],
+-  ['air conditioning pressure', 'compressor radiator hvEvaporator hvValve hvAcPipes hvValveCover hvSensor hvCase hvMatrix hvEvapDuct acPipes acLow acHigh acSwitch acCondenser', /air conditioning.*under pressure.*never open its pipes/i],
++  ['airbag nearby', 'steering seats seatFootCovers dash glovebox gloveInner radio cluster cabinTrim beltAdjuster wiperLever lightLever hazardSwitch bPillarTrim frontSillTrim carpet', /airbag.*negative battery lead off.*at least 3 minutes.*yellow/i],
++  ['airbag itself', 'airbag sideAirbag srsUnit pretensioner impactSensor seatBelts', /never knock, unplug or test.*can go off/i],
++  ['air conditioning pressure', 'compressor radiator hvEvaporator hvValve hvAcPipes hvValveCover hvSensor hvCase hvMatrix hvEvapDuct acPipes acLow acHigh acSwitch acCondenser acLabel', /air conditioning.*under pressure.*never open its pipes/i],
+   ['hot coolant', 'radiator radiatorCap coolantTank waterPump thermostat coolantSensor hvMatrix hvMatrixCover hvHoses hvCase', /never open the cooling system while (it|the engine) is hot/i],
+   ['hot oil or exhaust', 'sump gbDrain gbFiller oilFilter oilSwitch egr exhaust exhaustManifold catalyst rearSilencer o2Front o2Rear', /hot/i],
+   ['fans', 'radiator radiatorCap coolantTank belt alternator compressor acCondenser', /fans can start by themselves/i],
+   ['brakes', 'brakeF brakeR brakePipes servo absUnit brakePipeNuts', /press the pedal until it is hard before you drive/i],
+   ['spring force', 'strut', /never undo the nut.*without a spring compressor/i], ['spring force', 'rearSpring', /support the axle.*spring can come out/i],
+-  ['fuel', 'tank injectors canister purgeValve fuelCap fuelFlap', /petrol.*catches fire easily.*no flames/i],
++  ['fuel', 'tank injectors canister purgeValve fuelCap fuelFlap fillerGuard fillerConduit', /petrol.*catches fire easily.*no flames/i],
+   ['fuel pressure', 'injectors', /under pressure.*spray out/i], ['rolling away', 'handbrake', /block the wheels before/i], ['falling glass', 'windowRegulator', /glass drops.*trap fingers/i], ['falling lid', 'gasStruts bonnetStay', /falls without.*hold it first/i],
+   ['battery', 'battery batteryTerminals batteryTray', /negative lead off first.*both posts.*no flames.*acid/i],
+   ['live cable', 'starter alternator loom', /live even with the key out.*negative battery lead/i],
+diff --color -ruN a/ui/find/find.test.ts b/ui/find/find.test.ts
+--- a/ui/find/find.test.ts	2026-12-31 23:52:35.983432278 +0000
++++ b/ui/find/find.test.ts	2026-12-31 23:52:36.008432151 +0000
+@@ -29,7 +29,7 @@
+   'engine light': 'egr', 'water in boot': 'bootFloor', 'water leak': 'bootFloor', 'wet carpet': 'bootFloor', 'gearbox bearing': 'gbBearingMainFront', 'input shaft bearing': 'gbBearingMainFront',
+   'whining noise': 'gbBearingMainFront', 'rebuild gearbox': 'gearCase', 'gearbox oil': 'gbFiller', 'cotter pin': 'gbCotterPin', 'ground cable': 'battery', 'glovebox': 'glovebox', 'change clutch': 'clutch', 'handbrake': 'handbrake', 'rear caliper': 'brakeR',
+   'brake pads': 'brakeF', 'pollen filter': 'hvFilter', 'cabin filter': 'hvFilter', 'air filter': 'airbox', 'washer jet': 'washerBottle', 'washer fluid': 'washerBottle', 'wiper blade': 'wipers',
+-  'fold seats': 'magic', 'magic seats': 'magic', 'flat tyre': 'spareWheel', 'jacking points': '', 'jack': 'toolKit', 'towing eye': '', 'obd port': '', 'airbag': 'airbag', 'airbag light': 'airbag',
++  'fold seats': 'magic', 'magic seats': 'magic', 'flat tyre': 'spareWheel', 'jacking points': '', 'jack': 'toolKit', 'towing eye': 'towingEye', 'tow hook': 'towingEye', 'seat belt': 'seatBelts', 'floor mat': 'floorMats', carpet: 'carpet', 'heel plate': 'carpet', 'door hinge': 'doorHinges', 'check strap': 'checkStrap', striker: 'striker', bulkhead: 'bulkhead', firewall: 'bulkhead', 'inner wing': 'innerWing', 'b pillar trim': 'bPillarTrim', 'obd port': '', 'airbag': 'airbag', 'airbag light': 'airbag',
+   'radio': 'radio', 'remove radio': 'radio', 'door lock': 'doorLatch', 'central locking': 'doorLatch', 'wheel bearing': 'brakeF', 'drop link': 'subframe', 'drain plug': 'sump',
+   'ac service port': 'acLow', 'low pressure port': 'acLow', 'high pressure port': 'acHigh', 'regas': 'acLow', 'ac charging point': 'acLow', 'ac pressure switch': 'acSwitch', 'ac pipes': 'acPipes',
+   'coolant': 'coolantTank', 'ac condenser': 'acCondenser', condenser: 'acCondenser', 'rust': 'brakePipes', 'bonnet': 'bonnet', 'open bonnet': 'bonnetRelease', 'boot': 'tailgate', 'aux': 'radio', 'catalytic converter': 'catalyst',
+@@ -133,3 +133,10 @@
+ it('knows which edge a panel lies at', () => {
+   expect([edgeOf(8, 374, 390), edgeOf(8, 320, 844), edgeOf(516, 320, 844), edgeOf(12, 340, 1280), edgeOf(968, 300, 1280)]).toEqual(['bottom', 'left', 'right', 'left', 'right'])
+ })
++it('lists the fixings and torques we hold on the cards of belts, hinges, check straps and strikers', async () => {
++  const { FIXINGS } = await import('../../data/fixings'), { holdsFor } = await import('./targets'), { torques } = await import('../numbers/lookup')
++  const on = (id: string) => FIXINGS.filter(f => [f.holds, ...(f.also ?? [])].some(h => holdsFor(h, TARGETS.get(id)!)))
++  expect(['seatBelts', 'striker', 'doorHinges', 'checkStrap'].map(id => on(id).length)).toEqual([8, 8, 24, 2])
++  for (const f of on('seatBelts')) expect(f.torque, f.id).toMatch(/^32 N·m/)
++  expect(torques.get('seatBelts')!.map(t => t.value).join()).toMatch(/32/); expect(torques.get('striker')!.map(t => t.value + t.how).join()).toMatch(/18.*US manual/)
++})
+diff --color -ruN a/ui/find/guessed.ts b/ui/find/guessed.ts
+--- a/ui/find/guessed.ts	2026-12-31 23:52:35.983432278 +0000
++++ b/ui/find/guessed.ts	2026-12-31 23:52:36.008432151 +0000
+@@ -1,7 +1,7 @@
+ /** Guesses that matter to somebody using the card: where the part or its bolt is, a route, a size to buy, whether the car has it.
+  * Shown beside the place on the card. Every other guess is named only under "How we know". */
+ const LIST: Record<string, string> = {
+-  'Position estimated': 'thermostat ecu fuseBox hvMatrix hvDrain hvFeet bonnetRelease headlampAdjusters acLow acHigh acSwitch horn canister crankSensor camSensor coolantSensor knockSensor oilSwitch mapSensor pedalSensor o2Rear absFront absRear brakeSwitch gbFiller gbDrain gbSealingScrew gbSetScrew gbShiftCoverBolt gbReverseForkBolt gbLockCamBolt gbRollerBolt gbVssBolt gbBreatherClamp gbBreatherBracketBolt gbHarnessStay gbFluidDamper gbFluidBracket gbHeatCoverBolt gbDowel8 gbDowelEngine',
++  'Position estimated': 'thermostat ecu fuseBox hvMatrix hvDrain hvFeet bonnetRelease headlampAdjusters acLow acHigh acSwitch horn canister crankSensor camSensor coolantSensor knockSensor oilSwitch mapSensor pedalSensor o2Rear absFront absRear brakeSwitch gbFiller gbDrain gbSealingScrew gbSetScrew gbShiftCoverBolt gbReverseForkBolt gbLockCamBolt gbRollerBolt gbVssBolt gbBreatherClamp gbBreatherBracketBolt gbHarnessStay gbFluidDamper gbFluidBracket gbHeatCoverBolt gbDowel8 gbDowelEngine bonnetStops doorHinges checkStrap doorBoot striker jambPlugs pillarCover',
+   'Number and position estimated': 'gbFluidBolt',
+   'Position of one bolt estimated': 'engineMount gbLowerPlateBolt',
+   'Position of the jacking notches estimated': 'frSill',
+diff --color -ruN a/ui/find/places.ts b/ui/find/places.ts
+--- a/ui/find/places.ts	2026-12-31 23:52:35.983432278 +0000
++++ b/ui/find/places.ts	2026-12-31 23:52:36.008432151 +0000
+@@ -143,9 +143,9 @@
+   seats: p('cabin', '', 'seat driver passenger chair', { from: [-0.1, 0.35, 1] }), magic: p('cabin', 'behind the front seats', 'rear seats back seat fold flat headrests head restraints', { from: [0.6, 0.6, 0.8], open: ['RR'] }),
+   glovebox: p('cabin', 'in front of the passenger', 'glove box compartment lid handle catch storage', { core: [[0.59, 0.9, -0.42, 0.66, 0.95, -0.29]], from: [-1, 0.3, -0.4], open: ['FL'] }), gloveInner: p('cabin', 'behind the glovebox lid', 'inner glove box liner insert', { from: [-1, 0.25, -0.35], open: ['FL'], reach: 'Airbag parts sit in this area: read Honda\'s airbag precautions before you start. Open the glovebox lid first.' }),
+   dash: p('cabin', '', 'dashboard fascia', { from: [-1, 0.35, 0.1] }), pedals: p('cabin', 'in the driver\'s footwell', 'clutch pedal brake pedal accelerator gas pedal', { core: [[0.84, 0.42, 0.17, 1.16, 0.85, 0.46]], from: [-1, 0.1, 0.15] }),
+-  steering: p('cabin', 'in front of the driver', 'steering wheel horn column', { core: [[0.31, 0.74, 0.13, 0.5, 1.13, 0.53]], from: [-1, 0.35, -0.1] }), lever: p('cabin', 'between the front seats', 'gearstick gear stick shifter gear knob', { from: [-0.8, 0.8, 0.4], core: [[0.31, 0.46, -0.07, 0.45, 0.72, 0.07]] }),
++  steering: p('cabin', 'in front of the driver', 'steering wheel horn column', { core: [[0.31, 0.74, 0.13, 0.5, 1.13, 0.53]], from: [-0.5, 0.6, 1] }), lever: p('cabin', 'between the front seats', 'gearstick gear stick shifter gear knob', { from: [-0.5, 0.6, -0.5], core: [[0.31, 0.46, -0.07, 0.45, 0.72, 0.07]] }),
+   radio: p('cabin', 'in the middle of the dash', 'stereo cd player head unit audio', { from: [-1, 0.2, 0.1] }), heater: p('cabin', 'in the middle of the dash, below the radio', 'heating climate fan speed demist hvac blower air con switch', { from: [-1, 0.25, 0.1] }),
+-  cluster: p('cabin', 'behind the steering wheel', 'speedometer speedo rev counter tachometer dials gauges warning light fuel gauge dash lights', { from: [-1, 0.2, 0] }), console: p('cabin', 'between the front seats', 'cup holder 12v socket cigarette lighter tray', { from: [-0.6, 1, 0.5] }),
++  cluster: p('cabin', 'behind the steering wheel', 'speedometer speedo rev counter tachometer dials gauges warning light fuel gauge dash lights', { from: [-1, 0.3, 0.5] }), console: p('cabin', 'between the front seats', 'cup holder 12v socket cigarette lighter tray', { from: [-0.6, 1, 0.5] }),
+   handbrake: p('cabin', 'between the front seats', 'parking brake emergency brake e-brake hand brake handbrake cable handbrake switch parking brake switch equaliser ratchet', { plain: true, core: [[-0.02, 0.46, -0.05, 0.25, 0.6, 0.01]], from: [-0.85, 0.6, 0.06] }), fuseCover: p('cabin', 'under the dash, by the driver\'s right knee', 'fuse lid panel', { from: [-1, 0.05, 0.3], reach: 'From the driver\'s seat or the open driver\'s door.' }),
+   ecu: p('cabin', 'behind the dash', 'engine computer ecu ecm brain control module', { core: [[0.7, 0.35, -0.78, 0.99, 0.9, -0.13]], from: [-1, 0.3, 0.2], reach: TRIM }), srsUnit: p('cabin', 'under the middle of the dash', 'airbag computer srs light module', { core: [[0.6, 0.2, -0.15, 0.95, 0.45, 0.15]], from: [-1, 0.5, 0.4], reach: SRS }),
+   airbag: p('cabin', 'in the steering wheel and above the glovebox', 'srs air bag', { from: [-1, 0.4, 0], reach: SRS }), sideAirbag: p('cabin', 'in the outer edge of the front seat backs', 'srs air bag seat', { from: [0.3, 0.3, 1], reach: SRS }),
+diff --color -ruN a/ui/find/shell.ts b/ui/find/shell.ts
+--- a/ui/find/shell.ts	1970-01-01 00:00:00.000000000 +0000
++++ b/ui/find/shell.ts	2026-12-31 23:52:36.008432151 +0000
+@@ -0,0 +1,61 @@
++import type { Place } from './places'
++import type { Spot } from './spots'
++
++/* Cards for the body, the cabin's lining and what hangs under the floor: things that are drawn, but that belong to no other part.
++   They are found by the names of their meshes. scene/find/clicks.test.ts builds the whole car and names any that lose theirs. */
++const spot = (name: string, text: string, level: 'sourced' | 'derived' | 'estimated', note: string, names: string[], place: Place, part?: string): Spot => ({ name, text, evidence: { level, note }, mesh: { names }, place, part })
++const DOOR = 'Photos of 2008 cars. Size and position estimated.', UNDER = 'Photos of the underside. Height and shape estimated.'
++export const SHELL: Record<string, Spot> = {
++  // the body round the engine
++  innerWing: spot('Inner wings', 'The painted steel on each side of the engine bay, with the strut towers.', 'estimated', 'Photos. Shape estimated.',
++    ['inner-wing', 'wing-grommets'], { area: 'bay', near: 'at the sides of the engine bay', also: 'inner fender apron strut tower inner wing panel', from: [0.3, 1, -0.6] }),
++  bulkhead: spot('Bulkhead', 'The steel wall between the engine bay and the cabin, with sound-deadening felt on it.', 'estimated', 'Pipe holes: Honda\'s drawings. Shape estimated.',
++    ['bulkhead', 'bulkhead-felt'], { area: 'bay', near: 'behind the engine', also: 'firewall fire wall dash panel sound deadening insulation', from: [1, 0.6, 0] }),
++  mountPocket: spot('Engine mount pocket', 'A pocket in the side of the wheel well that makes room for the engine mount.', 'estimated', 'Mount bolt: Honda\'s frame chart. Shape estimated.',
++    ['mount-pocket'], { area: 'bay', near: 'beside the engine mount, on the driver\'s side', also: 'engine mount recess wheel well pocket', from: [0.5, 1.6, 0] }),
++  bonnetStops: spot('Bonnet stops', 'Rubber buffers that the shut bonnet rests on.', 'estimated', 'Photos. Size and position estimated.',
++    ['bonnet-stops'], { area: 'bay', near: 'at the front corners, on the panel over the radiator', also: 'hood bump stop rubber buffer bonnet rattle bonnet rubber', from: [0.7, 1, 0.3], core: [[1.68, 0.7, 0.35, 1.75, 0.75, 0.47]] }),
++  frontLabel: spot('Blue label on the front panel', 'A printed label.', 'derived', 'Photo of an engine bay, in which its wording cannot be read.',
++    ['front-label'], { area: 'bay', near: 'on the panel over the radiator', also: 'sticker blue label front panel sticker', from: [0.4, 1, 0] }),
++  acLabel: spot('Air conditioning label', 'Says which gas the air conditioning holds: HFC134a, also called R134a.', 'derived', 'Photo of an engine bay.',
++    ['ac-label'], { area: 'bay', near: 'on the panel over the radiator', also: 'refrigerant sticker r134a hfc134a gas type aircon', from: [0.4, 1, 0] }),
++  // lining of the cabin
++  carpet: spot('Carpet', 'Covers the floor, the tunnel and the front wheel housings.', 'estimated', 'Photos. Edges and thickness estimated.',
++    ['carpet'], { area: 'cabin', near: 'on the floor', also: 'floor carpet floor covering heel plate heel pad', from: [-1, 1, 1] }),
++  floorMats: spot('Rear floor mats', 'Loose mats in the rear footwells.', 'estimated', 'Size and shape estimated.',
++    ['floor-mats'], { area: 'cabin', near: 'in front of the rear seats', also: 'floor mat car mat mats rubber mat', from: [-0.5, 1.6, 1], open: ['RR'] }),
++  seatBelts: spot('Seat belts', 'In the front belts, a small explosive charge pulls the belt tight in a crash. Have a garage replace any belt worn in a crash, and one that is frayed or does not lock.', 'estimated', 'Tensioners at the front: Honda UK brochures, 2005 and 2006. Belts worn in a crash: Honda\'s 2008 US Fit handbook. Rear belts: photos. Run of the front belts and anchors estimated.',
++    ['seat-belt'], { area: 'cabin', near: 'on the centre pillars and beside the rear seats', also: 'seat belt seatbelt safety belt webbing strap belt anchor belt tongue', from: [0, 0.3, -1], open: [] }),
++  bPillarTrim: spot('Centre pillar trim', 'The light cover on the upper part of the pillar between the doors.', 'estimated', 'Edges: photos. Depth estimated.',
++    ['b-pillar-trim'], { area: 'cabin', near: 'between the front and rear doors', also: 'b pillar trim b-pillar trim pillar cover pillar panel door post', from: [0.5, 0, 0] }),
++  frontSillTrim: spot('Front sill and lower pillar trim', 'Dark plastic along the sill inside each front door and up the lower half of the centre pillar.', 'estimated', 'Edges: photos. Depth estimated.',
++    ['front-sill-trim'], { area: 'cabin', near: 'along the sill inside each front door', also: 'sill trim scuff plate sill cover lower b pillar trim b-pillar', from: [0.4, 1, 1], open: ['FR'] }),
++  // under the floor
++  rearCrossMember: spot('Rear cross member', 'Steel across the back of the car, under the boot floor.', 'estimated', 'Photos of the underside. Shape estimated.',
++    ['rear-cross-member'], { area: 'under', near: 'at the very back', also: 'rear crossmember rear panel steel', from: [-1, -1, 0.2] }),
++  towingEye: spot('Rear towing eye', 'A bent steel bar under the back of the car. Your car\'s handbook says how it may be used.', 'derived', 'Lowest point: Honda\'s frame chart. Shape of the bar estimated.',
++    ['towing-eye'], { area: 'under', near: 'at the very back, in the middle', also: 'tow eye tow hook towing hook tow loop towing eye recovery eye tie down', reach: 'From behind the car, low down.', from: [-1, -0.45, 0.4] }),
++  railLinks: spot('Rail brackets', 'Flat steel plates that tie the sill to the side rail.', 'estimated', 'Honda\'s drawing. Size estimated.',
++    ['rail-links'], { area: 'under', near: 'ahead of the rear wheels', also: 'rear support bracket link plate brace', from: [0.3, -1, 0.5] }),
++  floorBeam: spot('Removable floor beam', 'Bolted across the mouth of the tunnel.', 'derived', UNDER,
++    ['floor-beam'], { area: 'under', near: 'behind the fuel tank', also: 'centre cross beam center cross beam tunnel brace', from: [0.3, -1, 0.3] }),
++  fillerGuard: spot('Cover over the fuel filler pipe', 'A long tray that shields the pipe between the filler and the tank.', 'derived', UNDER,
++    ['filler-guard'], { area: 'under', near: 'in the tunnel, behind the fuel tank', also: 'filler pipe guard tunnel cover shield', from: [-0.3, -1, 0.3] }),
++  fillerConduit: spot('Fuel filler pipe channel', 'A slotted plastic channel that carries the filler pipe under the rear axle beam to the passenger\'s side.', 'derived', UNDER,
++    ['filler-conduit'], { area: 'under', near: 'ahead of the spare wheel well', also: 'filler neck cover pipe conduit duct', from: [-0.3, -1, -0.3] }),
++  // round the doors
++  doorHinges: spot('Door hinges', 'Two to each door, bolted to the pillar.', 'derived', DOOR,
++    ['door-hinges', 'door-hinge-bolts'], { area: 'doors', near: 'at the front edge of each door', also: 'door hinge hinge bolts door drops door sags', from: [0.2, 0.3, 1], open: ['FR', 'RR'], core: [[0.4, 0.3, 0.5, 1.1, 1.1, 0.9]] }, 'body'),
++  checkStrap: spot('Door check straps', 'Hold a door open and stop it from swinging too far.', 'derived', 'Honda\'s parts drawing. Size and position estimated.',
++    ['check-strap'], { area: 'doors', near: 'between the hinges', also: 'door check strap door stop door stay door limiter check link check arm', from: [-1, 0, 1], open: ['FR', 'RR'], core: [[0.4, 0.3, 0.4, 1.1, 1.1, 1.1]] }, 'body'),
++  doorBoot: spot('Door wiring boots', 'Pleated rubber tubes that carry the wires from the body into each door.', 'derived', DOOR,
++    ['door-boot'], { area: 'doors', near: 'between the hinges', also: 'door wiring boot door gaiter door loom rubber door grommet wires', from: [-1, 0, 1], open: ['FR', 'RR'], core: [[0.4, 0.3, 0.4, 1.1, 1.2, 1.1]] }, 'body'),
++  striker: spot('Door strikers', 'The steel loops on the pillars that the door locks close round.', 'derived', DOOR,
++    ['striker'], { area: 'doors', near: 'on the pillar behind each door', also: 'striker plate door catch latch loop door pin door will not shut', from: [0.5, 0.3, 1], open: ['FR', 'RR'], core: [[-0.6, 0.3, 0.4, 0, 1.2, 0.9]] }, 'body'),
++  doorLabels: spot('Labels in the door openings', 'One gives the tyre pressures: read them on your own car, on the driver\'s side. The others warn about the airbags and about children.', 'derived', 'Photos of a 2008 car, in which the small print cannot be read.',
++    ['jamb-label'], { area: 'doors', near: 'on the pillars, seen with a door open', also: 'tyre pressure sticker tire pressure label tyre placard door jamb sticker airbag label', from: [0.5, 0.3, 1], open: ['FR', 'RR'] }, 'body'),
++  jambPlugs: spot('Rubber buffers and plugs in the door openings', 'The buffer stops the rear door from rattling. The plug closes a hole in the steel.', 'derived', DOOR,
++    ['jamb-buffer', 'jamb-plug'], { area: 'doors', near: 'on the pillar behind each rear door', also: 'door buffer bump stop blanking plug door rattle', from: [-1, 0.3, 1], open: ['RR'] }, 'body'),
++  pillarCover: spot('Black cover on the centre pillar', 'Covers the edge of the pillar between the door seals.', 'derived', DOOR,
++    ['pillar-cover'], { area: 'doors', near: 'between the front and rear doors', also: 'b pillar cover door post cover', from: [0, 0.2, 1], open: ['FR', 'RR'] }, 'body'),
++}
+diff --color -ruN a/ui/find/spots.ts b/ui/find/spots.ts
+--- a/ui/find/spots.ts	2026-12-31 23:52:35.983432278 +0000
++++ b/ui/find/spots.ts	2026-12-31 23:52:36.008432151 +0000
+@@ -1,3 +1,4 @@
++import { SHELL } from './shell'
+ import type { PartInfo } from '../../data/parts'
+ import type { Opening } from '../../store'
+ import type { Box, Place } from './places'
+@@ -10,7 +11,7 @@
+ const both = ([a, b, c, d, e, f]: Box): Box[] => [[a, b, c, d, e, f], [a, b, -f, d, e, -c]]
+ export const SPOTS: Record<string, Spot> = {
+   bonnetRelease: spot('Bonnet release', 'Lever that unlocks the bonnet. The bonnet then rises a little and is held by a second catch at the front edge.', 'estimated', 'Photos. Size and position estimated.',
+-    { boxes: [[0.77, 0.42, 0.66, 0.84, 0.46, 0.71]] }, { plain: true, area: 'cabin', near: 'by the driver\'s door, low down beside the sill', also: 'hood release latch lever open bonnet pull handle', reach: 'Open the driver\'s door and look low down, ahead of the seat.', from: [-0.8, 0.8, -0.6], open: ['FR'] }),
++    { boxes: [[0.77, 0.42, 0.66, 0.84, 0.46, 0.71]] }, { plain: true, area: 'cabin', near: 'by the driver\'s door, low down beside the sill', also: 'hood release latch lever open bonnet pull handle', reach: 'Open the driver\'s door and look low down, ahead of the seat.', from: [-1, 0.3, 0.2], open: ['FR'] }),
+   bonnetCatch: spot('Bonnet catch', 'Holds the bonnet shut at the front edge. After pulling the release inside, lift the bonnet a little and work the safety catch here.', 'derived', 'Honda drawing. Sizes estimated.',
+     { names: ['bonnet-lock'] }, { plain: true, area: 'bay', near: 'at the front edge', also: 'hood latch lock safety catch', from: [0.7, 1, 0.2] }),
+   fuseBoxCabin: spot('Fuse box inside the car', 'Fuses for the cabin, behind a cover under the dash.', 'estimated', 'Two fuse diagram sites and Honda\'s drawing. Layout and exact position estimated.',
+@@ -149,7 +150,7 @@
+   wiperLever: spot('Wiper switch', 'Lever on the right of the steering column, for the wipers and washers.', 'derived', 'Photos of 2008 cars.',
+     { cut: [[0.445, 0.893, 0.43, 0.55, 0.975, 0.535]] }, { plain: true, area: 'cabin', near: 'on the right of the steering column', also: 'wiper switch wiper stalk wiper lever washer switch rear wiper switch column switch combination switch', from: [-0.64, 0.53, 0.56] }, 'steering'),
+   lightLever: spot('Light and indicator switch', 'Lever on the left of the steering column, for the lights and the indicators.', 'derived', 'Photos of 2008 cars.',
+-    { cut: [[0.445, 0.893, 0.125, 0.55, 0.975, 0.23]] }, { plain: true, area: 'cabin', near: 'on the left of the steering column', also: 'light switch headlight switch lamp switch indicator stalk indicator lever turn signal switch dipped beam main beam high beam switch fog light switch column switch combination switch', from: [-1, 0.5, -0.35] }, 'steering'),
++    { cut: [[0.445, 0.893, 0.125, 0.55, 0.975, 0.23]] }, { plain: true, area: 'cabin', near: 'on the left of the steering column', also: 'light switch headlight switch lamp switch indicator stalk indicator lever turn signal switch dipped beam main beam high beam switch fog light switch column switch combination switch', from: [-1, 0.3, -1] }, 'steering'),
+   hazardSwitch: spot('Hazard light switch', 'Red button between the two middle air vents. It makes all the indicators flash.', 'derived', 'Photos of 2008 cars.',
+     { names: ['hazard-switch'] }, { plain: true, area: 'cabin', near: 'between the middle air vents', also: 'hazard switch hazard button hazard warning lights flashers four way flasher', from: [-1, 0.5, 0.1] }, 'dash'),
+   luggageCover: { ...spot('Luggage cover', 'Roller cover over the boot. It pulls out from a case behind the rear seats and hooks in at each side.', 'derived', 'Photos of 2008 cars.',
+@@ -160,11 +161,13 @@
+     { names: ['aerial'] }, { plain: true, area: 'outside', near: 'at the front of the roof', also: 'antenna radio aerial roof aerial mast', reach: 'From outside.', from: [0.5, 0.6, 1], open: [] }, 'body'), quiet: true },
+ } satisfies Record<string, Spot>)
+ 
++Object.assign(SPOTS, SHELL)
++
+ /** Everyday things that are not in the model. Finding one of these says so instead of showing something else. */
+ export const MISSING: { name: string; also: string; instead?: string }[] = [
+   { name: 'Fuel filter', also: 'fuel petrol filter' },
+   { name: 'Jack', also: 'jack scissor lifting', instead: 'toolKit' },
+-  { name: 'Towing eye', also: 'tow towing eye hook' },
++  { name: 'Front towing eye', also: 'front tow towing eye hook', instead: 'frontBumper' },
+   { name: 'Diagnostic socket', also: 'obd obd2 diagnostic port socket dlc' },
+   { name: 'PCV valve', also: 'pcv crankcase breather positive ventilation valve' },
+   { name: 'Air flow meter', also: 'maf mass air flow sensor airflow meter' },
+diff --color -ruN a/ui/find/targets.ts b/ui/find/targets.ts
+--- a/ui/find/targets.ts	2026-12-31 23:52:35.983432278 +0000
++++ b/ui/find/targets.ts	2026-12-31 23:52:36.008432151 +0000
+@@ -63,8 +63,8 @@
+   egr: STOP + ' Let the engine cool first: exhaust gas flows through this valve, and it and the pipes near it stay hot for a long time after driving.',
+   ...each('battery batteryTerminals batteryTray', BATT), ...each('starter loom', `${LIVE} ${STOP}`), alternator: `${LIVE} ${FANS} ${STOP}`, belt: `${RAISED} Engine off and key out first, and keep hands and sleeves clear: the cooling fans can start by themselves, even with the engine off.`,
+   ...each('radiatorCap coolantTank', `${HOT} ${FANS}`), radiator: `${HOT} ${FANS} The air conditioning part in front of it is under pressure: never open its pipes.`, compressor: `${GAS} ${FANS} ${STOP}`,
+-  ...each('seats steering wiperLever lightLever', `${BAGS} ${GARAGE}`), ...each('seatFootCovers dash glovebox gloveInner radio cluster cabinTrim beltAdjuster hazardSwitch', BAGS), ...each('airbag sideAirbag srsUnit pretensioner impactSensor', 'Never knock, unplug or test these parts yourself: an airbag or belt tensioner can go off.'),
+-  ...each('hvCase hvMatrix', `${GAS} ${NO_OPENING}`), hvEvapDuct: GAS, ...each('fuelCap fuelFlap', VAPOUR), injectors: `Petrol stays under pressure in the rail after the engine is off, and can spray out. ${FUEL}`, ...each('wheel spareWheel toolKit', LIFT), ...each('acPipes acLow acHigh acSwitch', GAS), acCondenser: `${GAS} ${FANS}`, absPlug: `Ignition off before you unplug it. ${GARAGE}`, ...each('brakePipes servo absUnit brakePipeNuts', `${PUMP} ${GARAGE}`), ...each('brakeF brakeR', `Press the pedal until it is hard before you drive. ${RAISED.slice(0, -1)}; do not breathe in brake dust, and leave the job to a garage if it is new to you.`),
++  ...each('seats steering wiperLever lightLever', `${BAGS} ${GARAGE}`), ...each('seatFootCovers dash glovebox gloveInner radio cluster cabinTrim beltAdjuster hazardSwitch bPillarTrim frontSillTrim carpet', BAGS), ...each('airbag sideAirbag srsUnit pretensioner impactSensor seatBelts', 'Never knock, unplug or test these parts yourself: an airbag or belt tensioner can go off.'),
++  ...each('hvCase hvMatrix', `${GAS} ${NO_OPENING}`), hvEvapDuct: GAS, ...each('fuelCap fuelFlap', VAPOUR), ...each('fillerGuard fillerConduit', FUEL), injectors: `Petrol stays under pressure in the rail after the engine is off, and can spray out. ${FUEL}`, ...each('wheel spareWheel toolKit', LIFT), ...each('acPipes acLow acHigh acSwitch acLabel', GAS), acCondenser: `${GAS} ${FANS}`, absPlug: `Ignition off before you unplug it. ${GARAGE}`, ...each('brakePipes servo absUnit brakePipeNuts', `${PUMP} ${GARAGE}`), ...each('brakeF brakeR', `Press the pedal until it is hard before you drive. ${RAISED.slice(0, -1)}; do not breathe in brake dust, and leave the job to a garage if it is new to you.`),
+   strut: `The spring is squeezed with great force: never undo the nut below the top one without a spring compressor. ${GARAGE}`, rearSpring: `Support the axle on a jack before you undo a damper: the axle drops, and the spring can come out. ${GARAGE}`,
+   handbrake: `The car can roll: block the wheels before you slacken or undo it. ${GARAGE}`, windowRegulator: 'The glass drops when its bolts are out: tape it up first. The motor can trap fingers: unplug it before you reach in.',
+   bonnetStay: 'The bonnet falls without its stay: let someone hold it first.', gasStruts: 'The tailgate falls without its struts: let someone hold it first, and leave it to a garage if this is new to you. Filled with gas under pressure: never open, drill or heat one.',

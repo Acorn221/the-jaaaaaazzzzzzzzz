@@ -1,0 +1,87 @@
+diff --color -ruN a/data/numbers.ts b/data/numbers.ts
+--- a/data/numbers.ts	2026-12-31 23:44:14.730038596 +0000
++++ b/data/numbers.ts	2026-12-31 23:44:14.752038481 +0000
+@@ -1269,7 +1269,7 @@
+ @gbWasherArm,gbWasher8
+ Conical spring washer, 8 mm | 90412679000 | 1 | | | eu
+ @gbCotterPin
+-Split pin, 2.0 x 18 mm | 9420120180 | 3 | | | n
++Split pin, 2.0 x 18 mm | 9420120180 | 3 | Two at the gearbox, one at the gear lever | | n
+ @gbForkBoot
+ Release fork boot | 22841PWL000 | 1 | | | eu
+ @gbReleaseFork
+diff --color -ruN a/data/rebuild.ts b/data/rebuild.ts
+--- a/data/rebuild.ts	2026-12-31 23:44:14.730038596 +0000
++++ b/data/rebuild.ts	2026-12-31 23:44:14.752038481 +0000
+@@ -168,7 +168,7 @@
+ export interface ReplacePart {
+   part: ItemId | null
+   name: string
+-  /** 2008 UK number read in Honda's catalogue for this car, or null when it was not read. */
++  /** 2008 UK number read in Honda's catalogue for this car, or Honda's standard number for the size printed there (the note says so). Null when neither is known. */
+   number2008: string | null
+   /** Number for a different car (2007 US 1.5 Fit). A lead for a parts counter, never an order number. */
+   lead?: string
+@@ -251,6 +251,8 @@
+   catClutch: cat('E-18 Clutch and flywheel', 'E-18, drawing SAHEE1800'),
+   catShaft: cat('B-21 Front driveshaft', 'B-21, drawing SAHEB2100'),
+   catCables: cat('B-34 Shift lever', 'B-34, drawing SAHEB3400'),
++  catSteering: cat('Steering gear, right-hand drive', 'view 85256, no. 37'),
++  catBlock: cat('Cylinder block and oil pan', 'view 85270, no. 18'),
+   catHydraulics: cat('B-23-21 Clutch master cylinder, right-hand drive', 'B-23-21, drawing SAHEB2321'),
+   ownersManual: { title: 'Honda Jazz owner\'s manual, Manual Transmission Fluid', page: 'page 302', url: 'https://manualslib.com/manual/811004/Honda-Jazz.html?page=302', covers: 'Honda Jazz. The page names no year or engine.', level: 'honda-earlier' },
+   clubJazz: { title: 'Club Jazz forum, topic 97: noisy manual gearbox and shaft bearings', page: 'replies 1, 2, 37, 41, 42 and 59', url: 'https://clubjazz.org/forum/index.php?topic=97.0', covers: 'UK owners, Jazz 2002 to 2008. Reply 59 is a 2008 1.4 i-DSI.', level: 'owner' },
+@@ -803,14 +805,14 @@
+   rep('gbSealShift', 'Shift shaft oil seal, 18 x 30 x 7 mm', 1, '91215-PHR-003', 'honda', ['leverView', 'catLever']),
+   rep('gbDustSeal', 'Select lever dust seal, 16 x 23 x 5 mm', 1, '91209-PE9-005', 'honda', ['leverView', 'catLever'], { note: 'The 2008 list gives two numbers, 91209-PE9-003 and -005.' }),
+   rep('gbLocknut', '22 mm locknut, countershaft, left-hand', 1, '90201-PB6-020', 'honda', ['counterBuild', 'catCounter'], { note: 'The 2008 list gives this number from gearbox no. 4009203, and 90201-PB6-010 up to 4009202.' }),
+-  rep('gbWasher14', '14 mm washer, drain plug', 1, null, 'honda', ['transHousingView', 'fluid'], { lead: '94109-14000' }),
+-  rep('gbWasher20', '20 mm washer, filler plug', 1, null, 'honda', ['transHousingView', 'fluid'], { lead: '94109-20000' }),
+-  rep('gbWasher12', '12 mm washers, set screws', 2, null, 'honda', ['transHousingView', 'assembly'], { lead: '94109-12000' }),
++  rep('gbWasher14', '14 mm washer, drain plug', 1, '94109-14000', 'honda', ['transHousingView', 'fluid', 'catCase', 'catBlock'], { note: 'The same washer as on the engine oil drain plug.' }),
++  rep('gbWasher20', '20 mm washer, filler plug', 1, '94109-20000', 'honda', ['transHousingView', 'fluid', 'catCase'], { note: "Honda's standard number for a 20 mm washer." }),
++  rep('gbWasher12', '12 mm washers, set screws', 2, '94109-12000', 'honda', ['transHousingView', 'assembly', 'catCase'], { note: "Honda's standard number for a 12 mm washer." }),
+   rep('gbWasher18', '18 mm washer, reversing light switch', 1, null, 'honda', ['transHousingView', 'assembly'], { lead: '90401-P8A-A00' }),
+   rep('gbVssRing', 'O-ring, speed sensor', 1, null, 'honda', ['clutchHousingView', 'assembly'], { lead: '78419-S2R-003' }),
+   rep('gbVssERing', 'E-ring, speed sensor gear', 1, null, 'honda', ['clutchHousingView'], { lead: '78417-S2R-003' }),
+-  rep('gbCotterPin', 'Split pins, gear cables, 2.0 x 18 mm', 2, null, 'honda', ['cables', 'catCables']),
+-  rep('gbCableClip', 'Shift cable clips', 2, null, 'honda', ['cables']),
++  rep('gbCotterPin', 'Split pins, gear cables at the gearbox, 2.0 x 18 mm', 2, '94201-20180', 'honda', ['cables', 'catCables', 'catSteering'], { note: 'A third is at the gear lever. Replace it if the cable comes off there.' }),
++  rep('gbCableClip', 'Shift cable clips, at the gearbox', 2, null, 'honda', ['cables', 'catCables'], { note: 'A third is at the gear lever. ' + NOT_READ }),
+   rep('gbSlaveCup', 'Slave cylinder piston cup', 1, null, 'honda', ['slaveView'], { note: 'Only if the cylinder is taken apart. The number was not read.' }),
+   rep('gbSlaveORing', 'O-ring, clutch line at the slave cylinder', 1, null, 'honda', ['slave', 'slaveView'], { note: 'Only if the line is opened. The number was not read.' }),
+   rep('gbRollPin', 'Roll pins, clutch line at the slave cylinder', 2, null, 'honda', ['slaveView'], { note: 'Only if the line is opened. The number was not read.' }),
+@@ -820,7 +822,7 @@
+   rep(null, 'Spindle nuts, 22 mm', 2, null, 'honda', ['shaftInstall', 'install']),
+   rep(null, 'Front subframe bolts, 14 x 1.5 mm', 4, null, 'honda', ['install']),
+   rep(null, 'Split pins and lock pins, track rods and lower arms', null, null, 'honda', ['install', 'shaftInstall']),
+-  rep('gbBearingMainFront', 'Mainshaft ball bearing, clutch side, 26 x 52 x 15 mm', 1, '91002-PHR-003', 'measure', ['catClutchCase', 'faultList'], { note: 'If a shaft bearing is noisy, replace all seven bearings.' }),
++  rep('gbBearingMainFront', 'Mainshaft ball bearing, clutch side, 26 x 52 x 15 mm', 1, '91002-PHR-003', 'measure', ['catClutchCase', 'faultList'], { note: 'If a shaft bearing is noisy, replace all seven bearings. Parts sellers give 91002-PHR-013 as the later number.' }),
+   rep('gbBearingMainRear', 'Mainshaft ball bearing, outer end, 26 x 72 x 15.5 mm', 1, '91004-PLW-A01', 'measure', ['catMain', 'faultList']),
+   rep('gbNeedleCounter', 'Countershaft needle bearing, 34 x 59 x 20 mm', 1, '91101-PHR-003', 'measure', ['catClutchCase', 'faultList']),
+   rep('gbBearingCounterIn', 'Countershaft ball bearing, inner, 6205 special', 1, '91006-PHR-003', 'measure', ['catCounter', 'faultList']),
+@@ -874,7 +876,7 @@
+   { id: 'hydraulicTorque', rank: 8, what: 'Torques for the clutch hydraulic damper, its bracket and the banjo bolt.', risk: 'A leak in the clutch line.', settle: `${M2008}, clutch hydraulics for right-hand drive.`, parts: ['gbFluidDamper', 'gbFluidBracket', 'gbFluidBolt', 'gbBanjoBolt'] },
+   { id: 'forkBolt', rank: 9, what: 'Torque of the release fork pivot bolt and of the 10 mm mount studs.', risk: 'Little if they stay in place.', settle: `${M2008}, clutch and engine mount sections.`, parts: ['gbReleaseForkBolt', 'gbMountStud'] },
+   { id: 'reuse', rank: 10, what: 'Whether the final driven gear bolts, flywheel bolts, spring washers and snap rings may be used again.', risk: 'A stretched bolt can work loose inside the gearbox.', settle: 'Ask the Honda parts counter. New bolts are the safe choice.', parts: ['gbFinalBolt', 'gbWasher36', 'gbWasher22', 'gbSnapRing'] },
+-  { id: 'numbers', rank: 11, what: '2008 part numbers for the sealing washers, O-ring, E-ring, clips, pins and driveshaft rings.', risk: 'A wrong washer leaks.', settle: "Honda's 2008 UK parts list, transmission case, clutch release, shift lever and driveshaft pages, by VIN.", parts: ['gbWasher12', 'gbWasher14', 'gbWasher18', 'gbWasher20', 'gbVssRing', 'gbVssERing', 'gbCableClip', 'gbCotterPin', 'gbShaftSetRing'] },
++  { id: 'numbers', rank: 11, what: '2008 part numbers for the 18 mm sealing washer, O-ring, E-ring, clips and driveshaft rings.', risk: 'A wrong washer leaks.', settle: "Honda's 2008 UK parts list, transmission case, clutch release, shift lever and driveshaft pages, by VIN.", parts: ['gbWasher18', 'gbVssRing', 'gbVssERing', 'gbCableClip', 'gbShaftSetRing'] },
+   { id: 'lengths', rank: 12, what: 'Lengths of the gearbox-to-engine bolts and the mount bolts.', risk: 'A long bolt in a short hole breaks the casting.', settle: 'Push each bolt through a card with a sketch of the holes as it comes out.', parts: [] },
+   { id: 'noLimit', rank: 13, what: 'Wear limits for the friction dampers, synchro springs, detent springs, select spring and the bearings, and the gap of the outer 5th synchro ring against the tapered cone ring.', risk: 'Wear has to be judged by eye.', settle: 'Compare with a new part. Honda asks only for a check of wear and operation.', parts: ['gbDamper1', 'gbDamper2', 'gbSpring1', 'gbSpring2', 'gbSpring3', 'gbSpring4', 'gbSpring5', 'gbSpringR', 'gbRingR', 'gbConeRing', 'gbBallSpring', 'gbSelectSpring'] },
+ ]
+diff --color -ruN a/scene/gearbox/items.ts b/scene/gearbox/items.ts
+--- a/scene/gearbox/items.ts	2026-12-31 23:44:14.739038549 +0000
++++ b/scene/gearbox/items.ts	2026-12-31 23:44:14.760038439 +0000
+@@ -187,9 +187,9 @@
+   gbHeatCover: item('Heat cover, right driveshaft', 'Metal strap round the right inner joint.', `${HB} (drawing SAHEB2100)`, EST),
+   gbHeatCoverBolt: item('6 mm bolts, heat cover', 'Three, 6 x 14 mm: two above and one below.', `${HB} (drawing SAHEB2100)`, 'The size is printed there. Count and positions estimated.'),
+   // gear cables, gearbox end
+-  gbCableClip: item('Shift cable clips', 'Two, holding the cables in the bracket. Honda says to replace them.', SH, EST),
+-  gbCableWasher: item('Washers, cable ends', 'Four: on each cable end one of 1.6 mm and one of 0.5 mm, both between the eye and the split pin.', SH, `${KIT} both thicknesses. Diameters, and which of the two lies next to the eye, are estimated.`),
+-  gbCotterPin: item('Split pins, cable ends', 'Two, one through each lever pin. Honda says to replace them.', SH, EST),
++  gbCableClip: item('Shift cable clips', 'Two at the gearbox, holding the cables in the bracket. A third is at the gear lever. Honda says to replace them.', SH, EST),
++  gbCableWasher: item('Washers, cable ends', 'Four: on each cable end one of 1.6 mm and one of 0.5 mm, both between the eye and the split pin. The gear lever end has one more washer.', SH, `${KIT} both thicknesses. Diameters, and which of the two lies next to the eye, are estimated.`),
++  gbCotterPin: item('Split pins, cable ends', 'Two at the gearbox, one through each lever pin. A third is at the gear lever. Honda says to replace them.', SH, EST),
+   // speed sensor
+   gbVssBody: item('Vehicle speed sensor', 'Counts turns of the differential for the speedometer.', CH, `${UNIT} Size estimated.`),
+   gbVssRing: item('O-ring, speed sensor', 'Honda says to replace it.', CH),

@@ -1,0 +1,325 @@
+--- a/src/scene/chassis/geo.ts
++++ b/src/scene/chassis/geo.ts
+@@ -115,7 +115,9 @@
+   wellRibs: { at: [[-64, 0.016, 0.375], [-42, 0.016, 0.375], [38, 0.011, 0.335], [51, 0.011, 0.335], [63, 0.011, 0.335]] as V3[], h: 0.005 },
+   /** wall beside the rear footwell, drawn in at the rear corner over the front end of the rear side rail. Inner edge by x: PHOTO (left side of a 2007 US car from below, about 15 mm); height CHART */
+   side: { x: [-0.3, -0.6, -0.76], z: [0.647, 0.645, 0.594], y: CHART_BASE + 0.114 },
+-  discs: [[0.242, 0.302, 0.085], [0.242, -0.338, 0.085], [0.192, 0, 0.082]] as V3[],
++  discs: [[0.242, 0.302, 0.085], [0.242, -0.338, 0.085]] as V3[], // the third circle in the chart is the opening over the fuel pump: pumpCover.ts
++  /** the carpet lies over that cover and the lead on it: x, z, radius where the rise starts to fall and where it ends, height (EST) */
++  overPump: [0.192, 0, 0.076, 0.086, 0.003],
+ }
+ const ease = (a: number, b: number, v: number) => { const t = Math.min(1, Math.max(0, (v - a) / (b - a))); return t * t * (3 - 2 * t) }
+ const SIDE_W = 0.024
+@@ -146,6 +148,7 @@
+   }
+   if (z > 0.4 && x < CHANNEL.x[0] && x > -0.79) { const e = CHANNEL.inner(x); y = Math.max(y, y + (CHANNEL.roof - y) * ease(e - CHANNEL.w, e, z) * ease(CHANNEL.x[0], CHANNEL.x[1], x)) }
+   if (x < PRESS.side.x[0] && x > -0.79) { const e = sideEdge(x); y = Math.max(y, y + (PRESS.side.y - y) * ease(e - SIDE_W, e, Math.abs(z)) * ease(PRESS.side.x[0], PRESS.side.x[1], x)) }
++  if (!steel) { const [cx, cz, a, b, h] = PRESS.overPump, d = Math.hypot(x - cx, z - cz); if (d < b) y += h * (1 - ease(a, b, d)) }
+   if (!steel && x < -0.634 && x > -0.81) y = Math.max(y, y + (0.395 - ((-0.68 - Math.min(x, -0.68)) * -0.05) - y) * ease(-0.634, -0.68, x)) // the carpet stands clear of the steel at the heel step (PHOTO, Honda's side view with the cushions up: top edge at x -0.68, 0.02 either way)
+   if (steel) {
+     for (const [cx, cz, r, h] of PRESS.dishes) { const d = Math.hypot(x - cx, z - cz); if (d < r + 0.02) y += (h - y) * (1 - ease(r, r + 0.02, d)) }
+--- a/src/scene/chassis/lines.test.ts
++++ b/src/scene/chassis/lines.test.ts
+@@ -2,8 +2,18 @@
+ import * as THREE from 'three'
+ import type { V3 } from './geo'
+ import { brakeLines, ROW } from './Pipes'
+-import { fuelLine } from './Underbody'
++import { gunzipSync } from 'node:zlib'
++import { MeshBVH } from 'three-mesh-bvh'
++import { decode } from '../../perf/bake/decode'
++import { encode, ready } from '../../perf/bake/encode.mjs'
++import { unpack } from '../../perf/pack'
++import { build, fuelLine } from './Underbody'
++import { pumpCover } from './pumpCover'
++import { BREATHER } from './pumpTop'
++import { floorSheet } from '../frame/floor'
++import { tunnelCarpet } from '../interior/tunnelCarpet'
+ import { buildTankWires } from '../wiring/rearShapes'
++import { LEVERS } from '../interior/console/Console'
+ import { BOXES } from '../../ui/find/boxes'
+ 
+ const curve = (q: V3[], tension: number) => new THREE.CatmullRomCurve3(q.map(p => new THREE.Vector3(...p)), false, 'catmullrom', tension)
+@@ -49,3 +59,33 @@
+   const w = buildTankWires().s as unknown as THREE.BufferGeometry, a = w.attributes.position, lead = Array.from({ length: a.count }, (_, i) => new THREE.Vector3().fromBufferAttribute(a, i)), big = lead.some(p => p.length() > 20); if (big) lead.forEach(p => p.multiplyScalar(0.001))
+   for (const [i, q] of fuel.entries()) { const p = curve(q, 0.5).getSpacedPoints(2500).filter(v => v.x < 0.35), d = Math.min(...p.map(v => Math.min(...lead.map(l => l.distanceTo(v))))); expect(d * 1000 - 4, `line ${i}`).toBeGreaterThan(3); expect(d).toBeLessThan(0.1) }
+ })
++
++test('over the tank the lines keep clear of tank, floor and the pump\'s cover', () => {
++  const tree = (g: THREE.BufferGeometry) => { const n = new THREE.BufferGeometry(); n.setAttribute('position', g.attributes.position); n.setIndex(g.index ? g.index.clone() : [...Array(g.attributes.position.count).keys()]); return new MeshBVH(n) }
++  const f = floorSheet(), sheet = new THREE.BufferGeometry(); sheet.setAttribute('position', new THREE.Float32BufferAttribute(f.p, 3)); sheet.setIndex(f.i)
++  const G = build(), C = pumpCover(), near = { floor: tree(sheet), tank: tree(G.tank), ring: tree(G.ring), cover: tree(C.sheet) }, gap = (t: MeshBVH, p: THREE.Vector3) => (t.closestPointToPoint(p) as { distance: number }).distance * 1000
++  for (const [n, q, r, t] of [['rear right', all[0], 2.5, 0.25], ['rear left', all[1], 2.5, 0.25], ['feed', fuel[0], 4, 0.5], ['vapour', fuel[1], 4, 0.5], ['third hose', BREATHER, 4, 0.5]] as [string, V3[], number, number][]) for (const p of curve(q, t).getSpacedPoints(3000)) if (p.x > -0.1 && p.x < 0.4 && p.y > 0.24) for (const [k, b] of Object.entries(near)) expect(gap(b, p) - r, `${n} to ${k} at ${p.toArray().map(v => v.toFixed(3))}`).toBeGreaterThan(0.9)
++})
++test('everything built for the underbody is drawn', async () => {
++  const fs = await import('node:fs' as string), text: string = fs.readFileSync('src/scene/chassis/Underbody.tsx', 'utf8'), whole = (v: unknown) => v instanceof THREE.BufferGeometry
++  for (const [k, v] of Object.entries(build())) for (const n of whole(v) ? [k] : Object.keys(v as object).filter(q => whole((v as unknown as Record<string, unknown>)[q])).map(q => `${k}.${q}`)) expect(text, n).toContain(`geometry={G.${n}}`)
++})
++test('pump lead, cover, clips and screws stay under the carpet at every corner, at least 1 mm for the lead, also as thinned for phones', async () => {
++  await ready; const bad: string[] = []
++  type G = THREE.BufferGeometry
++  const phone = async (v: Record<string, G>) => { const u = gunzipSync(encode(v, { mm: 1 })); return unpack(await decode(u.buffer.slice(u.byteOffset, u.byteOffset + u.byteLength) as ArrayBuffer, new Set())) as Record<string, G> }
++  const { sheet, screws, grommet, clips } = pumpCover(), full: Record<string, G> = { carpet: tunnelCarpet(), lead: buildTankWires().s, sheet, screws, grommet, clips }, up = new THREE.Vector3(0, 1, 0)
++  for (const [kind, all] of [['full', full], ['phone', await phone(full)]] as const) {
++    const c = new THREE.BufferGeometry(); c.setAttribute('position', all.carpet.attributes.position); if (all.carpet.index) c.setIndex(all.carpet.index.clone())
++    const carpet = new MeshBVH(c); let seen = 0
++    for (const n of ['lead', 'sheet', 'screws', 'grommet', 'clips']) { const a = all[n].attributes.position, p = new THREE.Vector3(); let low = 9, at = ''
++      for (let i = 0; i < a.count; i++) { p.fromBufferAttribute(a, i); const y = p.y; p.y -= 0.06; const h = carpet.raycastFirst(new THREE.Ray(p, up), THREE.DoubleSide); if (!h) { expect(n, `${kind}: no carpet over the lead at ${p.x} ${p.z}`).not.toBe('lead'); continue } seen++; if (h.point.y - y < low) { low = h.point.y - y; at = [p.x, y, p.z].map(v => v.toFixed(3)).join(' ') } }
++      if (low < 0.001) bad.push(`${kind} ${n} ${(low * 1000).toFixed(2)} at ${at}`) }
++    expect(seen).toBeGreaterThan(300)
++  }
++  expect(bad, 'less than 1 mm under the carpet').toEqual([])
++})
++test('the pump lead passes between the feet of the gear lever\'s housing', () => {
++  const a = buildTankWires().s.attributes.position
++  for (const d of [-0.06, 0.06]) for (const z of [-0.038, 0.038]) for (let i = 0; i < a.count; i++) expect(Math.hypot(a.getX(i) - LEVERS.gear[0] - d, a.getZ(i) - z)).toBeGreaterThan(0.017 + 0.003) // feet 17 mm in radius: interior/controls/Controls.tsx
++})
+--- a/src/scene/chassis/overTank.ts
++++ b/src/scene/chassis/overTank.ts
+@@ -0,0 +1,35 @@
++import * as THREE from 'three'
++import { merge, rbox, rest, type V3 } from './geo'
++import { FEED_START, VAPOUR_START } from './pumpTop'
++import { tankTop } from './tank'
++
++/**
++ * Fuel and rear brake pipes over the tank: up over its front edge towards the car's left corner, the fuel lines round to two clips and in to the pump, the brake pipes outside them and in behind the tank.
++ * DRAWING (SAA2E07A20326428001MAAD02 and SAA2E00D14300014751MAAD01, left-hand drive, read to about 30 mm; the first clip sits 25 mm further forward here, where there is more room) and PHOTO v5664_28 for the slant at the front edge.
++ * EST: that a right-hand drive car has the same route, that the brake pipes pass over the tank's left side and not beside it, and every height.
++ */
++const ease = (a: number, b: number, v: number) => { const t = Math.min(1, Math.max(0, (v - a) / (b - a))); return t * t * (3 - 2 * t) }
++/** Middle of a pipe of radius `r`: halfway between tank and floor, close to the floor where the tank's front falls away */
++const over = (x: number, z: number, r: number): V3 => {
++  let lo = -1; for (let i = 0; i < 9; i++) { const a = (i * Math.PI) / 4, d = i < 8 ? r : 0; lo = Math.max(lo, tankTop(x + d * Math.cos(a), z + d * Math.sin(a))) }
++  const hi = rest(x, z, r, -1), mid = (lo + r + hi) / 2, near = hi - 0.0035 - 0.003 * ease(0.345, 0.375, x), f = ease(0.305, 0.335, x)
++  return [x, mid + (Math.max(mid, near) - mid) * f, z]
++}
++/** The feed's way, from the bundle back to the second clip; the others run outside it */
++const WAY = [[0.427, -0.222], [0.405, -0.241], [0.38, -0.266], [0.35, -0.294], [0.322, -0.3155], [0.302, -0.3245], [0.28, -0.33], [0.252, -0.331], [0.22, -0.321], [0.199, -0.299], [0.193, -0.268], [0.2, -0.235]]
++const beside = (d: number, i: number) => { const p = WAY[Math.max(0, i - 1)], q = WAY[Math.min(WAY.length - 1, i + 1)], x = q[0] - p[0], z = q[1] - p[1], l = Math.hypot(x, z); return [WAY[i][0] - (z / l) * d, WAY[i][1] + (x / l) * d] as const }
++/** From the pump to the bundle: 0 the feed, 1 the vapour line */
++export function overTank(n: number): V3[] {
++  const d = n ? 0.0135 : 0, run = [10, 9, 8, 7, 6, 5, 4, 3, 2].map(i => beside(d + (n && i < 6 ? 0.0004 * (6 - i) : 0), i)), y = (l: (readonly [number, number])[]) => l.map(([x, z]) => over(x, z, 0.004))
++  return n ? [...VAPOUR_START, ...y([[0.186, -0.105], [0.181, -0.14], [0.178, -0.19], [0.178, -0.235]]), ...y(run)] : [...FEED_START, ...y([[0.298, -0.075], [0.29, -0.103], [0.273, -0.133], [0.251, -0.165], [0.227, -0.198]]), ...y([beside(0, 11), ...run])]
++}
++/** Rear brake pipes from the bundle to behind the tank, `k` 0 or 1 */
++export function brakesOver(k: number): V3[] {
++  const d = 0.0275 + k * 0.009, o = k * 0.009
++  return [...[2, 3, 4, 5, 6, 7].map(i => beside(d + 0.003 * ease(1, 4, 6 - i), i)), [0.205, -0.361 - o], [0.15, -0.356 - o], [0.105 - o * 0.3, -0.338 - o], [0.075 - o * 0.7, -0.305 - o * 0.7], [0.055 - o, -0.26 - o * 0.2], [0.03 - o, -0.205 - o * 0.3], [-0.01 - o * 0.6, -0.158 - o * 0.7], [-0.07, -0.131 - o], [-0.13, -0.122 - o]].map(([x, z], i, l): V3 => (i === l.length - 1 ? [x, rest(x, z, 0.0145, -1), z] : over(x, z, 0.0025)))
++}
++/** Clips that hold both fuel lines on the tank. Place DRAWING as above, shape EST */
++export const CLIPS = () => merge([9, 6].map(i => {
++  const [ax, az] = beside(0, i), [bx, bz] = beside(0.0135, i), a = over(ax, az, 0.004), b = over(bx, bz, 0.004), x = (ax + bx) / 2, z = (az + bz) / 2, y = (a[1] + b[1]) / 2, foot = tankTop(x, z) - 0.001
++  return merge([rbox(0.0275, 0.0104, 0.012, 0.0015).rotateY(-Math.atan2(bz - az, bx - ax)).translate(x, y, z), new THREE.CylinderGeometry(0.004, 0.0055, y - foot, 16).translate(x, (y + foot) / 2, z)])
++}))
+--- a/src/scene/chassis/Pipes.tsx
++++ b/src/scene/chassis/Pipes.tsx
+@@ -10,6 +10,7 @@
+ import { PIVOT, RearPose, solveRear } from './corner/kin'
+ import { normal } from '../frame/floor'
+ import { cyl, floorTop, merge, rbox, rest, tube, type V3 } from './geo'
++import { brakesOver } from './overTank'
+ import { CHART_BASE } from './ride'
+ import { Part } from '../Part'
+ import { flareNut, fromUnit, MASTER_PORTS, toUnit } from '../bay/abs'
+@@ -48,7 +49,7 @@
+   const beside = mid.map(([x, y, a], i): V3 => { const p = mid[Math.max(0, i - 1)], q = mid[Math.min(mid.length - 1, i + 1)], dx = q[0] - p[0], dz = q[2] - p[2], l = Math.hypot(dx, dz); return [x - (dz / l) * r, y, a + (dx / l) * r] })
+   return [
+     [1.056, 0.452 - o * 0.2, -0.152 - o], [1.038, 0.43, -0.154 - o], [0.98, 0.347, -0.158 - o], [0.93, 0.272, -0.162 - o], [0.905, 0.24, -0.164 - o], [0.885, C - 0.012, z(0, -0.166)], [0.868, C - 0.012, z(0, -0.166)], [0.845, C - 0.012 - low * 0.016, z(0.1, -0.167)], [0.8, C - 0.012 - low * 0.018, z(0.85, -0.168)], [0.77, C - 0.012 - low * 0.01, z(1, -0.168)], [0.728, C - 0.03, z(1, -0.168)], [0.703, C - 0.066, z(1, -0.169)], [0.675, C - 0.0715, z(1, -0.17)],
+-    ...beside, ...(back ? [below(0.402, -0.236 - r, 0.007), below(0.36, -0.234 - r, 0.0075), below(0.31 - k * 0.004, -0.212 - r, 0.0075), below(0.25 - k * 0.004, -0.17 - o * 1.2, 0.007), below(0.17, -0.127 - o, 0.007), below(0, -0.127 - o, 0.007), below(-0.13, -0.122 - o * 0.9, 0.0145)] : []),
++    ...beside, ...(back ? brakesOver(k) : []),
+   ]
+ }
+ /**
+--- a/src/scene/chassis/pumpCover.ts
++++ b/src/scene/chassis/pumpCover.ts
+@@ -0,0 +1,43 @@
++import * as THREE from 'three'
++import { cyl, floorTop, latheZ, merge, type V3 } from './geo'
++import { TANK } from './tank'
++
++/**
++ * Opening in the floor over the fuel pump, and the round cover on it, held by four screws and lying under the carpet.
++ * CHART: radius of the opening (the circle Honda's frame repair chart shows there). DRAWING (SAA2E07A20326428301KBAD02, scaled on the pump's 140 mm ring, about 5 mm): four screws on a 103 mm radius,
++ * the step at 76 to 85 mm, long pressed ribs, a round boss ahead of the middle, the lead's grommet, 55 mm across, 44 mm behind it, and two clips near the rim on opposite sides.
++ * The drawing shows a harness across the whole cover, through both clips, with the pump's lead branching off it; where it goes on to is not known, so the left clip is empty here.
++ * EST: heights (6.5 mm is what fits between the pump's lines and the carpet), that it is steel, the clips' shape, and the screws: four of 5 x 12 mm, as Honda's lists print for the tank's page without naming this cover.
++ */
++const { pump: P } = TANK
++export const PUMP_HOLE: V3 = [P.x, P.z, 82] // x, z, radius in mm
++export const COVER = { screws: 0.103, rise: 0.0065, seat: 0.0012, step: [0.0745, 0.0795], grommet: [P.x - 0.044, 0.001], boss: [P.x + 0.05, -0.0025], clips: [[P.x + 0.062, 0.0385], [P.x - 0.039, -0.045]] } as const
++const ease = (a: number, b: number, v: number) => { const t = Math.min(1, Math.max(0, (v - a) / (b - a))); return t * t * (3 - 2 * t) }
++/** Top of the cover's sheet, without its ribs */
++export const coverTop = (x: number, z: number) => { const r = Math.hypot(x - P.x, z - P.z); return floorTop(x, z) + COVER.seat + (COVER.rise - COVER.seat) * (1 - ease(COVER.step[0], COVER.step[1], r)) }
++/** Angles of the ribs from straight ahead; none by the boss or the grommet */
++const RIBS = [-120, -96, -72, -48, -24, 24, 48, 72, 96, 120].map(d => (d * Math.PI) / 180)
++const edge = (a: number) => { const q = Math.PI / 2, d = ((((a - q / 2) % q) + q * 1.5) % q) - q / 2; return 0.091 + 0.022 * Math.exp(-((d / 0.15) ** 2)) }
++const rib = (r: number, a: number) => { let h = 0; for (const c of RIBS) { const u = r * Math.cos(a - c), v = r * Math.sin(a - c); if (u > 0) h = Math.max(h, 1 - ease(0.55, 1, Math.hypot((u - 0.047) / 0.019, v / 0.0052))) } return h * 0.001 }
++
++const box = (x: number, y: number, z: number) => new THREE.BoxGeometry(x, y, z)
++export function pumpCover() {
++  const N = 120, R = [0, 0.02, 0.027, 0.031, 0.036, 0.042, 0.048, 0.054, 0.059, 0.063, 0.067, 0.0745, 0.0762, 0.0778, 0.0795, 0.083], p: number[] = [], uv: number[] = [], id: number[] = [], M = R.length + 2
++  for (let i = 0; i <= N; i++) { const a = (i / N) * Math.PI * 2, e = edge(a), put = (r: number, dy: number) => { const x = P.x + r * Math.cos(a), z = P.z + r * Math.sin(a); p.push(x, coverTop(x, z) + dy, z); uv.push(x, z) }
++    for (const r of R) put(r, rib(r, a)); put(e, 0); put(e, -0.0009) }
++  for (let i = 0; i < N; i++) for (let j = 0; j < M - 1; j++) { const a = i * M + j, b = a + M; if (j) id.push(a, b, a + 1); id.push(b, b + 1, a + 1) }
++  const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(p, 3)); g.setAttribute('uv', new THREE.Float32BufferAttribute(uv, 2)); g.setIndex(id); g.computeVertexNormals()
++  const n = g.attributes.normal; for (let j = 0; j < M; j++) { const v = new THREE.Vector3().fromBufferAttribute(n, j).add(new THREE.Vector3().fromBufferAttribute(n, N * M + j)).normalize(); for (const k of [j, N * M + j]) n.setXYZ(k, v.x, v.y, v.z) } // one smooth ring
++  const on = (g: THREE.BufferGeometry, x: number, z: number) => { // laid on the cover, which slopes with the floor
++    const q = g.rotateX(-Math.PI / 2).translate(x, 0, z).attributes.position; for (let k = 0; k < q.count; k++) q.setY(k, q.getY(k) + coverTop(q.getX(k), q.getZ(k))); g.computeVertexNormals(); return g
++  }, [bx, bz] = COVER.boss, [gx, gz] = COVER.grommet
++  return {
++    sheet: merge([g, on(latheZ([[0.0112, 0], [0.009, 0.0018], [0, 0.0018]], 32), bx, bz)]),
++    // pan heads with a cross; screw points stand under the floor
++    screws: merge([0, 1, 2, 3].map(k => { const a = Math.PI / 4 + (k * Math.PI) / 2, x = P.x + COVER.screws * Math.cos(a), z = P.z + COVER.screws * Math.sin(a); return merge([on(latheZ([[0.0047, 0], [0.0045, 0.0009], [0.0032, 0.0023], [0.0022, 0.0026], [0.0011, 0.0012], [0, 0.0011]], 24), x, z), cyl(0.0025, 0.012, 12).translate(x, coverTop(x, z) - 0.006, z)]) })),
++    // each a low bridge with two feet; the lead lies in the right one, 4 mm thick
++    clips: merge(COVER.clips.map(([x, z], i) => merge([box(0.005, 0.0008, 0.012).translate(0, 0.0047, 0), box(0.005, 0.0049, 0.0016).translate(0, 0.00245, -0.0052), box(0.005, 0.0049, 0.0016).translate(0, 0.00245, 0.0052)]).rotateY(i ? 0.6 : 0).translate(x, coverTop(x, z), z))),
++    // the lead comes up through its middle
++    grommet: on(latheZ([[0.0275, 0], [0.0262, 0.0014], [0.0225, 0.0014], [0.021, 0.0007], [0.0162, 0.0007], [0.0147, 0.0015], [0.006, 0.0014], [0.0027, 0.0013], [0.0027, -0.004]], 36), gx, gz),
++  }
++}
+--- a/src/scene/chassis/pumpTop.ts
++++ b/src/scene/chassis/pumpTop.ts
+@@ -0,0 +1,22 @@
++import * as THREE from 'three'
++import { cyl, floorTop, merge, tube, type V3 } from './geo'
++import { TANK } from './tank'
++
++/**
++ * Pump's top: three pipe ends and two round bosses. DRAWING (Honda workshop manual SAA2E07A20326428301KBAD02 and KBAD04, scaled on the lock ring; about 5 mm):
++ * the feed's end points forwards and takes a quick-connect fitting, the vapour line's and the filler breather's point backwards. Which way round it sits in the car is
++ * read from KBAD02 and SAA2E07A20326428001MAAD02. EST: heights, pipe sizes.
++ */
++const { pump: P, top } = TANK, LID = top + 0.002, Y = top + 0.0125
++export const PUMP_ENDS = { feed: { at: [P.x - 0.032, -0.01], tip: P.x + 0.011 }, vapour: { at: [P.x - 0.01, 0.013], tip: P.x - 0.042 }, breather: { at: [P.x + 0.012, 0.037], tip: P.x - 0.018 } } as const
++export const BOSSES = [[P.x - 0.008, -0.039], [P.x + 0.032, 0.015]] as const // the second is the electrical plug's place in the drawing
++export function pumpTop() {
++  const end = ({ at: [x, z], tip }: { at: readonly [number, number]; tip: number }) => merge([cyl(0.0062, Y - LID, 20).translate(x, (Y + LID) / 2, z), new THREE.SphereGeometry(0.0062, 16, 10).translate(x, Y, z), tube([[x, Y, z], [tip, Y, z]], 0.004, 6, 12)])
++  const f = PUMP_ENDS.feed, fit = (r: number, a: number, b: number) => cyl(r, b - a, 24).rotateZ(Math.PI / 2).translate((a + b) / 2, Y, f.at[1])
++  return { ends: merge([tube(BREATHER, 0.004, 48, 12), end(PUMP_ENDS.feed), end(PUMP_ENDS.vapour), end(PUMP_ENDS.breather), cyl(0.0085, 0.006, 24).translate(BOSSES[0][0], LID + 0.003, BOSSES[0][1])]), fitting: merge([fit(0.0068, f.tip - 0.016, f.tip + 0.008), fit(0.0055, f.tip + 0.008, f.tip + 0.02)]) }
++}
++/** Lines from the pump's ends to the ring's edge, inside the opening in the floor. EST between those ends */
++export const FEED_START: V3[] = [[PUMP_ENDS.feed.tip + 0.004, Y, -0.01], [0.236, Y, -0.01], [0.262, Y, -0.014], [0.284, Y, -0.026], [0.2965, Y - 0.0005, -0.046]]
++export const VAPOUR_START: V3[] = [[PUMP_ENDS.vapour.tip + 0.012, Y, 0.013], [0.146, Y, 0.012], [0.135, Y, 0.003], [0.131, Y, -0.013], [0.137, Y, -0.034], [0.155, Y, -0.053], [0.172, Y, -0.066], [0.184, Y, -0.08]]
++/** Third hose, from the pump to the breather beside the filler's neck. EST: that it is this hose, and its way */
++export const BREATHER: V3[] = [[PUMP_ENDS.breather.tip + 0.012, Y, 0.037], [0.158, Y, 0.0375], [0.139, Y, 0.037], [0.1265, Y - 0.0018, 0.0345], [0.1185, floorTop(0.1185, 0.0315) - 0.0062, 0.0315], ...[[0.108, 0.025], [0.093, 0.008], [0.076, -0.013], [0.058, -0.0265]].map(([x, z]): V3 => [x, floorTop(x, z) - 0.006, z])]
+--- a/src/scene/chassis/Underbody.tsx
++++ b/src/scene/chassis/Underbody.tsx
+@@ -3,11 +3,14 @@
+ import * as THREE from 'three'
+ import { M } from '../mats'
+ import { Part } from '../Part'
+-import { bundle, ROW, below, fuelClimb } from './Pipes'
++import { bundle, fuelClimb } from './Pipes'
++import { CLIPS, overTank } from './overTank'
++import { pumpCover } from './pumpCover'
++import { pumpTop } from './pumpTop'
+ import { canister, vapourEnd } from './canister'
+ import { CHART_BASE } from './ride'
+ import { bevelled, cyl, floorTop, latheZ, merge, PRESS, rbox, tube, type V3 } from './geo'
+-import { strapZ, TANK, tankBottom, tankGeo } from './tank'
++import { strapZ, TANK, tankBottom, tankGeo, tankTop } from './tank'
+ 
+ /**
+  * Everything hung below the floor apart from the exhaust, brake pipes and suspension.
+@@ -47,7 +50,7 @@
+   const sz = strapZ(0.17), sy = tankBottom(0.17, 0) - 0.006, B = CHART_BASE
+   // ribbed neck on the tank's rear face, hose, then the steel neck: back through the tunnel, under the rear beam, across to the left, past the rear edge of the wheel housing and up to the flap (PHOTO); the breather runs beside it
+   const [qx, qy, qz] = Q, neck: V3[] = [[qx - 0.004, qy, qz], [-0.13, qy - 0.002, qz + 0.002], [-0.21, B - 0.031, -0.016], [-0.25, B - 0.038, -0.01], [-0.3, B - 0.04, -0.008], [-0.45, B - 0.04, -0.008], [-0.7, B - 0.04, -0.006], [-0.8, B - 0.046, 0.0], [-0.9, B - 0.05, 0.004], [-0.975, B - 0.048, 0.0], [-1.03, B - 0.036, -0.038], [-1.164, B + 0.002, -0.19], [-1.31, B + 0.04, -0.355], [-1.38, B + 0.054, -0.448], [-1.45, B + 0.058, -0.545], [-1.542, B + 0.1, -0.592], [-1.612, 0.42, -0.632], [-1.618, 0.53, -0.645], [-1.585, 0.66, -0.65], [-1.49, 0.785, -0.654], [-1.4, 0.838, -0.655], [-1.362, 0.858, -0.66], [-1.352, 0.868, -0.668]]
+-  const steel = neck.slice(5), vent: V3[] = [[0.09, TANK.top - 0.004, -0.03], [0.04, floorTop(0.04, -0.034) - 0.012, -0.032], [-0.085, floorTop(-0.085, -0.034) - 0.0125, -0.034], [-0.12, 0.2775, -0.034], [-0.18, 0.2625, -0.035], [-0.24, B - 0.02, -0.04], ...steel.map(([x, y, z], i): V3 => (i < 5 ? [x + (i === 4 ? 0.006 : 0), y + 0.006, z - 0.03 + (i > 2 ? 0.004 : 0)] : i < 9 ? [x + 0.02, y + 0.008, z - 0.018] : i < 11 ? [x + 0.024, y + 0.01, z + 0.002] : [x + 0.024, y + 0.012, z + 0.004]))]
++  const steel = neck.slice(5), vent: V3[] = [[0.062, floorTop(0.062, -0.026) - 0.0085, -0.026], [0.04, floorTop(0.04, -0.034) - 0.012, -0.032], [-0.085, floorTop(-0.085, -0.034) - 0.0125, -0.034], [-0.12, 0.2775, -0.034], [-0.18, 0.2625, -0.035], [-0.24, B - 0.02, -0.04], ...steel.map(([x, y, z], i): V3 => (i < 5 ? [x + (i === 4 ? 0.006 : 0), y + 0.006, z - 0.03 + (i > 2 ? 0.004 : 0)] : i < 9 ? [x + 0.02, y + 0.008, z - 0.018] : i < 11 ? [x + 0.024, y + 0.01, z + 0.002] : [x + 0.024, y + 0.012, z + 0.004]))]
+   const cover = (pts: number[][], ribs: [number, number, number][], y = DIM.cover.y) => { const s = new THREE.Shape(pts.map(([x, z]) => new THREE.Vector2(x, -z))); return merge([new THREE.ExtrudeGeometry(s, { depth: DIM.cover.t, bevelSize: 0.004, bevelThickness: 0.0012, bevelSegments: 2 }).rotateX(-PI / 2).translate(0, y, 0), ...ribs.map(([x, z, l]) => rbox(l, 0.005, 0.016, 0.0023).translate(x, y, z))]) }
+   const C = DIM.cover, clip = (x: number, z: number, y = C.y, h = 0.03) => merge([cyl(0.011, 0.003, 24).translate(x, y - 0.002, z), cyl(0.0045, h, 12).translate(x, y + h / 2, z)])
+   return {
+@@ -55,11 +58,12 @@
+     strapBolts: merge(SIDES.flatMap(s => [bolt(front + 0.038, CHART_BASE - 0.0055, s * strapZ(front)), bolt(x0, CHART_BASE - 0.034, s * strapZ(back))])),
+     // screwed ring that holds the pump, with its hoses' stubs
+     ring: merge([latheZ([[P.r, -0.004], [P.r + 0.004, 0.002], [P.r + 0.004, 0.009], [P.r - 0.004, 0.0105], [P.r - 0.02, 0.009], [P.r - 0.022, 0.006], [0, 0.006]], 72), ...Array.from({ length: 24 }, (_, i) => rbox(0.004, 0.008, 0.007, 0.001).translate(P.r + 0.0045, 0, 0.005).rotateZ((i / 24) * PI * 2))]).rotateX(-PI / 2).translate(P.x, TANK.top - 0.004, P.z),
+-    stubs: merge([tube([[P.x + 0.02, TANK.top - 0.002, 0.02], [P.x + 0.03, TANK.top + 0.004, 0.03], [P.x + 0.075, TANK.top + 0.004, 0.05]], 0.0045, 24, 10), latheZ([[0, 0.012], [0.016, 0.011], [0.018, 0.004], [0.026, 0.003], [0.026, 0]], 36).rotateX(-PI / 2).translate(0.09, TANK.top - 0.004, 0.03)]),
++    stubs: merge([latheZ([[0, 0.012], [0.016, 0.011], [0.018, 0.004], [0.026, 0.003], [0.026, 0]], 36).rotateX(-PI / 2).translate(0.055, 0, -0.06).translate(0, tankTop(0.055, -0.06) - 0.001, 0)]),
+     port: latheZ([[0.034, 0], [0.034, 0.006], [0.024, 0.008], [0.0205, 0.012], [0.0205, 0.02]], 40).rotateY(-PI / 2).translate(qx + 0.002, qy, qz),
+     bellows: merge([tube(neck.slice(0, 6), 0.0165, 90, 20), ...Array.from({ length: 5 }, (_, i) => new THREE.TorusGeometry(0.0168, 0.003, 10, 32).rotateY(PI / 2).rotateZ(0.12).translate(qx - 0.016 - i * 0.0085, qy - 0.001 - i * 0.0012, qz + 0.002 + i * 0.001))]),
+     neck: merge([tube(steel, 0.0155, 120, 20), tube(vent, 0.0065, 110, 12)]),
+     // feed and vapour line: from the pump over the front of the tank, then in the bundle to the left of the tunnel, and through the bulkhead: the feed up to the engine, the vapour line to the charcoal canister (canister.ts)
++    pumpTop: pumpTop(), pumpCover: pumpCover(), lineClips: CLIPS(),
+     fuelLines: merge([0, 1].map(k => tube(fuelLine(k), 0.004, 260, 8))),
+     canister: canister(),
+     covers: merge([cover(C.L, [[0.77, -0.2, 0.18], [0.77, -0.25, 0.18], [0.74, -0.31, 0.2], [0.55, -0.31, 0.12]]), cover(C.R, [[0.77, 0.235, 0.13], [0.77, 0.285, 0.15]], C.yR)]),
+@@ -70,13 +74,8 @@
+     beam: beamPlate(), guard: tunnelGuard(), conduit: conduit(steel),
+   }
+ }
+-/** Fuel feed and vapour line from the pump over the tank's front edge: x, height above the tank's top, z. EST: midway between tank and floor, round the outside of the pump's lead and its grommet (0.268, -0.052) */
+-const OVER_TANK: V3[][] = [
+-  [[0.222, 0.0115, 0.02], [0.24, 0.012, 0.002], [0.262, 0.012, -0.012], [0.286, 0.012, -0.029], [0.2985, 0.0115, -0.05], [0.3, 0.008, -0.075], [0.299, -0.003, -0.095], [0.298, -0.0125, -0.114], [0.2995, -0.0145, -0.13], [0.312, -0.0205, -0.164]],
+-  [[0.219, 0.0115, 0.0055], [0.239, 0.012, -0.0125], [0.262, 0.012, -0.0255], [0.279, 0.012, -0.037], [0.2865, 0.0115, -0.054], [0.2875, 0.008, -0.075], [0.286, -0.003, -0.095], [0.285, -0.0125, -0.114], [0.286, -0.0145, -0.13], [0.296, -0.0142, -0.162], [0.308, -0.0182, -0.186]],
+-].map(l => l.map(([x, h, z]): V3 => [x, TANK.top + h, z]))
+ /** Middle line of the fuel feed (`n` 0) or the vapour line (1), from the pump to the engine or the canister */
+-export const fuelLine = (n: number): V3[] => { const k = n + 2, o = k * 0.0095, e = n * 0.006, r = ROW[k]; return [...OVER_TANK[n], ...[below(0.33 - e, -0.194 - r * 0.9, 0.0085), below(0.375, -0.232 - r, 0.0075), below(0.402, -0.234 - r, 0.007)], ...bundle(k, false).reverse(), ...(n ? vapourEnd(o) : fuelClimb(0, o))] }
++export const fuelLine = (n: number): V3[] => { const k = n + 2, o = k * 0.0095; return [...overTank(n), ...bundle(k, false).reverse(), ...(n ? vapourEnd(o) : fuelClimb(0, o))] }
+ /** Bolts of the flat brace, right side: at the sill's end and on the rear rail. */
+ const LINK = { out: [-0.859, CHART_BASE - 0.043, 0.684] as V3, in: [-0.819, CHART_BASE - 0.018, 0.497] as V3 }
+ /** Sheet from rows of points, both faces. */
+@@ -113,9 +112,10 @@
+     <>
+       <Part id="tank" explode={[0, -0.1, 0]} label={[0.36, 0.3, 0]}>
+         <mesh geometry={G.tank} material={M.tank} castShadow receiveShadow /><mesh geometry={G.straps} material={zinc} /><mesh geometry={G.strapBolts} material={M.steel} /><mesh geometry={G.ring} material={M.blackPart} /><mesh geometry={G.stubs} material={M.plug} />
+-        <mesh geometry={G.port} material={M.blackPart} /><mesh geometry={G.bellows} material={hose} /><mesh geometry={G.neck} material={M.dark} /><mesh geometry={G.fuelLines} material={M.steelDark} />
++        <mesh geometry={G.port} material={M.blackPart} /><mesh geometry={G.bellows} material={hose} /><mesh geometry={G.neck} material={M.dark} /><mesh geometry={G.fuelLines} material={M.steelDark} /><mesh geometry={G.pumpTop.ends} material={M.blackPart} /><mesh geometry={G.pumpTop.fitting} material={M.liner} /><mesh geometry={G.lineClips} material={M.plug} />
+         {/* in the engine bay */}<mesh geometry={G.canister.box} material={M.blackPart} castShadow /><mesh geometry={G.canister.hoses} material={M.hose} /><mesh geometry={G.canister.bracket} material={M.steelDark} /><mesh geometry={G.canister.bolt} material={M.steel} />
+       </Part>
++      {/* stays on the floor when the tank comes down */}<Part id="tank"><mesh geometry={G.pumpCover.sheet} material={zinc} /><mesh geometry={G.pumpCover.screws} material={M.steel} /><mesh geometry={G.pumpCover.grommet} material={hose} /><mesh geometry={G.pumpCover.clips} material={M.blackPart} /></Part>
+       <mesh name="rail-links" geometry={G.links} material={M.steelDark} /><mesh name="rail-links" geometry={G.linkBolts} material={M.steel} />
+       <mesh geometry={G.covers} material={felt} castShadow receiveShadow /><mesh name="floor-beam" geometry={G.beam} material={M.floor} castShadow receiveShadow /><mesh name="filler-guard" geometry={G.guard} material={felt} castShadow receiveShadow /><mesh name="filler-conduit" geometry={G.conduit} material={slotted} castShadow receiveShadow /><mesh geometry={G.clips} material={M.blackPart} />
+     </>
+--- a/src/scene/frame/floor.ts
++++ b/src/scene/frame/floor.ts
+@@ -8,6 +8,7 @@
+  */
+ import { cut, join, refine, type Mesh } from '../../geo/body'
+ import { EDGE, floorAt, floorGeo, floorTop, PRESS } from '../chassis/geo'
++import { PUMP_HOLE } from '../chassis/pumpCover'
+ import { BAY } from '../bay/layout'
+ import { ease, fold, mix, punch, stops, type Strip } from './fold'
+ import { BASE, CHART, chartAt, SILL, type ChartId, type V3 } from './layout'
+@@ -109,6 +110,7 @@
+   for (const s of [1, -1]) { const { x, z, d } = CHART.j; q = nearby(q, [x, 0, z * s], p => hole(p, [x, floorTop(x, z * s), z * s], d / 2)) }
+   for (const [x, z, r] of DRAINS) q = nearby(q, [x, 0, z], p => hole(p, [x, floorTop(x, z), z], r))
+   for (const [x, z, r] of CABLES) q = nearby(q, [x, 0, z], p => bore(p, [x, floorTop(x, z), z], normal(x, z), r))
++  { const [x, z, r] = PUMP_HOLE; q = outline(q, (a, b) => Math.hypot(a - x, b - z) < 0.1, p => bore(p, [x, floorTop(x, z), z], normal(x, z), r)) }
+   // ends at the back wall of the bulkhead's pocket over the exhaust manifold: inside the pocket nothing holds it (bay/panels.ts)
+   { const { bulkhead: X, recess: r } = BAY, x0 = X - r.d + 0.003; q = cut(q, (x, _, z) => Math.max(x0 - x, r.z0 - z, z - r.z1)).outside }
+   return (sheet = cut(q, () => -1).inside) // drops the points left over
+--- a/src/scene/wiring/rearShapes.ts
++++ b/src/scene/wiring/rearShapes.ts
+@@ -10,6 +10,7 @@
+ import { steel, TUBE } from '../body/gate'
+ import { MARK } from '../body/marks'
+ import { rest } from '../chassis/geo'
++import { COVER, coverTop } from '../chassis/pumpCover'
+ import { TANK } from '../chassis/tank'
+ import { note, pack, plug, stand, taped, tint, wire } from './kit'
+ type G = THREE.BufferGeometry
+@@ -71,14 +72,15 @@
+   return { s: pack(s) }
+ }
+ 
+-/** From the crossing back along the top of the tunnel under the carpet, through a grommet beside the pump, to the flat plug on the pump. Way EST; plug and colours MANUAL. */
++/** From the crossing back along the top of the tunnel under the carpet, over the pump's cover, down through its grommet and forward to the flat plug on the pump. Plug and colours MANUAL; its place on the pump, the grommet and the clip on the cover (chassis/pumpCover.ts) DRAWING (SAA2E07A20326428301KBAD04 and KBAD02, scaled on the lock ring, about 5 mm). The rest of the way EST. */
+ export function buildTankWires() {
+-  const s: G[] = [], codes = ['YEL/GRN', 'BLK', 'YEL/BLK', 'BLK', 'NEUTRAL'], { pump, top } = TANK, y = top * 1000 + 9, z0 = -52, hole = 268
+-  const on = (x: number, z: number): V3 => [x, rest(x / 1000, z / 1000, 0.0011, 1) * 1000 + 1.25, z], M = stand([pump.x * 1000 + 14, y, z0 + 34], [1, 0, 0], [0, 1, 0])
++  const s: G[] = [], codes = ['YEL/GRN', 'BLK', 'YEL/BLK', 'BLK', 'NEUTRAL'], { pump, top } = TANK, y = top * 1000 + 10, z0 = 2 /* between the feet of the gear lever's housing */, R = 2, at: V3 = [pump.x * 1000 + 32, y, pump.z * 1000 + 15]
++  const [gx, gz] = COVER.grommet.map(v => v * 1000), on = (x: number, z: number): V3 => [x, rest(x / 1000, z / 1000, 0.0011, 1) * 1000 + 1.25, z], lid = (x: number, z: number, up = R + 0.2): V3 => [x, coverTop(x / 1000, z / 1000) * 1000 + up, z], M = stand(at, [1, 0, 0], [0, 1, 0])
+   for (const g of plug(5, PALE)) s.push(g.scale(0.55, 0.42, 0.75).applyMatrix4(M))
+-  const way: V3[] = [on(466, z0), on(448, z0), on(438, z0), on(432, z0), on(420, z0), on(390, z0), on(350, z0), on(310, z0), on(hole + 16, z0), [hole + 5, on(hole, z0)[1] + 1, z0], [hole, on(hole, z0)[1] - 2.5, z0], [hole - 4, on(hole, z0)[1] - 7, z0 + 1], [hole - 18, y, z0 + 10], [pump.x * 1000 + 28, y, z0 + 34]]
+-  codes.forEach((c, i) => { const o = (i - 2) * 2.2; s.push(wire(way.map(([a, b, d]) => [a, b, d + o]), c, 0.8, 40, c.includes('/') ? 6 : 4)) })
+-  s.push(tint(new THREE.TorusGeometry(8, 2, 6, 16).rotateX(Math.PI / 2).translate(hole, on(hole, z0)[1] - 1.5, z0), '#17181a'))
+-  note('fuel pump', way, [pump.x * 1000 + 14, y, z0 + 34], codes)
++  const floor: V3[] = [466, 448, 438, 432, 420, 392, 385.5, 379, 370, 350, 325].map(x => on(x, z0)), sleeve: V3[] = [[314, on(314, z0)[1] + 1.4, z0], lid(300, 9), lid(286, 22, 3), lid(272, 33, 3.2), lid(256, 38.5), lid(236, 34, 3), lid(212, 22, 3), lid(186, 9, 3.4), lid(166, 2.5, 3.6), lid(gx + 8, gz, 3.6), lid(gx + 1.8, gz, 2.4), lid(gx, gz, -2.5), [gx + 1.5, y + 2, gz], [gx + 8, y, gz], [gx + 30, y, gz + 0.6], [gx + 62, y, gz + 0.6], [gx + 88, y, gz - 0.4]]
++  const tail: V3[] = [[at[0] + 28, y, gz + 2], [at[0] + 30.5, y, gz + 7], [at[0] + 27, y, at[2] - 1.5], [at[0] + 20, y, at[2]], [at[0] + 14, y, at[2]]], way = [...floor, ...sleeve, ...tail]
++  codes.forEach((c, i) => { const o = (i - 2) * 2.2, k = c.includes('/') ? 6 : 4; s.push(wire([...floor, sleeve[0]].map(([a, b, d], j) => [a, b, d + o * (j < 11 ? 1 : 0.35)]), c, 0.8, 34, k), wire([tail[2], tail[3], tail[4]].map(([a, b, d], j) => [a, b, d + o * [0.3, 0.8, 1][j]]), c, 0.8, 6, k)) })
++  s.push(taped([...sleeve, tail[0], tail[1], tail[2]], R))
++  note('fuel pump', way, at, codes)
+   return { s: pack(s) }
+ }

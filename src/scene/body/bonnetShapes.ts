@@ -1,0 +1,39 @@
+import * as THREE from 'three'
+import { cut, emboss, FIELDS, flange, join, normalAt, noseX, offset, polySD, round, topY, toGeometry, type Mesh } from '../../geo/body'
+import { facing, merge, rbox, ss, turn, type P2, type V3 } from './geom'
+import { MARK } from './marks'
+import { HOLE } from './stay'
+
+/* Underside, DRAWING: the manual's "Hood Insulator" and "Hood Seal": a stamped frame with four arched pockets, two shallow panels either side of
+   a ribbed bracket that carries the striker, a flat folded seal on ten clips along the front edge, and a pad moulded into the outer pockets on
+   clips. "Hood Adjustment": rubber edge cushions at the front corners. Layout is read off those drawings by eye; depths and clip sizes are EST. */
+const POCKETS: P2[][] = [[[0.03, 1.12], [0.29, 1.08], [0.27, 1.44], [0.21, 1.5], [0.1, 1.5], [0.05, 1.45]], [[0.34, 1.07], [0.56, 0.98], [0.5, 1.33], [0.44, 1.39], [0.36, 1.4], [0.32, 1.35]]].map(p => round(p as P2[], 0.05))
+/** Middle of the striker's bar when shut: just under the hook of the lock (bay/front.ts). */
+const STRIKER_Y = 0.7155
+const FRONT = round([[0.09, 1.6], [0.33, 1.56], [0.29, 1.68], [0.09, 1.72]], 0.025), PADCLIPS: P2[] = [[0.53, 1.41], [0.3, 1.45], [0.53, 1.27], [0.19, 1.26], [0, 1.3]], SEALCLIPS = [0, 0.11, 0.22, 0.34, 0.4]
+
+/** Made from the finished bonnet panel, by bonnet.worker.ts. */
+export function bonnetUnder(bonnet: Mesh) {
+  // the stampings are drawn for a bonnet from 1.21 to 1.85 m and scaled to where its back edge really is
+  const nose = noseX(0.68, 0), k = 0.64 / (nose - MARK.bonnetBack), U = (x: number) => 1.21 + (x - MARK.bonnetBack) * k, X = (u: number) => MARK.bonnetBack + (u - 1.21) / k
+  const crease = (m: Mesh, f: (x: number, y: number, z: number) => number, at: number[]) => at.reduce((q, l) => { const c = cut(q, (x, y, z) => f(x, y, z) - l); return join(c.inside, c.outside) }, m)
+  const deep = (list: P2[][]) => (x: number, _y: number, z: number) => Math.min(...list.map(q => polySD(q, Math.abs(z), U(x))))
+  const all = deep([...POCKETS, FRONT]), outer = deep([POCKETS[1]]), RAMP = [-0.014, -0.0095, -0.004, 0.001, 0.006], press = (f: typeof all, d: number) => (x: number, y: number, z: number) => d * ss(0.006, -0.014, f(x, y, z))
+  // the bracket is a raised pan with a rib down each side, from the pad to the seal; the seal is a flat strip behind the front edge
+  const lip = (z: number) => noseX(0.7 + 0.12 * z * z, z) - 0.045, end = lip(0), pan = (x: number, z: number) => ss(X(1.5), X(1.53), x) * ss(end - 0.016, end - 0.032, x)
+  const inner = emboss(crease(crease(offset(bonnet, -0.024), all, RAMP), (_x, _y, z) => Math.abs(z), [0.028, 0.033, 0.038, 0.043, 0.05]), (x, y, z) => { const a = Math.abs(z); return press(all, 0.012)(x, y, z) - pan(x, z) * (0.004 * ss(0.05, 0.043, a) + 0.007 * ss(0.028, 0.033, a) * ss(0.043, 0.038, a)) })
+  const strap = cut(offset(bonnet, -0.0295), (x, y, z) => (Math.abs(z) > 0.5 ? 1 : Math.max(Math.abs(x - lip(z)) - 0.014, Math.abs(z) - 0.47))).inside
+  // front edge of the pad: a wave that runs forward beside the bracket and dips in the middle
+  const front = (z: number) => { const a = Math.abs(z); return 1.505 + 0.045 * ss(0.05, 0.22, a) - 0.1 * ss(0.3, 0.56, a) }, edge = (x: number, y: number, z: number) => Math.max(FIELDS.bonnet(x, y, z) + 0.05, (U(x) - front(z)) / k)
+  const pad = emboss(crease(cut(offset(bonnet, -0.029), edge).inside, outer, RAMP), press(outer, 0.01))
+  const under = (x: number, z: number, d: number): { p: V3; n: V3 } => { const y = topY(x, z), n = normalAt(x, y, z); return { p: [x - n[0] * d, y - n[1] * d, z - n[2] * d], n: [-n[0], -n[1], -n[2]] } }
+  const stand = (q: THREE.BufferGeometry, x: number, z: number, d: number) => { const u = under(x, z, d); return q.applyQuaternion(facing(u.n)).translate(...u.p) }
+  const button = (r: number) => turn([[0, 0.003], [r * 0.6, 0.0027], [r, 0.0008], [r, 0]], 18), both = [-1, 1]
+  const lx = 1.735 /* over the lock, bay/front.ts */, ly = topY(lx, 0) - 0.03
+  return {
+    inner: toGeometry(inner), rim: toGeometry(flange(bonnet, 0.024, true)), pad: toGeometry(pad), padRim: toGeometry(flange(pad, -0.006, true)),
+    seal: merge([toGeometry(strap), toGeometry(flange(strap, -0.0055, true)), ...both.map(s => stand(turn([[0, 0], [0.009, 0], [0.009, 0.012], [0.007, 0.016], [0, 0.016]], 20), X(1.66), s * 0.47, 0.024))]),
+    clips: merge([stand(turn([[0, 0.0006], [0.0062, 0.0006], [0.0062, 0.0012], [0.0098, 0.0012], [0.0102, 0]], 22), HOLE.x, HOLE.z, 0.0241), ...both.flatMap(s => PADCLIPS.map(([z, u]) => stand(button(0.011), X(u), s * z, 0.0285 + 0.0002))), ...both.flatMap(s => SEALCLIPS.map(z => { return stand(button(0.007), lip(z), s * z, 0.0293) }))]),
+    striker: merge([rbox(0.05, 0.004, 0.05, 0.001).translate(lx - 0.005, ly - 0.0005, 0), new THREE.TorusGeometry(0.014, 0.004, 10, 24, Math.PI).rotateZ(Math.PI).translate(lx, STRIKER_Y + 0.014, 0), ...both.map(s => new THREE.CylinderGeometry(0.004, 0.004, ly - STRIKER_Y - 0.014, 10).translate(lx + s * 0.014, (ly + STRIKER_Y + 0.014) / 2, 0))]),
+  }
+}

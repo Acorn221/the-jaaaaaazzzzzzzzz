@@ -1,0 +1,22 @@
+--- a/src/scene/chassis/geo.ts
++++ b/src/scene/chassis/geo.ts
+@@ -76,7 +76,7 @@
+ /** The same profile with its bends rounded. */
+ const roundAt = (x: number) => { let y = floorAt(x); for (const { x: c, d, w } of BENDS) if (Math.abs(x - c) < w) y += (d * (w - Math.abs(x - c)) ** 2) / (4 * w); return y }
+ /** Opening in the toe board for the steering shaft: half its size, and where the shaft crosses. From BOARD in rack/layout.ts; the grommet there covers it. */
+-const SHAFT_HOLE = { z: 0.2534, half: 0.026, t: 0.1836 }
++const SHAFT_HOLE = { z: 0.2465, half: 0.026, t: 0.1836 }
+ /** Linear table, x falling. */
+ const table = (t: [number, number][]) => (x: number) => { if (x >= t[0][0]) return t[0][1]; for (let i = 1; i < t.length; i++) { const [a, u] = t[i - 1], [b, v] = t[i]; if (x >= b) return v + ((u - v) * (x - b)) / (a - b) } return t[t.length - 1][1] }
+ /** Floor over the tank, metres above the base line. CHART: HUMP is the drawing's middle contour, SPINE its top one, read to about 5 mm. EST: which part of the width each belongs to. */
+--- a/src/scene/interior/controls/rods.ts
++++ b/src/scene/interior/controls/rods.ts
+@@ -25,7 +25,7 @@
+  * Lower joint of the steering column, car axes, EST: beyond the pads, close to the toe board, so that the shaft crosses the pedal arms high up and a
+  * 100 mm wide shoe has room on either pad (clear.test.ts). The pinion in chassis/rack/layout.ts points at it.
+  */
+-export const JOINT_LOW: V3 = [1.0146, 0.4964, 0.2902]
++export const JOINT_LOW: V3 = [1.0146, 0.4964, 0.2802]
+ /** Lower end of the steering column, 0.36 down from the wheel (EST) */
+ export const COLUMN_END = 0.36, SHAFT_TOP: V3 = [WHEEL.at[0] + COLUMN_END * Math.cos(WHEEL.tilt), WHEEL.at[1] - COLUMN_END * Math.sin(WHEEL.tilt), WHEEL.z]
+ /** Clutch pad's face: 150 mm high with a stroke of 130 to 140 mm (MANUAL, right-hand drive); its level is EST, see Controls.tsx */

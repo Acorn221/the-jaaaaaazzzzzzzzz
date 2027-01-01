@@ -1,0 +1,2 @@
+/** Cards in the finder that have a way off, and where it starts. This is all that is loaded with the page; takeoff.test.ts keeps it in step with parts.ts. */
+export const HAS_WAY: Record<string, string> = { frontBumper: 'frontBumper', headlamps: 'headlamp-R', rearBumper: 'rearBumper', tailLamps: 'tailLamp-R', battery: 'battery', gloveInner: 'gloveInner', hvFilter: 'pollenFilter', doorTrim: 'doorTrim-R', mirrors: 'mirror-R' }

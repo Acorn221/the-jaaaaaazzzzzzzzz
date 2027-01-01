@@ -1,0 +1,343 @@
+diff -ruN -x under.ts -x torques.ts -x estimated.test.ts -x boot.ts a/data/fixings/bay.ts b/data/fixings/bay.ts
+--- a/data/fixings/bay.ts	2026-12-31 23:47:56.786879986 +0000
++++ b/data/fixings/bay.ts	2026-12-31 23:47:56.834879736 +0000
+@@ -32,10 +32,10 @@
+     ['fan-5', [1.7, 0.282, -0.292], [-1, 0, 0]], ['fan-6', [1.7, 0.282, -0.036], [-1, 0, 0]], ['fan-7', [1.7, 0.282, 0.028], [-1, 0, 0]], ['fan-8', [1.7, 0.282, 0.284], [-1, 0, 0]]]),
+   ...set('bolt', 'Coolant reserve tank, bolt', 'radiator', { also: ['coolantTank'], level: 'estimated', note: 'No torque found.' }, [
+     ['reserve-bolt', [1.628, 0.486, -0.4085], [0, 0, 1]]]),
+-  ...set('bolt', 'Bonnet hinge, bolt on the body', 'bonnet', { torque: '9.8 N·m (6 x 1.0 mm)', how: 'Honda takes the scuttle covers off first. Leave these in if you only want the bonnet off.', level: 'estimated', note: 'Honda workshop manual (2002 to 2005): 2 on each hinge, and the torque.' }, [
+-    ['hinge-bonnet-1-R', [0.9846, 0.9134, 0.6426], [0, 0, -1]], ['hinge-bonnet-1-L', [0.9846, 0.9134, -0.6426], [0, 0, 1]], ['hinge-bonnet-2-R', [0.9354, 0.8866, 0.6426], [0, 0, -1]], ['hinge-bonnet-2-L', [0.9354, 0.8866, -0.6426], [0, 0, 1]]]),
+-  ...set('bolt', 'Bonnet hinge, bolt on the bonnet', 'bonnet', { torque: '9.8 N·m (6 x 1.0 mm)', how: 'Two people: one at each side holds the bonnet while the bolts come out. Pull the washer tube apart first, and mark where the hinges sit. Afterwards check that the catch holds before you drive.', level: 'estimated', note: 'Honda workshop manual (2002 to 2005): 2 on each hinge, and the torque.' }, [
+-    ['bonnet-hinge-1-R', [1.225, 0.9454, 0.62], [-0.29, -0.94, -0.18]], ['bonnet-hinge-1-L', [1.225, 0.9454, -0.62], [-0.29, -0.94, 0.18]], ['bonnet-hinge-2-R', [1.185, 0.9578, 0.62], [-0.29, -0.94, -0.18]], ['bonnet-hinge-2-L', [1.185, 0.9578, -0.62], [-0.29, -0.94, 0.18]]]),
++  ...set('bolt', 'Bonnet hinge, bolt on the body', 'bonnet', { torque: '9.8 N·m (6 x 1.0 mm)', how: 'Honda takes the scuttle covers off first. Leave these in if you only want the bonnet off.', level: 'estimated', note: 'Honda workshop manual (2002 to 2005): 2 on each hinge, and the torque. Place of the front one: photos of three cars.' }, [
++    ['hinge-bonnet-1-R', [1.1949, 0.9091, 0.628], [0.2149, 0.9766, 0]], ['hinge-bonnet-1-L', [1.1949, 0.9091, -0.628], [0.2149, 0.9766, 0]], ['hinge-bonnet-2-R', [1.1469, 0.9196, 0.6], [0.2149, 0.9766, 0]], ['hinge-bonnet-2-L', [1.1469, 0.9196, -0.6], [0.2149, 0.9766, 0]]]),
++  ...set('bolt', 'Bonnet hinge, bolt on the bonnet', 'bonnet', { torque: '9.8 N·m (6 x 1.0 mm)', how: 'Two people: one at each side holds the bonnet while the bolts come out. Pull the washer tube apart first, and mark where the hinges sit. Afterwards check that the catch holds before you drive.', level: 'estimated', note: 'Honda workshop manual (2002 to 2005): 2 on each hinge, and the torque. Places: photo of an Australian car.' }, [
++    ['bonnet-hinge-1-R', [1.319, 0.903, 0.622], [-0.3581, -0.9337, 0]], ['bonnet-hinge-1-L', [1.319, 0.903, -0.622], [-0.3581, -0.9337, 0]], ['bonnet-hinge-2-R', [1.262, 0.9229, 0.622], [-0.3073, -0.9516, 0]], ['bonnet-hinge-2-L', [1.262, 0.9229, -0.622], [-0.3073, -0.9516, 0]]]),
+   ...set('bolt', 'Charcoal canister bracket, bolt', 'canister', { how: 'The canister itself comes off without it: three hoses off, then lift it out upwards.', level: 'estimated', note: 'Position estimated.' }, [
+     ['canister-bracket', [1.1393, 0.673, -0.21], [1, 0, 0]]]),
+   ...set('nut', 'Brake master cylinder, nut', 'servo', { torque: '15 N·m', how: 'The nuts are in the engine bay, on the two studs of the brake servo.', level: 'estimated', note: 'Honda workshop manual (2002 to 2005): 2 nuts, their side and the torque. Position estimated.' }, [
+diff -ruN -x under.ts -x torques.ts -x estimated.test.ts -x boot.ts a/data/fixings/outside.ts b/data/fixings/outside.ts
+--- a/data/fixings/outside.ts	2026-12-31 23:47:56.786879986 +0000
++++ b/data/fixings/outside.ts	2026-12-31 23:47:56.834879736 +0000
+@@ -59,7 +59,7 @@
+   ...set('nut', 'Front wiper arm, nut', 'wiperMotor', { also: ['wipers'], torque: '18 N·m', how: 'Prise the cap off the foot of the arm. Mark where the blade lies on the glass first, then rock the arm loose.', level: 'derived', note: 'Honda workshop manual (2002 to 2005).' }, [
+     ['wiper-nut-driver', [1.178, 1.0083, 0.5928], [0.2615, 0.9518, 0.1602]], ['wiper-nut-passenger', [1.2844, 1.0276, 0.1105], [0.243, 0.9696, 0.0287]]]),
+   ...set('bolt', 'Front wiper linkage, bolt', 'wiperMotor', { torque: '9.8 N·m', how: 'Take off both arms and the cover below the windscreen first.', level: 'derived', note: 'Honda workshop manual (2002 to 2005).' }, [
+-    ['wiper-frame-1', [1.1583, 0.973, 0.6196], [0, 1, 0]], ['wiper-frame-2', [1.2597, 0.9842, 0.066], [0, 1, 0]]]),
++    ['wiper-frame-1', [1.183, 0.9195, 0.578], [0, 1, 0]], ['wiper-frame-2', [1.2597, 0.9842, 0.066], [0, 1, 0]]]),
+   ...set('screw', 'Front wiper motor, screw', 'wiperMotor', { how: 'Take the whole linkage out first. Mark the angle of the crank before undoing its nut.', level: 'estimated', note: 'Honda workshop manual (2002 to 2005). Position estimated.' }, [
+     ['wiper-motor-1', [1.226, 0.9685, 0.396], [0, 1, 0]], ['wiper-motor-2', [1.226, 0.9685, 0.422], [0, 1, 0]]]),
+   ...set('nut', 'Rear lamp, nut below the lamp', 'tailLamps', { how: 'The rear bumper has to be off to reach these.', level: 'estimated', note: 'Honda workshop manual (2002 to 2005) draws 2 nuts and a screw at a small bracket under each lamp.' }, [
+diff -ruN -x under.ts -x torques.ts -x estimated.test.ts -x boot.ts a/scene/bay/Bay.tsx b/scene/bay/Bay.tsx
+--- a/scene/bay/Bay.tsx	2026-12-31 23:47:56.818879819 +0000
++++ b/scene/bay/Bay.tsx	2026-12-31 23:47:56.851879647 +0000
+@@ -15,7 +15,7 @@
+ import { decal, lock, lockCable, railFittings } from './front'
+ import { Tap } from '../find/Tap'
+ import { Nose } from './Nose'
+-import { bulkhead, cowl, insulation, mountPocket, wingBolts, wingEdge, wingSkin, wingTops, wingWelds } from './panels'
++import { bulkhead, cowl, hingeShelf, insulation, mountPocket, wingBolts, wingEdge, wingSkin, wingTops, wingWelds } from './panels'
+ import { blades, FAN_X, FANS, RAD, radiator, TUBES } from './radiator'
+ import { frontRails } from '../frame/rail'
+ import { DAMPER } from '../gearbox/extras'
+@@ -62,7 +62,7 @@
+   const [sx, sy, sz] = B.servo, [rx, ry, rz] = B.brakeRes, [cx, cy, cz] = B.clutchRes, [wx, wy, wz] = B.washerCap, [qx, qy, qz] = B.radCap, [mx, my, mz] = B.resonator, R = B.radiatorX
+   const dish = (r: number, h: number, n: number) => merge([latheY([[0.0001, h], [r * 0.86, h], [r * 0.95, h * 0.94], [r, h * 0.78], [r, 0], [r * 0.9, 0]]), ...Array.from({ length: n }, (_, i) => rbox(0.003, h * 0.85, 0.004, 0.001, 1).translate(r, h * 0.45, 0).rotateY((i / n) * 2 * PI))])
+   return {
+-    wings: merge([wingTops(), frontRails(1.59), wingEdge(), wingWelds()]), wingSkin: wingSkin(), wingBolts: wingBolts(),
++    wings: merge([wingTops(), frontRails(1.59), wingEdge(), wingWelds(), hingeShelf(1), hingeShelf(-1)]), wingSkin: wingSkin(), wingBolts: wingBolts(),
+     plate: decal(0.066, 0.186, 1.75, 1.7165), acLabel: decal(-0.142, -0.08, 1.745, 1.72), ...rails(), ...latch(), ...cable(), ...clutch(PIPE, HOSE, LAST),
+     pocket: mountPocket(), cowl: cowl(), seal: merge(pipeGrommets()), bulkhead: bulkhead(), felt: insulation(),
+     // battery
+diff -ruN -x under.ts -x torques.ts -x estimated.test.ts -x boot.ts a/scene/bay/panels.ts b/scene/bay/panels.ts
+--- a/scene/bay/panels.ts	2026-12-31 23:47:56.817879824 +0000
++++ b/scene/bay/panels.ts	2026-12-31 23:47:56.850879652 +0000
+@@ -1,5 +1,6 @@
+ import * as THREE from 'three'
+ import { ARCHES, cut, FIELDS, join, topY, type Mesh } from '../../geo/body'
++import { shelfY } from '../body/bonnetArm'
+ import { COWL } from '../body/marks'
+ import { merge, rbox, cyl } from '../chassis/geo'
+ import { RAIL } from '../frame/rail'
+@@ -85,9 +86,12 @@
+ /** PHOTO (right-hand-drive car, panel off): the trough drops behind its front lip, and the wiper motor lies in it. Depth EST: down to the air conditioning pipe below. */
+ const wellFloor = (z: number) => 0.9185 + 0.05 * ss(0.47, 0.53, Math.abs(z)), wiperWell = (f: number, y: number, z: number): V3[] => { const x = Math.min(f - 0.03, 1.212), t = Math.min(y - 0.041, wellFloor(z)); return [[x, y - 0.041, z], [x - 0.006, t, z]] }
+ /** Closing shelf under the cowl, from the ledge's turned-down edge (25 mm below the skin) back to the bulkhead. */
+-export const cowl = () => sheet(ledgeLine().map(([x, y, z]) => { const back = BAY.bulkhead + 0.012, f = Math.max(x + 0.001 - 0.01 * ss(0.57, 0.625, Math.abs(z)), back + 0.02) // drawn back at the ends, under the bonnet's rear corners
++export const cowl = () => sheet(ledgeLine().filter(p => Math.abs(p[2]) < 0.553) /* PHOTO: open at both ends, over the shelf */.map(([x, y, z]) => { const back = BAY.bulkhead + 0.012, f = Math.max(x + 0.001 - 0.01 * ss(0.57, 0.625, Math.abs(z)), back + 0.02) // drawn back at the ends, under the bonnet's rear corners
+  
+   return soften([[f, y - 0.023, z], [f - 0.001, y - 0.03, z], [f - 0.001, y - 0.043, z], [f - 0.018, y - 0.041, z], ...wiperWell(f, y, z), [back, Math.min(y - 0.04, topY(back, z) - 0.04, wellFloor(z)), z], [back - 0.002, Math.min(y - 0.04, topY(back, z) - 0.04), z]]) }))
++/** PHOTO (panel off, both corners): the trough ends short of the wings; a shelf behind the strut tower carries the bonnet's hinge and, on the driver's side, the wiper frame's foot. Outline EST. */
++export const hingeShelf = (s: number) => sheet(range(1.122, 1.22, 12).map(x => { const y = shelfY(x), e = 0.564 + 0.014 * Math.max(0, (x - 1.17) / 0.05); return [[y - 0.013, e - 0.004], [y - 0.004, e], [y, e + 0.004], [y, 0.59], [y, 0.61], [y, 0.63], [y, 0.6405]].map(([b, c]): V3 => [x, b, s * c]) }), s > 0)
++
+ /**
+  * The foot of the windscreen is closed on the cabin side. PARTS LIST: an upper dashboard panel (61100-SAA-E10ZZ) carries the glass above the bulkhead; PHOTO (scuttle panel off):
+  * its painted edge runs along under the glass. Its shape on the cabin side is in no photo, so only a strip of it is drawn, just ahead of the dash pad's edge. EST.
+diff -ruN -x under.ts -x torques.ts -x estimated.test.ts -x boot.ts a/scene/body/bonnetArm.ts b/scene/body/bonnetArm.ts
+--- a/scene/body/bonnetArm.ts	1970-01-01 00:00:00.000000000 +0000
++++ b/scene/body/bonnetArm.ts	2026-12-31 23:47:56.844879683 +0000
+@@ -0,0 +1,31 @@
++/**
++ * Bonnet hinge. Metres, car axes, bonnet shut. The half on the bonnet: a strip under the frame with two bolts, a bend that dips under the seal and passes its end to the pin.
++ * The half on the body: a foot plate on the shelf behind the strut tower, two bolts from above, its outer edge turned up to the pin.
++ * DRAWING: Honda's "Hood Adjustment" for both shapes. PHOTO: r54 and a right-hand-drive car with the scuttle panel off; cameras tied to the frame chart's damper centres.
++ * Pin to 20 mm, front body bolt to 15 mm. EST: rear body bolt, thickness, widths, how the bend runs.
++ */
++import * as THREE from 'three'
++import { topY } from '../../geo/body'
++import { merge, plate, shape, type P2 } from './geom'
++import { AXIS } from './hinges'
++
++/** Middle and width of the strip across the car, and the inner face of the wing's wall the body half stands on. */
++export const ARM_Z = 0.622, WIDE = 0.022, HINGE_WALL = 0.6365
++/** Bolts on the bonnet (x) and on the body. */
++export const ARM_BOLTS = [1.262, 1.319], HINGE_BOLTS: [number, number, number][] = [[1.193, 0.903, 0.628], [1.145, 0.9136, 0.6]]
++/** Top of the shelf the foot plate stands on: it rises a little towards the back. */
++export const SLOPE = 0.22, shelfY = (x: number) => 0.9004 - SLOPE * (x - 1.193)
++/** Underside of the bonnet's frame, which the strip lies on. */
++export const seat = (x: number) => topY(x, ARM_Z) - 0.0262
++const T = 0.0032
++/** M6 flange bolt head, standing on y = 0. */
++export const hexBolt = () => merge([new THREE.CylinderGeometry(0.0072, 0.0072, 0.0014, 24).translate(0, 0.0007, 0), new THREE.CylinderGeometry(0.0055, 0.0058, 0.005, 6).translate(0, 0.0038, 0)])
++export const flipZ = (g: THREE.BufferGeometry) => { const q = (g.index ? g.toNonIndexed() : g.clone()).scale(1, 1, -1); for (const a of Object.values(q.attributes) as THREE.BufferAttribute[]) for (let i = 0; i < a.count; i += 3) for (let k = 0; k < a.itemSize; k++) { const v = a.getComponent(i + 1, k); a.setComponent(i + 1, k, a.getComponent(i + 2, k)); a.setComponent(i + 2, k, v) } return q }
++export function bonnetArm() {
++  const [px, py] = AXIS.bonnet, flat = [1.342, 1.32, 1.3, 1.28, 1.262, 1.248].map((x): P2 => [x, seat(x) - T / 2])
++  const mid = new THREE.CatmullRomCurve3([...flat, [1.238, 0.9315], [1.222, 0.922], [1.2, 0.9172], [1.178, 0.9168], [1.163, 0.9165], [1.1455, 0.9185], [1.1315, 0.928], [1.1265, 0.945], [1.1325, 0.9645], [px, py]].map(([x, y]) => new THREE.Vector3(x, y, 0)), false, 'centripetal').getSpacedPoints(90)
++  const side = (k: number): P2[] => mid.map((p, i) => { const t = mid[Math.min(90, i + 1)].clone().sub(mid[Math.max(0, i - 1)]).normalize(); return [p.x - t.y * k, p.y + t.x * k] })
++  const strip = plate(shape([...side(T / 2), ...side(-T / 2).reverse()]), WIDE, 0.0007).translate(0, 0, ARM_Z - WIDE / 2), eye = new THREE.CylinderGeometry(0.0082, 0.0082, WIDE, 28).rotateX(Math.PI / 2).translate(px, py, ARM_Z)
++  const bolts = ARM_BOLTS.map(x => { const s = (seat(x + 0.005) - seat(x - 0.005)) / 0.01; return hexBolt().rotateX(Math.PI).rotateZ(Math.atan(s)).translate(x, seat(x) - T, ARM_Z) }), arm = merge([strip, eye]), b = merge(bolts)
++  return { arm: merge([arm, flipZ(arm)]), bolts: merge([b, flipZ(b)]) }
++}
+diff -ruN -x under.ts -x torques.ts -x estimated.test.ts -x boot.ts a/scene/body/bonnetShapes.ts b/scene/body/bonnetShapes.ts
+--- a/scene/body/bonnetShapes.ts	2026-12-31 23:47:56.804879892 +0000
++++ b/scene/body/bonnetShapes.ts	2026-12-31 23:47:56.844879683 +0000
+@@ -1,7 +1,8 @@
+ import * as THREE from 'three'
+ import { cut, emboss, FIELDS, flange, join, normalAt, noseX, offset, polySD, round, topY, toGeometry, type Mesh } from '../../geo/body'
+ import { facing, merge, rbox, ss, turn, type P2, type V3 } from './geom'
+-import { MARK } from './marks'
++import { bonnetArm } from './bonnetArm'
++import { COWL, MARK } from './marks'
+ import { HOLE } from './stay'
+ 
+ /* Underside, DRAWING: the manual's "Hood Insulator" and "Hood Seal": a stamped frame with four arched pockets, two shallow panels either side of
+@@ -21,7 +22,14 @@
+   const all = deep([...POCKETS, FRONT]), outer = deep([POCKETS[1]]), RAMP = [-0.014, -0.0095, -0.004, 0.001, 0.006], press = (f: typeof all, d: number) => (x: number, y: number, z: number) => d * ss(0.006, -0.014, f(x, y, z))
+   // the bracket is a raised pan with a rib down each side, from the pad to the seal; the seal is a flat strip behind the front edge
+   const lip = (z: number) => noseX(0.7 + 0.12 * z * z, z) - 0.045, end = lip(0), pan = (x: number, z: number) => ss(X(1.5), X(1.53), x) * ss(end - 0.016, end - 0.032, x)
+-  const inner = emboss(crease(crease(offset(bonnet, -0.024), all, RAMP), (_x, _y, z) => Math.abs(z), [0.028, 0.033, 0.038, 0.043, 0.05]), (x, y, z) => { const a = Math.abs(z); return press(all, 0.012)(x, y, z) - pan(x, z) * (0.004 * ss(0.05, 0.043, a) + 0.007 * ss(0.028, 0.033, a) * ss(0.043, 0.038, a)) })
++  // PHOTO (r54 and a white car, bonnet up): the rear edge is a thin hem; the frame comes down from it in two steps. Widths of the steps EST
++  const back = Array.from({ length: 67 }, (_, i) => { const z = i / 100; let x = COWL.step - 0.4 * z * z; while (x < 1.4 && FIELDS.bonnet(x, topY(x, z), z) > 0.0035) x += 0.001; return x })
++  const behind = (x: number, _y: number, z: number) => { const a = Math.min(65.99, Math.abs(z) * 100), i = Math.floor(a), run = back[i + 1] - back[i]; return (x + 0.0065 - back[i] - run * (a - i)) / Math.hypot(1, run * 100) }
++  // the same along both sides: a flat flange, then the wall that the stay hooks through
++  const beside = (x: number, y: number, z: number) => -FIELDS.bonnet(x, y, z), flat = (x: number) => ss(1.215, 1.24, x) * ss(1.62, 1.56, x)
++  const hem = (x: number, y: number, z: number) => { const e = behind(x, y, z), f = Math.abs(z) > 0.45 ? flat(x) : 0; return Math.max(0.02 - 0.01 * ss(0.004, 0.008, e) - 0.01 * ss(0.011, 0.016, e), f ? 0.02 * f * ss(0.027, 0.022, beside(x, y, z)) : 0) }
++  const inner = emboss(crease(crease(crease(crease(offset(bonnet, -0.024), behind, [0.004, 0.006, 0.008, 0.011, 0.0135, 0.016]), beside, [0.022, 0.0235, 0.0255, 0.027]), all, RAMP), (_x, _y, z) => Math.abs(z), [0.028, 0.033, 0.038, 0.043, 0.05]), (x, y, z) => { const a = Math.abs(z); const h = hem(x, y, z); return h + press(all, 0.012)(x, y, z) * (1 - h / 0.02) - pan(x, z) * (0.004 * ss(0.05, 0.043, a) + 0.007 * ss(0.028, 0.033, a) * ss(0.043, 0.038, a)) })
++  const rim = flange(bonnet, 0.024, true); rim.p = rim.p.slice(); for (let i = 0; i < rim.p.length; i += 3) { const [x, y, z] = [rim.p[i], rim.p[i + 1], rim.p[i + 2]]; if (topY(x, z) - y > 0.012) { const h = hem(x, y, z), n = normalAt(x, topY(x, z), z); for (let k = 0; k < 3; k++) rim.p[i + k] += n[k] * h } }
+   const strap = cut(offset(bonnet, -0.0295), (x, y, z) => (Math.abs(z) > 0.5 ? 1 : Math.max(Math.abs(x - lip(z)) - 0.014, Math.abs(z) - 0.47))).inside
+   // front edge of the pad: a wave that runs forward beside the bracket and dips in the middle
+   const front = (z: number) => { const a = Math.abs(z); return 1.505 + 0.045 * ss(0.05, 0.22, a) - 0.1 * ss(0.3, 0.56, a) }, edge = (x: number, y: number, z: number) => Math.max(FIELDS.bonnet(x, y, z) + 0.05, (U(x) - front(z)) / k)
+@@ -30,10 +38,11 @@
+   const stand = (q: THREE.BufferGeometry, x: number, z: number, d: number) => { const u = under(x, z, d); return q.applyQuaternion(facing(u.n)).translate(...u.p) }
+   const button = (r: number) => turn([[0, 0.003], [r * 0.6, 0.0027], [r, 0.0008], [r, 0]], 18), both = [-1, 1]
+   const lx = 1.735 /* over the lock, bay/front.ts */, ly = topY(lx, 0) - 0.03
++  const hinge = bonnetArm()
+   return {
+-    inner: toGeometry(inner), rim: toGeometry(flange(bonnet, 0.024, true)), pad: toGeometry(pad), padRim: toGeometry(flange(pad, -0.006, true)),
++    inner: merge([toGeometry(inner), hinge.arm]), rim: toGeometry(rim), pad: toGeometry(pad), padRim: toGeometry(flange(pad, -0.006, true)),
+     seal: merge([toGeometry(strap), toGeometry(flange(strap, -0.0055, true)), ...both.map(s => stand(turn([[0, 0], [0.009, 0], [0.009, 0.012], [0.007, 0.016], [0, 0.016]], 20), X(1.66), s * 0.47, 0.024))]),
+-    clips: merge([stand(turn([[0, 0.0006], [0.0062, 0.0006], [0.0062, 0.0012], [0.0098, 0.0012], [0.0102, 0]], 22), HOLE.x, HOLE.z, 0.0241), ...both.flatMap(s => PADCLIPS.map(([z, u]) => stand(button(0.011), X(u), s * z, 0.0285 + 0.0002))), ...both.flatMap(s => SEALCLIPS.map(z => { return stand(button(0.007), lip(z), s * z, 0.0293) }))]),
+-    striker: merge([rbox(0.05, 0.004, 0.05, 0.001).translate(lx - 0.005, ly - 0.0005, 0), new THREE.TorusGeometry(0.014, 0.004, 10, 24, Math.PI).rotateZ(Math.PI).translate(lx, STRIKER_Y + 0.014, 0), ...both.map(s => new THREE.CylinderGeometry(0.004, 0.004, ly - STRIKER_Y - 0.014, 10).translate(lx + s * 0.014, (ly + STRIKER_Y + 0.014) / 2, 0))]),
++    clips: merge([turn([[0, 0.0006], [0.0052, 0.0006], [0.0052, 0.0012], [0.0074, 0.0012], [0.0078, 0]], 22).applyQuaternion(facing([0, 0, -1])).translate(HOLE.x, topY(HOLE.x, -HOLE.z) - HOLE.h, HOLE.z - 0.001), ...both.flatMap(s => PADCLIPS.map(([z, u]) => stand(button(0.011), X(u), s * z, 0.0285 + 0.0002))), ...both.flatMap(s => SEALCLIPS.map(z => { return stand(button(0.007), lip(z), s * z, 0.0293) }))]),
++    striker: merge([hinge.bolts, rbox(0.05, 0.004, 0.05, 0.001).translate(lx - 0.005, ly - 0.0005, 0), new THREE.TorusGeometry(0.014, 0.004, 10, 24, Math.PI).rotateZ(Math.PI).translate(lx, STRIKER_Y + 0.014, 0), ...both.map(s => new THREE.CylinderGeometry(0.004, 0.004, ly - STRIKER_Y - 0.014, 10).translate(lx + s * 0.014, (ly + STRIKER_Y + 0.014) / 2, 0))]),
+   }
+ }
+diff -ruN -x under.ts -x torques.ts -x estimated.test.ts -x boot.ts a/scene/body/Bonnet.tsx b/scene/body/Bonnet.tsx
+--- a/scene/body/Bonnet.tsx	2026-12-31 23:47:56.804879892 +0000
++++ b/scene/body/Bonnet.tsx	2026-12-31 23:47:56.843879689 +0000
+@@ -2,15 +2,16 @@
+ import { use, useRef } from 'react'
+ import { built } from '../../perf/build'
+ import * as THREE from 'three'
+-import { sideZ, type Mesh, type Panels } from '../../geo/body'
++import { type Mesh, type Panels } from '../../geo/body'
+ import { unpack } from '../../perf/pack'
+ import { Stage } from '../../perf/stage'
+ import { useUI } from '../../store'
+ import { M } from '../mats'
+ import type { bonnetUnder } from './bonnetShapes'
+-import { merge, rbox } from './geom'
+-import { SWING } from './hinges'
++import { merge, plate, shape, type P2 } from './geom'
++import { AXIS, SWING } from './hinges'
+ import { B } from './mats'
++import { flipZ, hexBolt, HINGE_BOLTS, HINGE_WALL, shelfY, SLOPE } from './bonnetArm'
+ import { FOOT, TURN, turnAt } from './stay'
+ import { keeper } from '../../perf/kept'
+ 
+@@ -45,4 +46,16 @@
+   useFrame(() => { rod.current.quaternion.setFromAxisAngle(TURN, turnAt(g.table, SWING.bonnet)) })
+   return <><group ref={rod} position={FOOT}><mesh name="bonnet-stay" geometry={g.rod} material={M.steelDark} /><mesh name="bonnet-stay" geometry={g.grip} material={M.rubber} /></group><mesh name="bonnet-stay" geometry={g.holder} material={M.plug} /></>
+ }
+-export const bonnetHinge = () => { const x = 0.96, y = 0.9; return merge([-1, 1].map(s => rbox(0.09, 0.03, 0.006, 0.002).rotateZ(0.5).translate(x, y, s * (sideZ(x, y) - 0.09)))) }
++/**
++ * Body half of each hinge: a plate on the inner wing with two bolts, and the tab that carries the pin. DRAWING: Honda's "Hood Adjustment": two bolts, 6 x 1.0 mm. PHOTO: front bolt, from two solved cameras,
++ * 1.208, 0.903, 0.624, about 15 mm either way; it is put on the wing's wall, 15 mm further out. EST: rear bolt, outline and thickness.
++ */
++export const bonnetHinge = () => {
++  const [x, y] = AXIS.bonnet, up = Math.atan(SLOPE), t = 0.0026, lay = (g: THREE.BufferGeometry) => g.rotateZ(-up) // stands on the shelf
++  // foot plate, drawn from above: x forward, second number across the car; a lobe at the back carries the inner bolt
++  const [[ax, , az], [bx, , bz]] = HINGE_BOLTS, foot = plate(shape([[1.128, 0.64], [1.128, 0.594], [1.134, 0.588], [bx + 0.009, 0.588], [bx + 0.0145, 0.595], [bx + 0.0175, 0.609], [1.172, 0.6155], [1.206, 0.6155], [1.21, 0.62], [1.21, 0.64]].map(([a, b]): P2 => [a - 1.193, b]).reverse()), t, 0.0006).rotateX(Math.PI / 2)
++  const wall = plate(shape([[1.13, shelfY(1.13)], [1.21, shelfY(1.21)], [1.21, shelfY(1.21) + 0.012], [1.19, 0.922], [1.168, 0.945], [1.1585, 0.982], [1.148, 0.9885], [1.1375, 0.982], [1.13, 0.945]].reverse() as P2[]), t, 0.0006).translate(0, 0, HINGE_WALL - t)
++  const one = merge([lay(foot).translate(1.193, shelfY(1.193) + t, 0), wall, new THREE.CylinderGeometry(0.0045, 0.0045, 0.034, 20).rotateX(Math.PI / 2).translate(x, y, HINGE_WALL - 0.016), new THREE.CylinderGeometry(0.0075, 0.0075, 0.0025, 24).rotateX(Math.PI / 2).translate(x, y, HINGE_WALL - 0.0335),
++    ...[[ax, az], [bx, bz]].map(([a, c]) => lay(hexBolt()).translate(a, shelfY(a) + t, c))])
++  return merge([one, flipZ(one)])
++}
+diff -ruN -x under.ts -x torques.ts -x estimated.test.ts -x boot.ts a/scene/body/hinges.ts b/scene/body/hinges.ts
+--- a/scene/body/hinges.ts	2026-12-31 23:47:56.804879892 +0000
++++ b/scene/body/hinges.ts	2026-12-31 23:47:56.843879689 +0000
+@@ -1,11 +1,11 @@
+ import type { Opening } from '../../store'
+ /** How far each panel has actually swung, in radians, so struts and stays can follow it. */
+ export const SWING: Record<Opening, number> = { FL: 0, FR: 0, RL: 0, RR: 0, bonnet: 0, boot: 0, flap: 0 }
+-/** Hinge axes. EST: the door pins stand just inside the skin, found by swinging the door against the wing, sill, pillars and neighbouring door through the full angle. The bonnet turns about its rear corners (manual, "Hood Adjustment"), not its middle. */
+-export const AXIS = { front: [0.776, 0.6, 0.781], rear: [-0.267, 0.6, 0.777], bonnet: [0.95, 0.965, 0], boot: [-1.47, 1.45, 0] } as const satisfies Record<string, readonly [number, number, number]>
++/** Hinge axes. EST: the door pins stand just inside the skin, found by swinging the door against the wing, sill, pillars and neighbouring door through the full angle. The bonnet's pin lies under the scuttle panel's ends. PHOTO: solved with the camera of one Australian car (r54) from its open edge, both hinge bolts and the stay, about 20 mm and 6 degrees either way; a second Australian car (m16) shows the arm and the front body bolt in the same place. */
++export const AXIS = { front: [0.776, 0.6, 0.781], rear: [-0.267, 0.6, 0.777], bonnet: [1.148, 0.979, 0], boot: [-1.47, 1.45, 0] } as const satisfies Record<string, readonly [number, number, number]>
+ /** How far the front pins lean out towards the bottom, in radians (EST, 0.9 degrees): the door lifts slightly as it opens, so its lower front corner clears the sill. */
+ export const LEAN = { front: 0.015, rear: 0 } as const
+ /** Front and rear doors: Honda Europe press text, 2002: "about 70 degrees" and "almost 70"; 68 for the rear is our reading of that. */
+-export const OPEN = { front: (70 * Math.PI) / 180, rear: (68 * Math.PI) / 180, bonnet: 0.86, boot: -1.3 } as const
++export const OPEN = { front: (70 * Math.PI) / 180, rear: (68 * Math.PI) / 180, bonnet: 1.48, boot: -1.3 } as const
+ /** Where a door's pin line stands, across the car, at a height. */
+ export const pinZ = (w: 'F' | 'R', y: number) => { const k = w === 'F' ? 'front' : 'rear'; return AXIS[k][2] - (y - AXIS[k][1]) * Math.tan(LEAN[k]) }
+diff -ruN -x under.ts -x torques.ts -x estimated.test.ts -x boot.ts a/scene/body/stay.test.ts b/scene/body/stay.test.ts
+--- a/scene/body/stay.test.ts	2026-12-31 23:47:56.805879887 +0000
++++ b/scene/body/stay.test.ts	2026-12-31 23:47:56.843879689 +0000
+@@ -6,7 +6,7 @@
+ 
+ const S = stayShapes(), line: THREE.Vector3[] = []; for (let i = 1; i < LINE.length - 1; i++) for (let t = 0; t <= 1; t += 0.2) line.push(LINE[i].clone().lerp(LINE[i + 1], t))
+ it('reaches the hole in the open bonnet, inside its frame', () => {
+-  const d = depth(LINE[LINE.length - 1], OPEN.bonnet); expect(d).toBeGreaterThan(0.008); expect(d).toBeLessThan(0.02)
++  const [a, b] = LINE.slice(-2), d = depth(a.clone().lerp(b, (HOLE.z - a.z) / (b.z - a.z)), OPEN.bonnet); expect(d).toBeGreaterThan(0.008); expect(d).toBeLessThan(0.02)
+   expect(FIELDS.bonnet(HOLE.x, topY(HOLE.x, HOLE.z), HOLE.z)).toBeLessThan(-0.01); expect(S.table[S.table.length - 1]).toBeCloseTo(0, 6)
+ })
+ it('lies under the shut bonnet and never comes through it', () => {
+diff -ruN -x under.ts -x torques.ts -x estimated.test.ts -x boot.ts a/scene/body/stay.ts b/scene/body/stay.ts
+--- a/scene/body/stay.ts	2026-12-31 23:47:56.805879887 +0000
++++ b/scene/body/stay.ts	2026-12-31 23:47:56.843879689 +0000
+@@ -2,7 +2,8 @@
+  * Bonnet stay: a thin rod whose foot turns in a rubber bush in the left inner wing, beside the strut tower. Metres, car axes.
+  * SOLVED = foot, both bends and the black grip from two photos with solved cameras (an Australian i-DSI and a Japanese GD1), good to about 12 mm. The holder on the strap beside the
+  *          lamp from the same Australian car and a 2006 1.4, to about 27 mm. None is a UK 2008 car. DRAWING: Honda lists the stay, its bush, its grip and a rod holder.
+- * DERIVED = where the open bonnet's frame crosses the rod's line: that is the hole it hooks into. EST: thickness, both bent ends, how it lies when the bonnet is shut (turned about its bush, no clash).
++ * PHOTO (r54; a white Japanese car): the top turns at a right angle and goes inwards through the side wall of the bonnet's frame, close to the hinge's front bolt. The place of that hook in r54 and the
++ *          bonnet's angle there (about 85 degrees) agree to about 15 mm. EST: thickness, the hook's length, how it lies when the bonnet is shut (turned about its bush, no clash).
+  */
+ import * as THREE from 'three'
+ import { topY } from '../../geo/body'
+@@ -14,12 +15,12 @@
+ /** The foot's axis, square to the wing there, pointing to the engine. */
+ export const TURN = V(-0.49, 0, 0.8717).normalize()
+ export const FOOT = V(1.379, 0.834, -0.599), WALL = FOOT.clone().addScaledVector(TURN, -0.0085)
+-/** Middle line with the bonnet open, from inside the wing to inside the bonnet's frame. */
+-export const LINE = [FOOT.clone().addScaledVector(TURN, -0.02), FOOT, V(1.35, 0.89, -0.597), V(1.317, 1.02, -0.622), V(1.303, 1.055, -0.624), V(1.271, 1.127, -0.625), V(1.24, 1.2285, -0.625)]
+-/** Hole in the bonnet's frame, place with the bonnet shut. */
+-export const HOLE = { x: 1.34, z: -0.633 }
++/** Middle line with the bonnet open, from inside the wing to the hook's end inside the bonnet's frame. */
++export const LINE = [FOOT.clone().addScaledVector(TURN, -0.02), FOOT, V(1.35, 0.89, -0.597), V(1.317, 1.02, -0.622), V(1.303, 1.055, -0.624), V(1.271, 1.127, -0.625), V(1.237, 1.18, -0.632), V(1.2375, 1.179, -0.597)]
++/** Hole in the side wall of the bonnet's frame, place with the bonnet shut; h: how far under the skin. */
++export const HOLE = { x: 1.377, z: -0.6165, h: 0.0125 }
+ /** How far it turns down to lie along the wing and over the corner of the front panel. */
+-export const DOWN = (-121 * Math.PI) / 180
++export const DOWN = (-122.5 * Math.PI) / 180
+ 
+ const Z = V(0, 0, 1), HINGE = V(...(AXIS.bonnet as unknown as [number, number, number]))
+ /** Depth of a point under the bonnet's skin when the bonnet stands at angle w. */
+@@ -28,9 +29,9 @@
+ const STEPS = 32
+ /** Angle of the rod for even steps of the bonnet, from shut to open: it follows the bonnet up and never reaches through it. */
+ export function follow(): number[] {
+-  const tip = [LINE[5], LINE[5].clone().lerp(LINE[6], 0.5), LINE[6]], out: number[] = []
++  const tip = [LINE[5], LINE[5].clone().lerp(LINE[6], 0.5), LINE[6], LINE[7]], out: number[] = []
+   for (let i = 0; i <= STEPS; i++) {
+-    const k = i / STEPS, late = Math.max(0, (k - 0.88) / 0.12), need = 0.036 - 0.0245 * late, free = (t: number) => tip.every((p, j) => depth(at(p, DOWN * (1 - t)), k * OPEN.bonnet) > (j === 2 ? need : 0.036))
++    const k = i / STEPS, late = Math.max(0, (k - 0.88) / 0.12), need = 0.036 - 0.0245 * late, free = (t: number) => tip.every((p, j) => depth(at(p, DOWN * (1 - t)), k * OPEN.bonnet) > (j >= 2 ? need : 0.036))
+     let lo = 0, hi = Math.min(1, Math.max(0, (k - 0.3) / 0.65)); if (k === 1) lo = 1; else if (hi > 0 && free(hi)) lo = hi; else for (let n = 0; n < 9; n++) { const t = (lo + hi) / 2; free(t) ? (lo = t) : (hi = t) }
+     out.push(DOWN * (1 - Math.max(lo, 0)))
+   }
+@@ -41,7 +42,7 @@
+ 
+ /** Rod and grip, drawn with the foot at the origin and the bonnet open; the holder and bush in car axes. */
+ export function stayShapes() {
+-  const P = LINE.map(p => p.clone().sub(FOOT)), path = new THREE.CurvePath<THREE.Vector3>(), r = [0, 0.007, 0.022, 0.012, 0.004, 0.004, 0]
++  const P = LINE.map(p => p.clone().sub(FOOT)), path = new THREE.CurvePath<THREE.Vector3>(), r = [0, 0.007, 0.022, 0.012, 0.004, 0.004, 0.006, 0]
+   let from = P[0]
+   for (let i = 1; i < P.length - 1; i++) { if (!r[i]) continue; const a = P[i].clone().add(P[i - 1].clone().sub(P[i]).setLength(r[i])), b = P[i].clone().add(P[i + 1].clone().sub(P[i]).setLength(r[i])); path.add(new THREE.LineCurve3(from, a)); path.add(new THREE.QuadraticBezierCurve3(a, P[i], b)); from = b }
+   path.add(new THREE.LineCurve3(from, P[P.length - 1]))
+diff -ruN -x under.ts -x torques.ts -x estimated.test.ts -x boot.ts a/scene/missing/cowlside.ts b/scene/missing/cowlside.ts
+--- a/scene/missing/cowlside.ts	2026-12-31 23:47:56.800879913 +0000
++++ b/scene/missing/cowlside.ts	2026-12-31 23:47:56.841879699 +0000
+@@ -19,7 +19,7 @@
+ /** Bulb radii: across the car's length, and upright, where the shut bonnet presses on it */
+ const RX = 0.0092, RY = 0.0086
+ function seal(): { bulb: G; clip: G } {
+-  const n = 72, around = 16, end = 0.622, line = Array.from({ length: n + 1 }, (_, i) => { const z = -end + (2 * end * i) / n, [x, y] = ledge(z), back = 0.01 * smooth(0.57, 0.625, Math.abs(z)); return new THREE.Vector3(x + 0.0105 - back, y - 0.0365, z) }), C = new THREE.CatmullRomCurve3(line)
++  const n = 72, around = 16, end = 0.607 /* PHOTO (white car, close view): it ends at the inner edge of the bonnet hinge */, line = Array.from({ length: n + 1 }, (_, i) => { const z = -end + (2 * end * i) / n, [x, y] = ledge(z); return new THREE.Vector3(x + 0.0165 /* PHOTO r54, camera solved: 6 mm further forward than first drawn */, y - 0.0365, z) }), C = new THREE.CatmullRomCurve3(line)
+   const sweep = (sec: [number, number][], closed: boolean) => {
+     const p: number[] = [], ix: number[] = [], m = sec.length, t = new THREE.Vector3(), s = new THREE.Vector3(), c = new THREE.Vector3()
+     for (let i = 0; i <= n; i++) { C.getPointAt(i / n, c); C.getTangentAt(i / n, t); s.set(t.z, 0, -t.x).normalize(); for (const [a, b] of sec) p.push(c.x + s.x * a, c.y + b, c.z + s.z * a); if (i) for (let j = 0; j < (closed ? m : m - 1); j++) { const A = (i - 1) * m + j, B = (i - 1) * m + ((j + 1) % m); ix.push(A, B, A + m, B, B + m, A + m) } }
+@@ -29,7 +29,7 @@
+   // cut ends show the hollow
+   const ends = [0, n].map(i => { const p = C.getPointAt(i / n), t = C.getTangentAt(i / n), s = new THREE.Vector3(t.z, 0, -t.x).normalize(), v: number[] = [], ix: number[] = []; for (const k of [1, 0.72, 0.72]) for (const [a, b] of ring(k)) v.push(p.x + s.x * a, p.y + b, p.z); const d = (i ? -1 : 1) * 0.012; for (let j = 0; j < around; j++) v[(2 * around + j) * 3 + 2] += d; const e = v.length / 3; v.push(p.x, p.y, p.z + d); for (let j = 0; j < around; j++) { const q = (j + 1) % around; for (const r of [0, 1]) { const A = r * around + j, B = r * around + q; i ? ix.push(A, B, A + around, B, B + around, A + around) : ix.push(A, A + around, B, B, A + around, B + around) } i ? ix.push(2 * around + j, 2 * around + q, e) : ix.push(2 * around + q, 2 * around + j, e) } const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(v, 3)); g.setIndex(ix); g.computeVertexNormals(); return g })
+   // grip: a channel over the panel's turned-down edge, behind the bulb
+-  const x = -0.0105
++  const x = -0.0165
+   return { bulb: done([sweep(ring(1), true), ...ends]), clip: done([sweep([[x + 0.0024, -0.006], [x + 0.0024, 0.0062], [x + 0.0014, 0.0072]], false), sweep([[-RX * 0.94, 0.003], [x + 0.0024, 0.005], [x + 0.0024, -0.004], [-RX * 0.94, -0.003]], false)]) }
+ }
+ 
+diff -ruN -x under.ts -x torques.ts -x estimated.test.ts -x boot.ts a/scene/missing/wiper.ts b/scene/missing/wiper.ts
+--- a/scene/missing/wiper.ts	2026-12-31 23:47:56.801879908 +0000
++++ b/scene/missing/wiper.ts	2026-12-31 23:47:56.841879699 +0000
+@@ -20,6 +20,8 @@
+ let known: ReturnType<typeof find> | undefined
+ /** Worked out at first use: it needs the whole roof line, which takes a phone about a second. */
+ export const pivots = () => known ??= find()
++/** Driver's foot of the frame. PHOTO (right-hand-drive car, panel off, camera solved): ahead of the pivot and 5 cm below it, on the shelf behind the strut tower; good to 15 mm. */
++export const FOOT: V3 = [1.183, 0.9095, 0.578]
+ export const LEVER = 0.04, CRANK = { at: [1.156, 0.982, 0.402] as V3, r: 0.03 }
+ const up = new THREE.Vector3(0, 1, 0)
+ const onAxis = (g: G, at: THREE.Vector3, n: THREE.Vector3) => g.applyQuaternion(new THREE.Quaternion().setFromUnitVectors(up, n)).translate(at.x, at.y, at.z)
+@@ -36,9 +38,9 @@
+   for (const [q, i] of [[D, 0], [P, 1]] as const) {
+     frame.push(onAxis(lathe([[0.0062, -0.0105], [0.0135, -0.0105], [0.0145, -0.008], [0.0125, 0.004], [0.0105, 0.012], [0.0105, 0.0165], [0.0062, 0.0165]], 'y', [0, 0, 0], 24).translate(0, 0.0085, 0), q.base, q.n), onAxis(cyl(0.0052, 0.05, 'y', [0, 0.018, 0], 0.0052, 18), q.base, q.n))
+     // ribbed arm to the tube and the ear with its rubber bush beyond the pivot
+-    const s = i ? -1 : 1, ear = V([q.base.x - (i ? 0.012 : 0.008), 0, q.base.z + s * (i ? 0.043 : 0.034)]); ear.y = q.base.y - 0.003
++    const s = i ? -1 : 1, ear = i ? V([q.base.x - 0.012, q.base.y - 0.003, q.base.z - 0.043]) : V(FOOT)
+     for (const h of [-0.0065, 0.0065]) frame.push(bar(pt(q.base, 0.008 + h, 0.002, -s * 0.006), pt(q.base, (i ? 0.007 : 0.017) + h, 0, -s * 0.034), 0.0055, 0.0038, 14))
+-    frame.push(bar(pt(q.base, -0.002, 0, s * 0.008), [ear.x, ear.y, ear.z - s * 0.008], 0.0075, 0.0055, 14), cyl(0.0125, 0.008, 'y', [ear.x, ear.y, ear.z], 0.0125, 28))
++    frame.push(bar(pt(q.base, i ? -0.002 : 0.006, i ? 0 : -0.004, i ? -0.008 : 0), i ? [ear.x, ear.y, ear.z + 0.008] : [ear.x - 0.004, ear.y + 0.004, ear.z + 0.003], 0.0075, 0.0055, 14), cyl(0.0125, 0.008, 'y', [ear.x, ear.y, ear.z], 0.0125, 28))
+     rub.push(cyl(0.0098, 0.0125, 'y', [ear.x, ear.y, ear.z], 0.0098, 24), onAxis(cyl(0.0175, 0.0035, 'y', [0, i ? 0.026 : 0.0195, 0], 0.0165, 30), q.base, q.n)); motor.push(...bolt([ear.x, ear.y + 0.0062, ear.z], [0, 1, 0], 0.0045, 0.004, 1.5))
+   }
+   // mounting plate from the gear case to the tube
+diff -ruN -x under.ts -x torques.ts -x estimated.test.ts -x boot.ts a/ui/find/places.ts b/ui/find/places.ts
+--- a/ui/find/places.ts	2026-12-31 23:47:56.823879793 +0000
++++ b/ui/find/places.ts	2026-12-31 23:47:56.853879637 +0000
+@@ -40,7 +40,7 @@
+   fuelFlap: p('outside', 'above the rear wheel', 'petrol flap filler door cover tank door refuel', { from: [-0.35, 0.25, 1] }),
+   fuelCap: p('outside', 'behind the fuel flap, above the rear wheel', 'petrol cap fuel cap gas cap filler lid', { plain: true, from: [-0.5, 0.35, 1], reach: 'From outside, with the fuel flap open.', open: ['flap' as Opening] }),
+   // under the bonnet
+-  washerBottle: p('bay', 'behind the bumper, ahead of the front wheel; its blue cap is behind the headlamp', 'washer windscreen screenwash screen wash windshield fluid reservoir pump jet', { core: [[1.58, 0.68, 0.38, 1.68, 0.76, 0.47]], from: [-0.4, 1, -0.4], reach: 'Through the right front wheel arch, with the car on stands if the wheel comes off.' }),
++  washerBottle: p('bay', 'behind the bumper, ahead of the front wheel; its blue cap is behind the headlamp', 'washer windscreen screenwash screen wash windshield fluid reservoir pump jet', { core: [[1.58, 0.68, 0.38, 1.68, 0.76, 0.47]], from: [0.35, 1, -0.35], reach: 'Through the right front wheel arch, with the car on stands if the wheel comes off.' }),
+   horn: p('bay', 'under the side rail, below the washer bottle', 'hooter beep honk', { from: [0.6, -0.5, 1], reach: BELOW }),
+   batteryTray: p('bay', 'round the battery', 'battery clamp strap hold down bracket box tray', { from: [0.7, 0.9, 0.45] }),
+   bonnetSeal: p('bay', 'under the rear edge of the bonnet', 'hood rubber weatherstrip cowl seal', { from: [1, 0.7, 0.2] }),
+@@ -65,7 +65,7 @@
+   oilCap: p('bay', 'on top of the engine', 'oil filler cap oil cap lid top up oil add oil fill engine oil', { plain: true, from: [1, 0.8, 0.25], reach: 'From above, with the bonnet open.' }),
+   coils: p('bay', 'on top of the engine', 'coil pack ignition coil misfire', { from: FRONT }),
+   plugIn: p('bay', 'at the front of the engine, below the coils', 'spark plug sparkplug front plugs', { from: FRONT, reach: 'From above, with the bonnet open. The ignition coils cover them.' }),
+-  plugEx: p('bay', 'at the back of the engine, below the coils', 'spark plug sparkplug rear plugs', { from: [-0.5, 1, 0.15], reach: 'From above, with the bonnet open. The ignition coils cover them.' }),
++  plugEx: p('bay', 'at the back of the engine, below the coils', 'spark plug sparkplug rear plugs', { from: [0.2, 1, 0.1], reach: 'From above, with the bonnet open. The ignition coils cover them.' }),
+   intake: p('bay', 'on the front of the engine', 'inlet manifold engine cover', { from: FRONT }),
+   throttle: p('bay', 'above the engine, beside the air cleaner', 'throttle valve butterfly carburettor accelerator cable idle throttle position sensor tps etb', { core: [[1.33, 0.77, -0.15, 1.47, 0.91, 0.11]] }),
+   injectors: p('bay', 'on the front of the engine', 'fuel injector fuel rail petrol gas', { from: FRONT }),

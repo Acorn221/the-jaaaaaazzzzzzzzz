@@ -1,0 +1,103 @@
+diff --color -ruN a/data/takeoff/parts.ts b/data/takeoff/parts.ts
+--- a/data/takeoff/parts.ts	2027-01-01 00:43:49.435598864 +0000
++++ b/data/takeoff/parts.ts	2027-01-01 00:43:49.455598774 +0000
+@@ -134,18 +134,18 @@
+   unknown: POLLEN_FILTER.unknown ?? [],
+ }
+ const WIPERS: [number, number, number, number, number, number] = [1.05, 0.93, -0.62, 1.33, 1.08, 0.66]
+-/** From the driver's wing, under the open bonnet: from the front it hides this place. */
+-const SIDE: V3 = [0.45, 0.3, 1]
++/** From the front, as on the card of the wiper motor: the open bonnet leaves the whole place free, and from the side its hinge hides a nut. */
++const FRONT: V3 = [0.85, 0.5, -0.05]
+ const cowlCover: TakePart = {
+   id: 'cowlCover', name: 'Scuttle cover, below the windscreen', card: 'cowlCover', num: ['Cover,'], first: ['ready'], holds: ['cowlCover'],
+   steps: [
+     { ...frontBumper.steps[0], look: [0.95, 0.75, -0.7, 1.5, 1.3, 0.7], from: [1, 0.55, 0.25] },
+     { ...MINUS, text: 'Undo the negative lead (−) of the battery and tuck it out of the way.', fit: 'Fit the negative lead (−) of the battery.', sources: ['leads', 'practice'], tipOff: 'This is our advice, so that the wipers cannot move. Honda does not ask for it.' },
+-    { id: 'arms', text: 'Mark where each blade lies on the glass. Then undo the nut under the cap of each wiper arm, and rock both arms loose.', fit: 'Fit both arms to your marks on the glass and tighten their nuts.', fix: ['wiper-nut-driver', 'wiper-nut-passenger'], where: 'At the foot of each arm.', quiet: true, off: [{ of: 'wipers', not: ['cowlCover', 'wiperMotor'] }], out: [0, 1, 0], tools: ['Masking tape'], from: SIDE, look: WIPERS, level: 'sourced', sources: ['wiper'], warnings: ['The wipers can start by themselves with the key on, above all if their stalk was left on. Switch the stalk off, take the key out and keep it in your pocket.', 'Do not lever against the glass.'], tipOff: 'If the wipers stopped half way, that is not their parked place.' },
+-    { id: 'park', only: 'on', text: '', fit: 'Fit the negative battery lead for the moment. Switch the wipers on, then off, so that they park. Then take the key out and the lead off again.', from: SIDE, look: WIPERS, level: 'sourced', sources: ['wiper', 'practice'], warnings: ['Keep your hands away from the wiper posts while they turn.'] },
+-    { id: 'seal', text: 'Pull the rubber seal off along the rear edge of the bonnet opening.', fit: 'Put new sealant in the groove of the rubber seal from end to end, then press the seal in.', from: SIDE, look: WIPERS, level: 'sourced', sources: ['cowl'] },
+-    { id: 'front', text: 'Take out the clips along the front edge of the cover.', fit: 'Fit the clips along the front edge.', fix: ['cowl-front-1', 'cowl-front-2'], where: 'One on each side of the middle.', more: [{ n: 1, kind: 'clip', what: 'clip at the driver\'s end' }], from: SIDE, look: WIPERS, level: 'sourced', sources: ['cowl'] },
+-    { id: 'off', text: 'Pull the cover up, the passenger\'s half first, until its clips let go. Pull the washer hose off before you lift it away.', fit: 'Join the washer hose, then press the cover down on its clips, the driver\'s half first.', fix: ['cowl-rear-1', 'cowl-rear-2', 'cowl-rear-3', 'cowl-rear-4', 'cowl-rear-5', 'cowl-end-1', 'cowl-end-2'], where: 'Along the rear edge, and one at each end.', quiet: true, more: [{ n: 2, kind: 'clip', what: 'clips along the rear edge', pull: true }], plugs: ['Washer hose'], off: [{ of: 'cowlCover', not: ['wiperMotor'] }], out: [1, 0.6, 0], from: SIDE, look: WIPERS, level: 'sourced', sources: ['cowl'] },
++    { id: 'arms', text: 'Mark where each blade lies on the glass. Then undo the nut under the cap of each wiper arm, and rock both arms loose.', fit: 'Fit both arms to your marks on the glass and tighten their nuts.', fix: ['wiper-nut-driver', 'wiper-nut-passenger'], where: 'At the foot of each arm.', quiet: true, off: [{ of: 'wipers', not: ['cowlCover', 'wiperMotor'] }], out: [0, 1, 0], tools: ['Masking tape'], from: FRONT, look: WIPERS, level: 'sourced', sources: ['wiper'], warnings: ['The wipers can start by themselves with the key on, above all if their stalk was left on. Switch the stalk off, take the key out and keep it in your pocket.', 'Do not lever against the glass.'], tipOff: 'If the wipers stopped half way, that is not their parked place.' },
++    { id: 'park', only: 'on', text: '', fit: 'Fit the negative battery lead for the moment. Switch the wipers on, then off, so that they park. Then take the key out and the lead off again.', from: FRONT, look: WIPERS, level: 'sourced', sources: ['wiper', 'practice'], warnings: ['Keep your hands away from the wiper posts while they turn.'] },
++    { id: 'seal', text: 'Pull the rubber seal off along the rear edge of the bonnet opening.', fit: 'Put new sealant in the groove of the rubber seal from end to end, then press the seal in.', off: [{ of: 'bonnetSeal', label: 'rubber seal' }], out: [1, 1, 0], from: FRONT, look: WIPERS, level: 'sourced', sources: ['cowl'] },
++    { id: 'front', text: 'Take out the clips along the front edge of the cover.', fit: 'Fit the clips along the front edge.', fix: ['cowl-front-1', 'cowl-front-2'], where: 'One on each side of the middle.', quiet: true, more: [{ n: 1, kind: 'clip', what: 'clip at the driver\'s end' }], from: FRONT, look: WIPERS, level: 'sourced', sources: ['cowl'] },
++    { id: 'off', text: 'Pull the cover up, the passenger\'s half first, until its clips let go. Pull the washer hose off before you lift it away.', fit: 'Join the washer hose, then press the cover down on its clips, the driver\'s half first.', fix: ['cowl-rear-1', 'cowl-rear-2', 'cowl-rear-3', 'cowl-rear-4', 'cowl-rear-5', 'cowl-end-1', 'cowl-end-2'], where: 'Along the rear edge, and one at each end.', quiet: true, more: [{ n: 2, kind: 'clip', what: 'clips along the rear edge', pull: true }], plugs: ['Washer hose'], off: [{ of: 'cowlCover', not: ['wiperMotor'] }], out: [1, 0.6, 0], from: FRONT, look: WIPERS, level: 'sourced', sources: ['cowl'] },
+   ],
+   keep: ['The 2 nuts and caps of the wiper arms', 'The clips. Honda says to replace any that are damaged'], buy: ['It is in two halves, and the one of a left-hand-drive car is different. Take both halves.'], check: ['The blades park where they did, and do not touch each other on wet glass.', 'The washers work.'],
+   unknown: ['Where 2 of the 7 clips along the rear edge are, and the head size of the wiper arm nuts.'], flat: 'The wipers cannot be parked, so mark where the blades lie.',
+@@ -153,10 +153,10 @@
+ const wiperMotor: TakePart = {
+   id: 'wiperMotor', name: 'Front wiper motor', card: 'wiperMotor', num: ['Motor', 'Link frame'], first: ['cowlCover'], holds: ['wiperMotor'], leave: { 'wiper-nut-driver': 'undone with the cover', 'wiper-nut-passenger': 'undone with the cover' },
+   steps: [
+-    { id: 'plug', text: 'Unplug the wiper motor.', fit: 'Plug the wiper motor in.', plugs: ['Wiper motor, one plug'], from: SIDE, look: [1.1, 0.9, 0.2, 1.3, 1.02, 0.62], level: 'sourced', sources: ['wiper'] },
+-    { id: 'bolts', text: 'Undo the 3 bolts that hold the wiper frame.', fit: 'Fit the 3 bolts of the wiper frame.', fix: ['wiper-frame-1', 'wiper-frame-2'], where: 'One at the driver\'s end, one near the middle of the car.', quiet: true, more: [{ n: 1, kind: 'bolt', what: 'bolt beside the motor, put in from the front' }], from: SIDE, look: WIPERS, level: 'sourced', sources: ['wiper'] },
+-    { id: 'off', text: 'Lift out the frame with its rods and the motor, all in one piece.', fit: 'Set the frame in place with its rods and the motor.', off: [{ of: 'wiperMotor' }], out: [0.5, 1, 0], from: SIDE, look: [1.05, 0.9, -0.1, 1.45, 1.4, 0.68], level: 'estimated', sources: ['wiper'] },
+-    { id: 'apart', text: 'To change only the motor: mark how its crank sits on the frame. Undo the nut of the crank, then the 2 screws of the motor.', fit: 'If you took the motor off its frame, fit it with 2 screws, and the crank to your mark with its nut.', fix: ['wiper-motor-1', 'wiper-motor-2'], quiet: true, more: [{ n: 1, kind: 'nut', what: 'nut of the crank' }], from: SIDE, look: WIPERS, level: 'sourced', sources: ['wiper'], tipOff: 'Do this on a bench. It is not needed if you take the whole frame.' },
++    { id: 'plug', text: 'Unplug the wiper motor.', fit: 'Plug the wiper motor in.', plugs: ['Wiper motor, one plug'], from: FRONT, look: [1.1, 0.9, 0.2, 1.3, 1.02, 0.62], level: 'sourced', sources: ['wiper'] },
++    { id: 'bolts', text: 'Undo the 3 bolts that hold the wiper frame.', fit: 'Fit the 3 bolts of the wiper frame.', fix: ['wiper-frame-1', 'wiper-frame-2'], where: 'One at the driver\'s end, one near the middle of the car.', quiet: true, more: [{ n: 1, kind: 'bolt', what: 'bolt beside the motor, put in from the front' }], from: FRONT, look: WIPERS, level: 'sourced', sources: ['wiper'] },
++    { id: 'off', text: 'Lift out the frame with its rods and the motor, all in one piece.', fit: 'Set the frame in place with its rods and the motor.', off: [{ of: 'wiperMotor' }], out: [0.5, 1, 0], from: FRONT, look: [1.05, 0.9, -0.1, 1.45, 1.4, 0.68], level: 'estimated', sources: ['wiper'] },
++    { id: 'apart', text: 'To change only the motor: mark how its crank sits on the frame. Undo the nut of the crank, then the 2 screws of the motor.', fit: 'If you took the motor off its frame, fit it with 2 screws, and the crank to your mark with its nut.', fix: ['wiper-motor-1', 'wiper-motor-2'], quiet: true, more: [{ n: 1, kind: 'nut', what: 'nut of the crank' }], from: FRONT, look: WIPERS, level: 'sourced', sources: ['wiper'], tipOff: 'Do this on a bench. It is not needed if you take the whole frame.' },
+   ],
+   keep: ['3 bolts of the frame'], buy: ['It has to come from a right-hand-drive car: the frame is different for left-hand drive.', 'Take the whole frame with its rods if you can.'], check: ['Both speeds work, and the wipers park.'], unknown: ['The exact place of the third bolt.'],
+ }
+@@ -165,8 +165,8 @@
+   steps: [
+     { ...frontBumper.steps[0], look: [1.1, 0.5, -0.4, 1.7, 1, 0.5], from: [1, 0.6, 0.3] },
+     { id: 'cover', warnOff: ['Leave the fuel rail and injectors beside the coils alone: petrol stays under pressure after the engine is off.'], text: 'For the front four: undo the 2 fixings of the engine cover and lift the cover off.', fit: 'Fit the engine cover with its 2 fixings.', fix: ['engine-cover-1', 'engine-cover-2'], where: 'One at each end of the cover.', quiet: true, off: [{ of: 'intake', nth: [3, 4, 5, 6] }], out: [0, 1, 0], from: [1, 0.8, 0.2], look: [1.25, 0.65, -0.15, 1.6, 0.95, 0.35], level: 'sourced', sources: ['coil'], tipOff: 'Let the engine cool first.' },
+-    { id: 'front', text: 'Number the 4 front coils with tape. Unplug each one, undo its bolt and pull it straight up.', fit: 'Push each front coil down on its plug, fit its bolt and plug it in.', fix: [1, 2, 3, 4].map(i => `coil-front-${i}`), where: 'One beside each coil.', quiet: true, tipOff: 'Press the catch and pull the plug, not the wires. Cover the open holes so that nothing falls in.', plugs: ['One plug on each coil'], off: [{ of: 'coils', in: [[1.36, 0.5, -0.1, 1.56, 0.85, 0.32]], skip: ['wiring'] }], out: [0.25, 1, 0], tools: ['Masking tape and a pen'], from: [1, 0.8, 0.2], look: [1.25, 0.6, -0.1, 1.55, 1, 0.33], level: 'sourced', sources: ['coil'] },
+-    { id: 'rear', text: 'For the rear four: free the wiring holder from its brackets. Then take each coil out in the same way.', fit: 'Push each rear coil down on its plug, fit its bolt and plug it in. Then clip the wiring holder to its brackets.', fix: [1, 2, 3, 4].map(i => `coil-rear-${i}`), where: 'One beside each coil.', quiet: true, plugs: ['One plug on each coil'], off: [{ of: 'coils', in: [[1.2, 0.5, -0.1, 1.38, 0.85, 0.32]], skip: ['wiring'] }], out: [-0.25, 1, 0], from: [1, 1, 0.1], look: [1.2, 0.6, -0.1, 1.5, 1, 0.33], level: 'sourced', sources: ['coil'] },
++    { id: 'front', text: 'Number the 4 front coils with tape. Unplug each one, undo its bolt and pull it straight up.', fit: 'Push each front coil down on its plug, fit its bolt and plug it in.', fix: [1, 2, 3, 4].map(i => `coil-front-${i}`), where: 'One beside each coil.', quiet: true, tipOff: 'Press the catch and pull the plug, not the wires. Cover the open holes so that nothing falls in.', plugs: ['One plug on each coil'], off: [{ of: 'coils', in: [[1.36, 0.5, -0.1, 1.56, 0.85, 0.32]], skip: ['wiring'], label: 'front 4 coils' }], out: [0.25, 1, 0], tools: ['Masking tape and a pen'], from: [1, 0.8, 0.2], look: [1.25, 0.6, -0.1, 1.55, 1, 0.33], level: 'sourced', sources: ['coil'] },
++    { id: 'rear', text: 'For the rear four: free the wiring holder from its brackets. Then take each coil out in the same way.', fit: 'Push each rear coil down on its plug, fit its bolt and plug it in. Then clip the wiring holder to its brackets.', fix: [1, 2, 3, 4].map(i => `coil-rear-${i}`), where: 'One beside each coil.', quiet: true, plugs: ['One plug on each coil'], off: [{ of: 'coils', in: [[1.2, 0.5, -0.1, 1.38, 0.85, 0.32]], skip: ['wiring'] }], out: [-0.25, 1, 0], from: [0.1, 1, 0.3], look: [1.2, 0.65, -0.1, 1.45, 1.05, 0.33], level: 'sourced', sources: ['coil'] },
+   ],
+   keep: ['8 bolts of the coils and 2 fixings of the engine cover'], buy: ['There are two kinds. Which row has which is not settled, so compare each with your old coil in the same place.', 'Look for cracks, and for plugs whose catch still holds.'], check: ['The engine runs evenly and its warning light is out.'], unknown: ['Which of the two kinds belongs in which row.'],
+ }
+diff --color -ruN a/data/takeoff/takeoff.test.ts b/data/takeoff/takeoff.test.ts
+--- a/data/takeoff/takeoff.test.ts	2027-01-01 00:43:49.435598864 +0000
++++ b/data/takeoff/takeoff.test.ts	2027-01-01 00:43:49.455598774 +0000
+@@ -53,6 +53,11 @@
+   expect(stateAt('frontBumper', 'frontBumper/bonnet')).toEqual({ open: ['bonnet'], off: [], glove: 0 })
+   expect(stateAt('pollenFilter', 'pollenFilter/tray-out').glove).toBe(2)
+ })
++it('names what is off by what came off', () => {
++  const off = (at: string) => stateAt(at.split('/')[0], at).off.map(o => o.label ?? o.of)
++  expect(off('coils/rear')).toContain('front 4 coils'); expect(off('coils/rear')).not.toContain('coils')
++  expect(off('cowlCover/front')).toContain('rubber seal')
++})
+ it('gives no steps for dangerous work', () => {
+   const shut = new Set(NOT_HERE.flatMap(n => n.cards)); for (const p of TAKE) for (const s of p.steps) for (const o of s.off ?? []) expect(shut.has(o.of), o.of).toBe(false)
+   for (const n of NOT_HERE) expect(n.cards.some(c => TARGETS.has(c)), n.id).toBe(true)
+diff --color -ruN a/data/takeoff/types.ts b/data/takeoff/types.ts
+--- a/data/takeoff/types.ts	2027-01-01 00:43:49.435598864 +0000
++++ b/data/takeoff/types.ts	2027-01-01 00:43:49.455598774 +0000
+@@ -5,7 +5,7 @@
+ export type Level = JobStep['level']
+ export type Door = 'FR' | 'FL'
+ /** Which meshes of a finder entry are meant: all of them, those on one side, those by name, those inside boxes, or by their order in the part. */
+-export interface Piece { of: string; side?: 'L' | 'R'; names?: string[]; /** meshes that stay on the car */ skip?: string[]; in?: [number, number, number, number, number, number][]; nth?: number[]; /** the one on this door */ panel?: Door; /** with `panel`: the group of this name on that door, for what the finder knows only by its place on the shut door */ whole?: string; /** leave out what belongs to these finder entries, which lies in the same place */ not?: string[] }
++export interface Piece { of: string; side?: 'L' | 'R'; names?: string[]; /** meshes that stay on the car */ skip?: string[]; /** what to call it once it is off, if not by its card */ label?: string; in?: [number, number, number, number, number, number][]; nth?: number[]; /** the one on this door */ panel?: Door; /** with `panel`: the group of this name on that door, for what the finder knows only by its place on the shut door */ whole?: string; /** leave out what belongs to these finder entries, which lies in the same place */ not?: string[] }
+ /** One screen. `text` says one thing to do on the way off, `fit` the same thing on the way back. */
+ export interface TakeStep {
+   id: string; text: string; fit: string
+diff --color -ruN a/ui/takeoff/Panel.tsx b/ui/takeoff/Panel.tsx
+--- a/ui/takeoff/Panel.tsx	2027-01-01 00:43:49.452598787 +0000
++++ b/ui/takeoff/Panel.tsx	2027-01-01 00:43:49.471598702 +0000
+@@ -77,7 +77,7 @@
+   const pinned = useFound(s => s.pinned)
+   return <>
+     {groups(stop).map(g => { const f = g[0], tool = toolOf(f); return <div key={f.id} className={'fixrow' + (pinned && g.includes(pinned) ? ' on' : '')}><Mark kind={f.kind} guess={f.evidence.level === 'estimated'} /><div><b>{label(g, stop)}</b>{f.evidence.level === 'estimated' && <small>Position estimated</small>}{tool && <small>{f.tool || f.kind === 'clip' || f.kind === 'screw' ? tool : `${tool}. Size not known.`}</small>}{way === 'off' ? howOf(g, stop) && <small className="how">{howOf(g, stop)}</small> : f.kind !== 'clip' && <small className="how">{torqueText(f) ? `Torque: ${torqueText(f)}` : 'No torque found.'}</small>}</div></div> })}
+-    {stop.more?.map(m => <div key={m.what} className="fixrow"><Mark kind={m.kind} guess /><div><b>{count(m.n, m.kind)}{groups(stop).length ? ' more' : ''}</b> {m.what.replace(/^\w+ /, '')}<small>Not marked: the exact place is not known.{!m.pull && way === 'off' && ` Look for ${m.n > 1 ? 'them' : 'it'} before you pull.`}</small></div></div>)}
++    {stop.more?.map(m => <div key={m.what} className="fixrow"><Mark kind={m.kind} guess /><div><b>{count(m.n, m.kind)}{groups(stop).length ? ' more' : ''}</b> {m.what.replace(/^\w+ /, '')}<small>Not marked: the exact place is not known.{!m.pull && way === 'off' && ` Look for ${m.n > 1 ? 'them' : 'it'} first.`}</small></div></div>)}
+   </>
+ }
+ function Step() {
+@@ -92,7 +92,7 @@
+       {s.plugs && <div className="fixrow"><i className="plug" aria-hidden="true" /><div><b>{u.way === 'off' ? 'Unplug' : 'Plug in'}</b>{s.plugs.map(p => <small key={p}>{p}</small>)}</div></div>}
+       {s.out && <button type="button" className="big wide" onClick={() => u.set({ again: u.again + 1 })}>Show the move again</button>}
+       {done && <p className="was"><span>Done</span><button type="button" onClick={() => { const k = placeKey(u.id!, u.way), p = placeOf(get()); u.set({ places: { ...u.places, [k]: { ...p, done: p.done.filter(d => d !== s.key) } } }) }}>Undo</button></p>}
+-      {u.way === 'off' && !!l[i - 1]?.off && <p className="note">Already off: {list([...new Set(now.off.map(o => (o.names ? 'the thin strip under the light' : o.of === 'batteryTray' ? 'the clamp' : o.of === 'intake' ? 'the engine cover' : TARGETS.get(o.of)!.name.toLowerCase().replace('lamp', 'light'))))])}.</p>}
++      {u.way === 'off' && !!l[i - 1]?.off && <p className="note">Already off: {list([...new Set(now.off.map(o => o.label ?? (o.names ? 'the thin strip under the light' : o.of === 'batteryTray' ? 'the clamp' : o.of === 'intake' ? 'the engine cover' : TARGETS.get(o.of)!.name.toLowerCase().replace('lamp', 'light'))))])}.</p>}
+       <details><summary>How we know</summary><ul className="from">{s.sources.map(k => <li key={k}>{source(k)}</li>)}</ul></details>
+     </>
+   )

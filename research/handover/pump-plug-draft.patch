@@ -1,0 +1,22 @@
+--- a/src/scene/wiring/rearShapes.ts
++++ b/src/scene/wiring/rearShapes.ts
+@@ -71,14 +71,14 @@
+   return { s: pack(s) }
+ }
+ 
+-/** From the crossing back along the top of the tunnel under the carpet, through a grommet beside the pump, to the flat plug on the pump. Way EST; plug and colours MANUAL. */
++/** From the crossing back along the top of the tunnel under the carpet, through a grommet beside the pump, to the flat plug on the pump. Plug and colours MANUAL; its place on the pump DRAWING (SAA2E07A20326428301KBAD04, scaled on the lock ring, about 5 mm). Way and grommet EST: Honda draws the lead through a cover over the pump, which the model does not have. */
+ export function buildTankWires() {
+-  const s: G[] = [], codes = ['YEL/GRN', 'BLK', 'YEL/BLK', 'BLK', 'NEUTRAL'], { pump, top } = TANK, y = top * 1000 + 9, z0 = -52, hole = 268
+-  const on = (x: number, z: number): V3 => [x, rest(x / 1000, z / 1000, 0.0011, 1) * 1000 + 1.25, z], M = stand([pump.x * 1000 + 14, y, z0 + 34], [1, 0, 0], [0, 1, 0])
++  const s: G[] = [], codes = ['YEL/GRN', 'BLK', 'YEL/BLK', 'BLK', 'NEUTRAL'], { pump, top } = TANK, y = top * 1000 + 10, z0 = 34, hole = 279, at: V3 = [pump.x * 1000 + 32, y, pump.z * 1000 + 15]
++  const on = (x: number, z: number): V3 => [x, rest(x / 1000, z / 1000, 0.0011, 1) * 1000 + 1.25, z], M = stand(at, [1, 0, 0], [0, 1, 0])
+   for (const g of plug(5, PALE)) s.push(g.scale(0.55, 0.42, 0.75).applyMatrix4(M))
+-  const way: V3[] = [on(466, z0), on(448, z0), on(438, z0), on(432, z0), on(420, z0), on(390, z0), on(350, z0), on(310, z0), on(hole + 16, z0), [hole + 5, on(hole, z0)[1] + 1, z0], [hole, on(hole, z0)[1] - 2.5, z0], [hole - 4, on(hole, z0)[1] - 7, z0 + 1], [hole - 18, y, z0 + 10], [pump.x * 1000 + 28, y, z0 + 34]]
++  const way: V3[] = [on(466, z0), on(448, z0), on(438, z0), on(432, z0), on(420, z0), on(390, z0), on(350, z0), on(310, z0), on(hole + 16, z0), [hole + 5, on(hole, z0)[1] + 1, z0], [hole, on(hole, z0)[1] - 2.5, z0], [hole - 4, on(hole, z0)[1] - 7, z0 - 1], [hole - 17, y, z0 - 9], [at[0] + 14, y, at[2]]]
+   codes.forEach((c, i) => { const o = (i - 2) * 2.2; s.push(wire(way.map(([a, b, d]) => [a, b, d + o]), c, 0.8, 40, c.includes('/') ? 6 : 4)) })
+   s.push(tint(new THREE.TorusGeometry(8, 2, 6, 16).rotateX(Math.PI / 2).translate(hole, on(hole, z0)[1] - 1.5, z0), '#17181a'))
+-  note('fuel pump', way, [pump.x * 1000 + 14, y, z0 + 34], codes)
++  note('fuel pump', way, at, codes)
+   return { s: pack(s) }
+ }

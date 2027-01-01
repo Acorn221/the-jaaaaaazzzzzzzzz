@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Honda Jazz 1.4 i-DSI (GD, 2008)</title>
+    <link rel="stylesheet" href="/src/style.css" />
+  </head>
+  <body>
+    <!-- Seen before the 3D is up. src/main.tsx says how the page comes up; src/ui/start.test.ts checks that this is the first screen of ui/Hud.tsx, word for word. -->
+    <div id="still" aria-hidden="true"><img id="still-wide" alt="" loading="lazy" hidden /><img id="still-side" alt="" loading="lazy" hidden /><img id="still-tall" alt="" loading="lazy" hidden /></div>
+    <div id="root"></div>
+    <div id="first" class="hud">
+      <header class="top home">
+        <div class="begin">
+          <h1>What are you looking for on your Jazz?</h1>
+          <div class="find" role="search"><div class="field-row"><input id="find-first" type="text" inputmode="search" enterkeyhint="search" autocomplete="off" autocorrect="off" spellcheck="false" placeholder="Find a part" aria-label="Find a part" /><button type="button" class="btn browse">Browse</button></div></div>
+          <div class="pair"><button type="button" class="btn">Headlight bulb</button><button type="button" class="btn">Fuse boxes</button><button type="button" class="btn">Fluid levels</button><button type="button" class="btn">All parts</button></div>
+          <div class="pair"><button type="button" class="btn">Something's wrong</button><button type="button" class="btn">Take a part off</button></div>
+          <button type="button" class="btn wide">Rebuild gearbox</button>
+          <p class="soft">2008 1.4 i-DSI, 5-speed manual, right-hand drive</p>
+        </div>
+        <div class="right"><select class="btn look" aria-label="Look round" disabled><option>Look round</option></select><button type="button" class="btn">More</button></div>
+      </header>
+      <noscript><p class="panel">This page needs JavaScript to show the car and to search.</p></noscript>
+    </div>
+    <script>
+      // The same sums as in src/scene/find/fit.ts and CameraRig.tsx, so that the picture lies exactly over the car that follows.
+      (function () {
+        var first = document.getElementById('first'), top = first.querySelector('.top'), begin = first.querySelector('.begin'), still = document.getElementById('still'), ask = location.search
+        // Does this device start at the phone level? Then it gets the bright room, otherwise the other one. The same rule as in src/scene/fx/quality.ts; start.test.ts compares them.
+        var phone = (function () {
+          var T = ['phone', 'low', 'medium', 'high'], q = new URLSearchParams(ask).get('quality'), s = null
+          if (q === null && navigator.webdriver) q = 'high'
+          try { s = localStorage.getItem('jazz-quality') } catch (e) {}
+          if (T.indexOf(q) >= 0) return q === 'phone'
+          return T.indexOf(s) >= 0 ? s === 'phone' : matchMedia('(pointer: coarse)').matches && Math.min(screen.width, screen.height) < 600
+        })()
+        document.documentElement.classList.toggle('bright', phone)
+        function place() {
+          var w = innerWidth, h = innerHeight, low = matchMedia('(max-height:500px)').matches, narrow = w <= 900, home = !low && !/[?&](part|view)=/.test(ask), l = 0, b = 0
+          if (first.parentNode) {
+            top.classList.toggle('home', home)
+            begin.querySelectorAll('.pair,.wide,.soft').forEach(function (e) { e.style.display = home ? '' : 'none' })
+          }
+          var bar = first.parentNode ? top : document.querySelector('#root .top'), side = first.parentNode ? begin : document.querySelector('#root .begin')
+          if (narrow) { if (bar) b = h - bar.getBoundingClientRect().top } else if (home && side) l = side.getBoundingClientRect().right
+          if (b > h * 0.8 || l > w * 0.7) l = b = 0
+          var k = Math.min(2.5, Math.max(1, 1.45 * h / w, 1.16 * h / (w - l))), tall = k > 1.5, img = document.getElementById(tall ? 'still-tall' : low ? 'still-side' : 'still-wide'), high = h * 1.5 * (tall ? 2.5 : 1) / k
+          still.querySelectorAll('img').forEach(function (i) { if (i !== img) i.hidden = true })
+          var file = img.getAttribute(phone ? 'data-phone' : 'data-all')
+          if (!file) return // only a release puts the pictures in (src/perf/release.mjs); otherwise the plain background
+          if (img.getAttribute('src') !== file) img.src = file
+          img.loading = 'eager'; img.hidden = false; img.style.height = high + 'px'; img.style.width = high * (tall ? 0.5 : 2) + 'px'
+          img.style.transform = 'translate(-50%,-50%) translate(' + Math.round(l / 2) + 'px,' + -Math.round(b / 2) + 'px)'
+        }
+        if (/[?&](rebuild=1|take=|view=)/.test(ask)) { still.textContent = ''; if (/rebuild=1|[?&]take=/.test(ask)) first.style.display = 'none' }
+        else { place(); addEventListener('resize', window.__still = place) }
+        first.addEventListener('click', function (e) {
+          var t = e.target.closest('button'); if (!t) return
+          first.querySelectorAll('button').forEach(function (o) { o.setAttribute('aria-pressed', o === t) }); first.dataset.pressed = t.textContent
+        })
+      })()
+    </script>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

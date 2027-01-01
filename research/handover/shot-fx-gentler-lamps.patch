@@ -1,0 +1,20 @@
+--- a/src/scene/fx/studio.ts
++++ b/src/scene/fx/studio.ts
+@@ -18,11 +18,11 @@
+   wall: [0.30, 0.34, 0.39], ceiling: [0.015, 0.018, 0.024], near: 0.05, far: 0.16, band: 0.10,
+   cards: [
+     // overhead: soft-edged, as an open bonnet's windscreen mirrors it whole
+-    { at: [-0.3, 4.4, 0], along: X, size: [3.1, 1.25], soft: 0.75, color: g(4.2) },
++    { at: [-0.3, 4.4, 0], along: X, size: [2.5, 0.8], soft: 0.6, color: g(3.6) },
+     // long strips along the roof edge, thin ones at shoulder height, and a dim wall of light for the doors
+-    ...both(s => ({ at: [-0.2, 2.35, s * 4.6], along: X, size: [5.2, 0.22], soft: 0.15, color: g(6) })),
+-    ...both(s => ({ at: [-0.1, 1.55, s * 5.4], along: X, size: [4.8, 0.1], soft: 0.08, color: g(3.4) })),
+-    ...both(s => ({ at: [0, 0.75, s * 6], along: X, size: [4.4, 0.55], soft: 0.5, color: g(0.75, [0.92, 0.97, 1.05]) })),
+-    { at: [6, 1.7, 0], along: Z, size: [2.6, 0.5], soft: 0.4, color: g(1.9) },
+-    { at: [-6, 1.9, 0], along: Z, size: [2.8, 0.45], soft: 0.35, color: g(2.4) },
++    ...both(s => ({ at: [-0.2, 2.35, s * 4.6], along: X, size: [5.2, 0.154], soft: 0.15, color: g(6) })),
++    ...both(s => ({ at: [-0.1, 1.55, s * 5.4], along: X, size: [4.8, 0.07], soft: 0.08, color: g(3.4) })),
++    ...both(s => ({ at: [0, 0.75, s * 6], along: X, size: [4.4, 0.385], soft: 0.5, color: g(0.75, [0.92, 0.97, 1.05]) })),
++    { at: [6, 1.7, 0], along: Z, size: [2.6, 0.35], soft: 0.4, color: g(1.9) },
++    { at: [-6, 1.9, 0], along: Z, size: [2.8, 0.315], soft: 0.35, color: g(2.4) },
+   ] }

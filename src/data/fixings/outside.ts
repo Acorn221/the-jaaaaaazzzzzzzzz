@@ -1,0 +1,69 @@
+import { set, type Fixing } from './kit'
+
+/** Bumpers, grille, undertray, arch liners, sill covers, windscreen cover, wipers, lamps. Rules in kit.ts and ../fixings.ts. */
+export const OUTSIDE: Fixing[] = [
+  ...set('screw', 'Front bumper and undertray, screw', 'splashShield', { also: ['frontBumper', 'innerFender'], tool: 'Phillips screwdriver', torque: '9.8 N·m (6 x 1.0 mm)', how: 'Undo it from underneath.', level: 'derived', note: 'Photo and Honda workshop manual (2002 to 2005).' }, [
+    ['tray-screw-R', [1.752, 0.1965, 0.476], [0, -1, 0]], ['tray-screw-L', [1.752, 0.1965, -0.476], [0, -1, 0]]]),
+  ...set('clip', 'Undertray to bumper, clip', 'splashShield', { also: ['frontBumper'], how: 'Push the centre pin in until it clicks, then pull the whole clip out.', level: 'derived', note: 'Photo.' }, [
+    ['tray-tab-R', [1.783, 0.1985, 0.243], [0, -1, 0]], ['tray-tab-L', [1.783, 0.1985, -0.243], [0, -1, 0]]]),
+  ...set('clip', 'Bumper corner to arch liner, clip', 'splashShield', { also: ['frontBumper', 'innerFender'], how: 'Push the centre pin in until it clicks, then pull the whole clip out.', level: 'derived', note: 'Photo and Honda workshop manual (2002 to 2005).' }, [
+    ['tray-corner-R', [1.612, 0.205, 0.69], [0, -1, 0]], ['tray-corner-L', [1.612, 0.205, -0.69], [0, -1, 0]]]),
+  ...set('clip', 'Front bumper, top clip', 'frontBumper', { how: 'Push the centre pin in until it clicks, then pull the whole clip out.', level: 'derived', note: 'Photos and Honda workshop manual (2002 to 2005).' }, [
+    ['bumper-top-1-R', [1.759, 0.679, 0.43], [0, 1, 0]], ['bumper-top-1-L', [1.759, 0.679, -0.43], [0, 1, 0]], ['bumper-top-2-R', [1.772, 0.6935, 0.145], [0, 1, 0]], ['bumper-top-2-L', [1.772, 0.6935, -0.145], [0, 1, 0]]]),
+  ...set('screw', 'Front bumper, screw in the wheel arch', 'frontBumper', { tool: 'Phillips screwdriver', how: 'Turn the steering to one side. The screw goes upwards through the edge of the arch, where the bumper meets the wing.', level: 'derived', note: 'Honda workshop manual (2002 to 2005).' }, [
+    ['bumper-arch-R', [1.427, 0.608, 0.803], [0, -1, 0]], ['bumper-arch-L', [1.427, 0.608, -0.803], [0, -1, 0]]]),
+  ...set('screw', 'Grille, screw from behind', 'grille', { tool: 'Phillips screwdriver', how: 'Take the front bumper off first: its card lists all its clips and screws, the ones underneath too.', level: 'estimated', note: 'Honda workshop manual (2002 to 2005). Position estimated.' }, [
+    ['grille-screw-R', [1.8856, 0.63, 0.16], [-1, 0, 0]], ['grille-screw-L', [1.8856, 0.63, -0.16], [-1, 0, 0]]]),
+  ...set('screw', 'Rear bumper, screw in the arch edge, upper', 'rearBumper', { tool: 'Phillips screwdriver', level: 'derived', note: 'Photo.' }, [
+    ['rear-arch-screw-1-R', [-1.5636, 0.3789, 0.7872], [-0.365, -0.079, 0.928]], ['rear-arch-screw-1-L', [-1.5636, 0.3789, -0.7872], [-0.365, -0.079, -0.928]]]),
+  ...set('screw', 'Rear bumper, screw in the arch edge, lower', 'rearBumper', { tool: 'Phillips screwdriver', level: 'derived', note: 'Photo.' }, [
+    ['rear-arch-screw-2-R', [-1.5685, 0.3279, 0.7827], [-0.365, -0.075, 0.928]], ['rear-arch-screw-2-L', [-1.5685, 0.3279, -0.7827], [-0.365, -0.075, -0.928]]]),
+  ...set('bolt', 'Rear bumper, bolt at the top corner', 'rearBumper', { tool: 'Hexagon (Allen) key', torque: '9.8 N·m (6 x 1.0 mm)', how: 'Open the tailgate. The bolt is at the top corner of the bumper, beside the opening.', level: 'derived', note: 'Honda workshop manual (2002 to 2005).' }, [
+    ['rear-top-bolt-R', [-1.7141, 0.7424, 0.4897], [-0.955, 0.233, -0.181]], ['rear-top-bolt-L', [-1.7141, 0.7424, -0.4897], [-0.955, 0.233, 0.181]]]),
+  ...set('clip', 'Cover below the windscreen, rear clip', 'cowlCover', { how: 'Lift the cover straight up. The clip stays on the cover.', level: 'estimated', note: 'Honda workshop manual (2002 to 2005). Position estimated.' }, [
+    ['cowl-rear-1', [1.17, 0.9957, 0.478], [0, 1, 0]], ['cowl-rear-2', [1.2, 0.9994, 0.381], [0, 1, 0]], ['cowl-rear-3', [1.255, 1.0042, 0.093], [0, 1, 0]], ['cowl-rear-4', [1.25, 1.0044, -0.128], [0, 1, 0]], ['cowl-rear-5', [1.21, 1.0018, -0.33], [0, 1, 0]]]),
+  ...set('clip', 'Cover below the windscreen, end clip', 'cowlCover', { how: 'Lift the cover straight up.', level: 'estimated', note: 'Honda workshop manual (2002 to 2005). Position estimated.' }, [
+    ['cowl-end-1', [1.12, 0.997, 0.56], [0, 1, 0]], ['cowl-end-2', [1.13, 0.9988, -0.53], [0, 1, 0]]]),
+  ...set('clip', 'Cover below the windscreen, front clip', 'cowlCover', { how: 'Pull the trim straight off next to the clip, with a trim tool behind it.', level: 'estimated', note: 'Honda workshop manual (2002 to 2005). Position estimated.' }, [
+    ['cowl-front-1', [1.285, 1.011, 0.21], [0, 1, 0]], ['cowl-front-2', [1.27, 1.0125, -0.27], [0, 1, 0]]]),
+  ...set('bolt', 'Headlamp, bolt at the middle arm', 'headlamps', { how: 'The front bumper comes off first: its card lists all its clips and screws, the ones underneath too. Unplug the lamp, then take out its 3 bolts and 1 screw.', level: 'derived', note: 'Honda workshop manual (2002 to 2005), UK parts list and photos. No torque found.' }, [
+    ['lamp-bracket-R', [1.615, 0.7695, 0.4965], [0, 1, 0]], ['lamp-bracket-L', [1.615, 0.7695, -0.4965], [0, 1, 0]]]),
+  ...set('bolt', 'Headlamp, bolt at the rear top corner', 'headlamps', { how: 'The front bumper comes off first: its card lists all its clips and screws, the ones underneath too. Unplug the lamp, then take out its 3 bolts and 1 screw.', level: 'estimated', note: 'Honda workshop manual (2002 to 2005) and UK parts list. Position estimated. No torque found.' }, [
+    ['lamp-rear-R', [1.402, 0.8585, 0.61], [0, 1, 0]], ['lamp-rear-L', [1.402, 0.8585, -0.61], [0, 1, 0]]]),
+  ...set('bolt', 'Headlamp, bolt under the tip', 'headlamps', { how: 'The front bumper comes off first: its card lists all its clips and screws, the ones underneath too. Unplug the lamp, then take out its 3 bolts and 1 screw. This one goes in from below, through the beam under the lamp.', level: 'estimated', note: 'Honda workshop manual (2002 to 2005) and UK parts list. Position estimated. No torque found.' }, [
+    ['lamp-under-R', [1.802, 0.6055, 0.478], [0, -1, 0]], ['lamp-under-L', [1.802, 0.6055, -0.478], [0, -1, 0]]]),
+  ...set('screw', 'Headlamp, screw at the lower outer corner', 'headlamps', { tool: 'Phillips screwdriver', how: 'The front bumper comes off first: its card lists all its clips and screws, the ones underneath too. Unplug the lamp, then take out its 3 bolts and 1 screw.', level: 'estimated', note: 'Honda workshop manual (2002 to 2005) and UK parts list. Position and screwdriver type estimated.' }, [
+    ['lamp-side-R', [1.64, 0.638, 0.7125], [0, 0, 1]], ['lamp-side-L', [1.64, 0.638, -0.7125], [0, 0, -1]]]),
+  ...set('bolt', 'Beam under the headlamp, bolt', 'headlamps', { how: 'It holds the beam under the lamp, not the lamp itself. Take it out after the lamp\'s own fixings.', level: 'estimated', note: 'Honda workshop manual (2002 to 2005). Position estimated. No torque found.' }, [
+    ['lamp-beam-R', [1.7943, 0.594, 0.405], [1, 0, 0]], ['lamp-beam-L', [1.7943, 0.594, -0.405], [1, 0, 0]]]),
+  ...set('nut', 'Rear lamp, nut', 'tailLamps', { how: 'Reach it from inside the boot, through the small lid in the side trim. The rear bumper has to be off to take the lamp out.', level: 'estimated', note: 'Honda workshop manual (2002 to 2005). Position estimated.' }, [
+    ['tail-nut-1-R', [-1.6092, 1.02, 0.66], [1, 0, 0]], ['tail-nut-1-L', [-1.6092, 1.02, -0.66], [1, 0, 0]], ['tail-nut-2-R', [-1.6787, 0.85, 0.62], [1, 0, 0]], ['tail-nut-2-L', [-1.6787, 0.85, -0.62], [1, 0, 0]], ['tail-nut-3-R', [-1.6619, 0.83, 0.69], [1, 0, 0]], ['tail-nut-3-L', [-1.6619, 0.83, -0.69], [1, 0, 0]]]),
+  ...set('clip', 'Cover under the front floor, clip', 'undertray', { how: 'Push the centre pin in until it clicks, then pull the whole clip out.', level: 'estimated', note: 'Honda workshop manual (2002 to 2005). Position estimated.' }, [
+    ['floor-cover-1', [0.63, 0.1545, -0.195], [0, -1, 0]], ['floor-cover-2', [0.488, 0.1545, -0.362], [0, -1, 0]], ['floor-cover-3', [0.735, 0.1545, -0.33], [0, -1, 0]], ['floor-cover-4', [0.862, 0.1545, -0.262], [0, -1, 0]], ['floor-cover-5', [0.862, 0.1545, -0.17], [0, -1, 0]], ['floor-cover-6', [0.672, 0.1615, 0.332], [0, -1, 0]], ['floor-cover-7', [0.858, 0.1615, 0.332], [0, -1, 0]], ['floor-cover-8', [0.8, 0.1615, 0.192], [0, -1, 0]]]),
+  ...set('screw', 'Fuel flap, screw', 'fuelFlap', { tool: 'Phillips screwdriver', how: 'Take the filler cap off first. Undo the screw, then turn the flap and its pocket out of the body as one piece. Put the cap back on as soon as the flap is off: petrol vapour catches fire easily.', level: 'derived', note: 'Honda workshop manual (2002 to 2005). Exact position and angle estimated. Safety advice: general workshop practice.' }, [
+    ['fuel-flap', [-1.4202, 0.8898, -0.7491], [0.927, 0.069, -0.37]]]),
+  ...set('screw', 'Rear bumper, screw in the arch edge, top', 'rearBumper', { tool: 'Phillips screwdriver', level: 'estimated', note: 'Honda workshop manual (2002 to 2005). Position estimated.' }, [
+    ['rear-arch-screw-3-R', [-1.4227, 0.588, 0.8218], [-0.2322, 0.1388, 0.9627]], ['rear-arch-screw-3-L', [-1.4227, 0.588, -0.8218], [-0.2322, 0.1388, -0.9627]]]),
+  ...set('screw', 'Rear bumper, screw at the end of the side seam', 'rearBumper', { tool: 'Phillips screwdriver', how: 'Inside the wheel arch, near the top. It goes upwards into the spacer between bumper and wing.', level: 'derived', note: 'Honda workshop manual (2002 to 2005).' }, [
+    ['rear-side-screw-R', [-1.322, 0.65, 0.812], [0, -1, 0]], ['rear-side-screw-L', [-1.322, 0.65, -0.812], [0, -1, 0]]]),
+  ...set('clip', 'Rear bumper, clip underneath', 'rearBumper', { how: 'Push the centre pin in until it clicks, then pull the whole clip out.', level: 'estimated', note: 'Honda workshop manual (2002 to 2005). Position estimated.' }, [
+    ['rear-under-1', [-1.799, 0.3395, -0.35], [0, -1, 0]], ['rear-under-2', [-1.8235, 0.339, -0.02], [0, -1, 0]]]),
+  ...set('clip', 'Front arch liner, clip', 'innerFender', { how: 'Push the centre pin in until it clicks, then pull the whole clip out. The wheel has to be off to see them all.', level: 'estimated', note: 'Honda workshop manual (2002 to 2005). Position estimated.' }, [
+    ['liner-clip-1-R', [1.2134, 0.6727, 0.785], [0.0244, -0.9997, 0]], ['liner-clip-1-L', [1.2134, 0.6727, -0.785], [0.0244, -0.9997, 0]], ['liner-clip-2-R', [0.9708, 0.5672, 0.78], [0.7218, -0.6921, 0]], ['liner-clip-2-L', [0.9708, 0.5672, -0.78], [0.7218, -0.6921, 0]], ['liner-clip-3-R', [0.8891, 0.4413, 0.775], [0.9311, -0.3649, 0]], ['liner-clip-3-L', [0.8891, 0.4413, -0.775], [0.9311, -0.3649, 0]]]),
+  ...set('clip', 'Front arch liner, inner clip at the rear', 'innerFender', { how: 'Push the centre pin in until it clicks, then pull the whole clip out.', level: 'estimated', note: 'Honda workshop manual (2002 to 2005). Position estimated.' }, [
+    ['liner-clip-4-R', [0.9199, 0.5033, 0.68], [0.8425, -0.5387, 0]], ['liner-clip-4-L', [0.9199, 0.5033, -0.68], [0.8425, -0.5387, 0]]]),
+  ...set('screw', 'Front arch liner, screw behind the wheel', 'innerFender', { tool: 'Phillips screwdriver', level: 'estimated', note: 'Honda workshop manual (2002 to 2005). Position estimated.' }, [
+    ['liner-screw-1-R', [0.8653, 0.3246, 0.755], [0.9995, -0.0314, 0]], ['liner-screw-1-L', [0.8653, 0.3246, -0.755], [0.9995, -0.0314, 0]], ['liner-screw-2-R', [0.8685, 0.2618, 0.67], [0.9934, 0.1149, 0]], ['liner-screw-2-L', [0.8685, 0.2618, -0.67], [0.9934, 0.1149, 0]]]),
+  ...set('clip', 'Front arch liner, clip at the foot', 'innerFender', { how: 'Turn or lever out the centre screw, then pull the whole clip out.', level: 'estimated', note: 'Honda workshop manual (2002 to 2005). Position estimated.' }, [
+    ['liner-foot-R', [0.8685, 0.2618, 0.74], [0.9934, 0.1149, 0]], ['liner-foot-L', [0.8685, 0.2618, -0.74], [0.9934, 0.1149, 0]]]),
+  ...set('nut', 'Front wiper arm, nut', 'wiperMotor', { also: ['wipers'], torque: '18 N·m', how: 'Prise the cap off the foot of the arm. Mark where the blade lies on the glass first, then rock the arm loose.', level: 'derived', note: 'Honda workshop manual (2002 to 2005).' }, [
+    ['wiper-nut-driver', [1.178, 1.0083, 0.5928], [0.2615, 0.9518, 0.1602]], ['wiper-nut-passenger', [1.2844, 1.0276, 0.1105], [0.243, 0.9696, 0.0287]]]),
+  ...set('bolt', 'Front wiper linkage, bolt', 'wiperMotor', { torque: '9.8 N·m', how: 'Take off both arms and the cover below the windscreen first.', level: 'derived', note: 'Honda workshop manual (2002 to 2005).' }, [
+    ['wiper-frame-1', [1.1583, 0.973, 0.6196], [0, 1, 0]], ['wiper-frame-2', [1.2597, 0.9842, 0.066], [0, 1, 0]]]),
+  ...set('screw', 'Front wiper motor, screw', 'wiperMotor', { how: 'Take the whole linkage out first. Mark the angle of the crank before undoing its nut.', level: 'estimated', note: 'Honda workshop manual (2002 to 2005). Position estimated.' }, [
+    ['wiper-motor-1', [1.226, 0.9685, 0.396], [0, 1, 0]], ['wiper-motor-2', [1.226, 0.9685, 0.422], [0, 1, 0]]]),
+  ...set('nut', 'Rear lamp, nut below the lamp', 'tailLamps', { how: 'The rear bumper has to be off to reach these.', level: 'estimated', note: 'Honda workshop manual (2002 to 2005) draws 2 nuts and a screw at a small bracket under each lamp.' }, [
+    ['tail-foot-1-R', [-1.72, 0.7564, 0.61], [0, -1, 0]], ['tail-foot-1-L', [-1.72, 0.7564, -0.61], [0, -1, 0]], ['tail-foot-2-R', [-1.7, 0.7609, 0.64], [0, -1, 0]], ['tail-foot-2-L', [-1.7, 0.7609, -0.64], [0, -1, 0]]]),
+  ...set('screw', 'Rear lamp, screw below the lamp', 'tailLamps', { tool: 'Phillips screwdriver', how: 'The rear bumper has to be off to reach it.', level: 'estimated', note: 'Honda workshop manual (2002 to 2005). Position estimated.' }, [
+    ['tail-screw-R', [-1.712, 0.7587, 0.625], [0, -1, 0]], ['tail-screw-L', [-1.712, 0.7587, -0.625], [0, -1, 0]]]),
+]
