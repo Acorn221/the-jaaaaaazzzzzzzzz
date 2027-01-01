@@ -154,6 +154,8 @@ function Options() {
         <h3>See inside</h3>
         <Choice<UI['body']> label="Body" value={u.body} options={[['solid', 'Solid'], ['xray', 'X-ray'], ['frame', 'Frame'], ['off', 'Off']]} onChange={body => u.set({ body })} />
         <Choice<UI['casing']> label="Engine casings" value={u.casing} options={[['solid', 'Solid'], ['cutaway', 'Cut'], ['glass', 'Glass'], ['off', 'Off']]} onChange={casing => u.set({ casing })} />
+        <Toggle on={u.jacks} onClick={() => u.set({ jacks: !u.jacks })}>Show jacking points</Toggle>
+        {u.jacks && <p className="soft">Look from underneath to see them: arrows for the car's own jack and stands, rings for a trolley jack.</p>}
         <Toggle on={!!u.slice} onClick={() => { if (u.slice) u.set({ slice: null }); else { startSlice(); if (narrow()) close() } }}>Slice through the car</Toggle>
         <label className="field">
           <span className="name">Pull apart <output>{Math.round(u.explode * 100)}%</output></span>

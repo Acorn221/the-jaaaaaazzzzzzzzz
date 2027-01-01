@@ -250,6 +250,8 @@ select.btn{appearance:auto;padding:0 8px}
 .btn:disabled{opacity:.5;cursor:default}
 .part .where+p{margin-top:4px}
 .care{margin-top:8px;padding-left:9px;border-left:4px solid var(--red)}
+.care button{display:block;min-height:34px;padding:0;border:0;background:none;color:var(--blue);text-decoration:underline;cursor:pointer}
+@media (pointer:coarse){.care button{min-height:44px}}
 .part .act{margin:10px 0 0}.part .act+.acts{margin-top:8px}
 .part .acts:not(:has(.btn:not(.small))){margin:0}
 .extra{margin-top:10px;border-top:1px solid var(--line)}
@@ -303,9 +305,17 @@ h1{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);m
 
 /* ---------- before the 3D is up (index.html) ---------- */
 html.bright,html.bright body,html.bright #root{background:#dfe4e8}
-#still{position:fixed;inset:0;z-index:1;overflow:hidden;background:inherit}
-#still img{position:absolute;left:50%;top:50%;max-width:none;user-select:none}
-#still.gone{opacity:0;pointer-events:none;transition:opacity .25s}
+#loading{position:fixed;inset:0;z-index:1;display:grid;place-items:center;overflow:hidden;background:#3f4449;color:#eef1f4;font-size:16px;text-align:center}
+html.bright #loading{background:#dfe4e8;color:var(--ink)}
+#loading>div{width:220px}
+/* moved by transform alone, so that it keeps going while the page is busy building the car */
+#loading i{display:block;height:4px;margin:12px 0;border-radius:2px;overflow:hidden;background:#8b98a666}
+#loading i::before{content:'';display:block;width:40%;height:100%;border-radius:2px;background:currentColor;animation:load 1.3s ease-in-out infinite alternate}
+#loading .slow{font-size:14px;animation:late .3s 12s both}
+@keyframes load{from{transform:translateX(0)}to{transform:translateX(150%)}}
+@keyframes late{from{opacity:0;visibility:hidden}to{opacity:1;visibility:visible}}
+@media (prefers-reduced-motion:reduce){#loading i::before{animation-duration:6s}}
+#loading.gone{opacity:0;pointer-events:none;transition:opacity .25s}
 #first select:disabled{opacity:1;color:inherit}
 .nocar{max-width:420px;margin:14vh auto 0;padding:16px;background:var(--panel);border:1px solid var(--line);border-radius:var(--r)}.nocar p{margin-bottom:10px}
 /* above the panels, or an open search or card would cover it; everything round it stays pressable */

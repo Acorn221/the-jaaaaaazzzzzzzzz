@@ -6,9 +6,9 @@ import { handOver, lift, press } from './ui/start'
 import { canDraw, NoCode, NoGraphics } from './ui/Trouble'
 
 /* The page comes up in three steps, so that nobody waits for the 3D before they can search:
-   1. index.html: a still picture of the car and the first screen as plain HTML. What is typed or pressed there is kept.
+   1. index.html: a loading screen and the first screen as plain HTML. What is typed or pressed there is kept.
    2. this file: the panels and the search. It must not import three, or anything that does; start.test.ts checks that.
-   3. App.tsx: the car. The picture goes once the whole outside is on screen. */
+   3. App.tsx: the car. The loading screen goes once the whole outside is on screen. */
 const car = import('./App') // asked for before anything is drawn
 car.catch(() => {}) // Fence shows it
 const App = lazy(() => car)

@@ -65,7 +65,7 @@ const CARE: Record<string, string> = {
   egr: STOP + ' Let the engine cool first: exhaust gas flows through this valve, and it and the pipes near it stay hot for a long time after driving.',
   ...each('battery batteryTerminals batteryTray', BATT), ...each('starter loom', `${LIVE} ${STOP}`), alternator: `${LIVE} ${FANS} ${STOP}`, belt: `${RAISED} Engine off and key out first, and keep hands and sleeves clear: the cooling fans can start by themselves, even with the engine off.`,
   ...each('radiatorCap coolantTank', `${HOT} ${FANS}`), radiator: `${HOT} ${FANS} The air conditioning part in front of it is under pressure: never open its pipes.`, compressor: `${GAS} ${FANS} ${STOP}`,
-  ...each('seats steering wiperLever lightLever', `${BAGS} ${GARAGE}`), ...each('seatFootCovers dash glovebox gloveInner radio cluster cabinTrim beltAdjuster hazardSwitch bPillarTrim frontSillTrim carpet', BAGS), ...each('airbag sideAirbag srsUnit pretensioner impactSensor seatBelts', 'Never knock, unplug or test these parts yourself: an airbag or belt tensioner can go off.'),
+  ...each('seats steering wiperLever lightLever', `${BAGS} ${GARAGE}`), ...each('heater console seatFootCovers dash glovebox gloveInner radio cluster cabinTrim beltAdjuster hazardSwitch bPillarTrim frontSillTrim carpet', BAGS), ...each('airbag sideAirbag srsUnit pretensioner impactSensor seatBelts', 'Never knock, unplug or test these parts yourself: an airbag or belt tensioner can go off.'),
   ...each('hvCase hvMatrix', `${GAS} ${NO_OPENING}`), hvEvapDuct: GAS, ...each('fuelCap fuelFlap', VAPOUR), ...each('fillerGuard fillerConduit', FUEL), injectors: `Petrol stays under pressure in the rail after the engine is off, and can spray out. ${FUEL}`, ...each('wheel spareWheel toolKit', LIFT), ...each('acPipes acLow acHigh acSwitch acLabel', GAS), acCondenser: `${GAS} ${FANS}`, absPlug: `Ignition off before you unplug it. ${GARAGE}`, ...each('brakePipes servo absUnit brakePipeNuts', `${PUMP} ${GARAGE}`), ...each('brakeF brakeR', `Press the pedal until it is hard before you drive. ${RAISED.slice(0, -1)}; do not breathe in brake dust, and leave the job to a garage if it is new to you.`),
   strut: `The spring is squeezed with great force: never undo the nut below the top one without a spring compressor. ${GARAGE}`, rearSpring: `Support the axle on a jack before you undo a damper: the axle drops, and the spring can come out. ${GARAGE}`,
   handbrake: `The car can roll: block the wheels before you slacken or undo it. ${GARAGE}`, windowRegulator: 'The glass drops when its bolts are out: tape it up first. The motor can trap fingers: unplug it before you reach in.',
@@ -80,6 +80,28 @@ const CARE: Record<string, string> = {
 }
 /** What to be careful about, or nothing. Work under the car, or with a wheel off, always says so. */
 export function careOf(t: Target) { const own = CARE[t.id]; return [own, !own?.includes('held only by a jack') && (/on stands|wheel off/i.test(reachOf(t)) || t.place.area === 'under') ? UNDER : ''].filter(Boolean).join(' ') }
+
+/** What a card shows of its warning before "All warnings" is pressed, the worst first. Each line stands for what the pattern finds in the full text. */
+const SHORT: [RegExp, string][] = [
+  [/Never knock, unplug or test/, 'An airbag or belt tensioner can go off: never knock, unplug or test it.'],
+  [/Airbag parts sit/, 'Airbags can fire: key out, negative battery lead off, then wait at least 3 minutes.'], [/anything yellow/, 'Do not unplug anything yellow.'],
+  [/Fuses 1 to 3/, 'Fuses 1 to 3 are always live: do not take them out.'], [/airbag fuses/, 'Leave the airbag fuses to a garage.'], [/Never a bigger one/, 'Never fit a bigger fuse.'],
+  [/without a spring compressor/, 'Great spring force: never undo the nut below the top one without a spring compressor.'], [/the spring can come out/, 'The spring can come out: support the axle first.'],
+  [/hang the engine/, 'Hang the engine from a hoist first.'], [/support both/, 'Support the engine and gearbox first.'],
+  [/The car can roll/, 'The car can roll: block the wheels first.'], [/bonnet falls/, 'The bonnet falls without its stay: let someone hold it first.'], [/tailgate falls/, 'The tailgate falls without its struts: let someone hold it first.'], [/Filled with gas/, 'Gas under pressure: never open, drill or heat a strut.'], [/glass drops/, 'The glass drops when its bolts are out: tape it up first.'], [/motor can trap/, 'The motor can trap fingers: unplug it first.'],
+  [/can spray out/, 'Petrol can spray out even with the engine off.'], [/Petrol (vapour )?catches fire/, 'Petrol catches fire easily: no flames or sparks.'],
+  [/gas can explode/, 'Negative lead off first. No sparks: the gas can explode.'], [/thick cable here is live/, 'The thick cable is always live: negative battery lead off first.'], [/supply is live/, 'Its supply is live even with the ignition off.'],
+  [/Never open the cooling system/, 'Never open the cooling system while it is hot.'], [/air conditioning (part in front of it )?is under pressure/, 'Under pressure: never open the air conditioning pipes.'],
+  [/until it is hard/, 'Press the brake pedal until it is hard before you drive.'], [/high voltage/, 'Gas discharge lamps use high voltage: leave those to a dealer.'],
+  [/held only by a jack/, 'Never go under a car held only by a jack.'], [/stays? down/, 'Hard, level ground only: block the wheels that stay down.'], [/fans can start/, 'The fans can start by themselves.'],
+  [/Hot oil burns/, 'Hot oil burns: let the engine cool first.'], [/stays? hot for a long time/, 'Exhaust parts stay hot for a long time after driving.'], [/poisonous/, 'Brake fluid is poisonous: use only the type printed on the cap.'], [/before you unplug it/, 'Ignition off before you unplug it.'], [/leave it to a garage/, 'Leave it to a garage if this is new to you.'],
+]
+/** The warning in one or two short lines. The line about the jack is never left out. A warning that is short already stays as it is. */
+export function briefly(care: string) {
+  if (care.length <= 100) return care
+  const all = SHORT.filter(([r]) => r.test(care)).map(([, s]) => s), jack = all.find(s => /only by a jack/.test(s)), two = all.slice(0, 2)
+  return (jack && !two.includes(jack) ? [two[0], jack] : two).join(' ') || care
+}
 
 /** Whether something recorded as holding `id` belongs to this entry. */
 export const holdsFor = (id: string, t: Target) => id === t.id || (t.id === t.part && t.id !== 'body' && TARGETS.get(id)?.part === t.id)

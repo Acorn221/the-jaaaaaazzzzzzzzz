@@ -192,7 +192,7 @@ Good light, straight on, with a ruler in the picture where a size matters. Cover
 | I8 | Keyboard and screen reader use; camera flights should respect the "less motion" setting | M |
 | I9 | Not in the model: jack, fuel filter, diagnostic socket | M |
 | I10 | Cards, rows in `research/audit-cards.md`: hub nut with wheels on the ground (A23), two parts both called "clutch cover" (B13), one name per part (B14), manual pages (C5), trade words (D4 to D8). Also "leave it to a garage" said twice in places | M |
-| I11 | A front door stays open after you close the window mechanism card; a drag on the still picture while loading is lost | S |
+| I11 | A front door stays open after you close the window mechanism card; a drag while the car is loading is lost | S |
 | I12 | A message appears in the browser's log when a card is opened by a link. You can't see it on the page | S |
 | I13 | The card "Fuse box under the bonnet" also lights up the fuse box inside the car and lists its nuts | S |
 
@@ -209,8 +209,6 @@ Good light, straight on, with a ruler in the picture where a size matters. Cover
 | S1 | Load each area only when it is looked at: gearbox, underside, cabin, engine bay | L |
 | S2 | Bare body view: pillars and roof frame arrive late | S |
 | S3 | One or two freezes of up to 0.3 seconds after the car appears | M |
-| S4 | Loading picture is about 4% too large on an upright tablet, so the car jumps a little | S |
-| S6 | Between the loading picture and the finished car, the seats and black wheel arch liners are missing for a moment | S |
 | S5 | One hitch of 0.15 to 0.3 s on the first jump to the engine, on every quality level | M |
 
 **Keep in mind when using it:** never cut, drill or order from an "estimated" place or number alone.

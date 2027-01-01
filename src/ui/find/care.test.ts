@@ -2,11 +2,11 @@ import { describe, expect, it } from 'vitest'
 import { FIXINGS } from '../../data/fixings'
 import { STEPS } from '../../data/rebuild'
 import { SPOTS } from './spots'
-import { careOf, PRACTICE, TARGETS } from './targets'
+import { briefly, careOf, PRACTICE, TARGETS } from './targets'
 
-/** What can hurt someone, by kind, and the cards that must say so in the notice that shows without a tap. A card that goes missing here has lost its warning in a merge: put the warning back, do not shorten the list. */
+/** What can hurt someone, by kind, and the cards that must say so in their warning: the worst of it shows at once (briefly), the rest after "All warnings". A card that goes missing here has lost its warning in a merge: put the warning back, do not shorten the list. */
 const GROUPS: [string, string, RegExp][] = [
-  ['airbag nearby', 'steering seats seatFootCovers dash glovebox gloveInner radio cluster cabinTrim beltAdjuster wiperLever lightLever hazardSwitch bPillarTrim frontSillTrim carpet', /airbag.*negative battery lead off.*at least 3 minutes.*yellow/i],
+  ['airbag nearby', 'steering seats heater console seatFootCovers dash glovebox gloveInner radio cluster cabinTrim beltAdjuster wiperLever lightLever hazardSwitch bPillarTrim frontSillTrim carpet', /airbag.*negative battery lead off.*at least 3 minutes.*yellow/i],
   ['airbag itself', 'airbag sideAirbag srsUnit pretensioner impactSensor seatBelts', /never knock, unplug or test.*can go off/i],
   ['air conditioning pressure', 'compressor radiator hvEvaporator hvValve hvAcPipes hvValveCover hvSensor hvCase hvMatrix hvEvapDuct acPipes acLow acHigh acSwitch acCondenser acLabel', /air conditioning.*under pressure.*never open its pipes/i],
   ['hot coolant', 'radiator radiatorCap coolantTank waterPump thermostat coolantSensor hvMatrix hvMatrixCover hvHoses hvCase', /never open the cooling system while (it|the engine) is hot/i],
@@ -31,7 +31,7 @@ const GROUPS: [string, string, RegExp][] = [
   ['gas pressure', 'gasStruts', /gas under pressure: never open, drill or heat/i],
   ['high voltage', 'headlamps headlightBulb', /high voltage/i],
 ]
-describe('the notice that always shows', () => {
+describe('the whole warning', () => {
   it.each(GROUPS.flatMap(([kind, ids, says]) => ids.split(' ').map(id => [kind, id, says] as const)))('%s: %s', (_, id, says) => { const t = TARGETS.get(id); expect(t, id).toBeTruthy(); expect(careOf(t!)).toMatch(says) })
   it('is short enough to be read', () => { for (const t of TARGETS.values()) expect(careOf(t).length, t.id).toBeLessThan(330) })
   it('is not passed off as Honda\'s where it is general practice', () => { for (const id of PRACTICE) expect(TARGETS.get(id)?.evidence?.note, id).toMatch(/general workshop practice/) })
@@ -52,6 +52,12 @@ it('warns in the guide about eyes and solvent', () => {
   expect(w('rem-hubs')).toMatch(/rock the car off its stands: if it will not move, stop/)
 })
 it('keeps a warning on the card of something inside a part that has one', () => { for (const [k, s] of Object.entries(SPOTS)) { const p = s.part && TARGETS.get(s.part); if (p && careOf(p)) expect(careOf(TARGETS.get(k)!), `${k} in ${s.part}`).not.toBe('') } })
+describe('the short warning', () => {
+  const S = (id: string) => briefly(careOf(TARGETS.get(id)!))
+  it('is there for every card that has a warning, and is short', () => { for (const t of TARGETS.values()) { const c = careOf(t); if (!c) continue; const s = briefly(c); expect(s.length, t.id).toBeGreaterThan(20); expect(s.length, `${t.id}: ${s}`).toBeLessThan(130) } })
+  it('never leaves out the jack', () => { for (const t of TARGETS.values()) if (/only by a jack/.test(careOf(t))) expect(briefly(careOf(t)), t.id).toMatch(/only by a jack/) })
+  it.each([['airbag', /go off/], ['steering', /Airbags can fire.*3 minutes/], ['strut', /nut below the top one.*spring compressor/], ['wheel', /only by a jack.*stay down/], ['brakeFluid', /type printed on the cap/], ['dash', /3 minutes.*yellow/], ['injectors', /spray out.*no flames/], ['battery', /explode/], ['starter', /live/], ['radiator', /while it is hot/], ['compressor', /never open/], ['brakeF', /pedal/], ['fuseBox', /always live.*bigger fuse/], ['fuseBoxCabin', /airbag fuses.*bigger fuse/], ['subframe', /hoist/], ['gasStruts', /falls/], ['handbrake', /roll/]] as const)('%s starts with the worst', (id, r) => expect(S(id)).toMatch(r))
+})
 it('says each warning once', () => { for (const t of TARGETS.values()) expect(careOf(t).match(/held only by a jack/g)?.length ?? 0, t.id).toBeLessThan(2) })
 it('warns in the guide where the engine hangs, and before the road test', () => {
   const w = (id: string) => (STEPS.find(s => s.id === id)?.warnings ?? []).join(' ')

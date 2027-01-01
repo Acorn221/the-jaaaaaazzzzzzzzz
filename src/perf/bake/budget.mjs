@@ -25,7 +25,7 @@ export function weigh(dir) {
   const own = reached(dir), js = own.assets.filter(f => /\.(js|css)$/.test(f) && !/^build\.worker|\.map$/.test(f)).map(f => [f, gzipSync(readFileSync(join(dir, 'assets', f))).length])
   // what the car's outside needs: the code that the page itself names (index.html asks for the car's file as well), every file that code loads at once, and the worker
   const early = new Set(), add = f => { if (early.has(f) || !js.some(([n]) => n === f)) return; early.add(f); if (f.endsWith('.js')) for (const m of readFileSync(join(dir, 'assets', f), 'utf8').matchAll(/(?:from|import)\s*["']\.\/([^"']+)["']/g)) add(m[1]) }
-  const page = readFileSync(join(dir, 'index.html'), 'utf8'), still = (k, room) => { const f = new RegExp(`id="still-${k}"[^>]* data-${room}="[^"]*?(assets/[^"]+)"`).exec(page)?.[1]; return f ? statSync(join(dir, f)).size : 0 }
+  const page = readFileSync(join(dir, 'index.html'), 'utf8')
   for (const [f] of js) if (page.includes(`/assets/${f}`) || f.startsWith('shape.worker')) add(f)
   if (![...early].some(f => f.endsWith('.js') && readFileSync(join(dir, 'assets', f), 'utf8').includes('WebGLRenderer'))) throw new Error(`${dir}: the car's code is not among the files that index.html names, so the first view cannot be weighed`)
   const main = js.filter(([f]) => early.has(f)).reduce((t, [, n]) => t + n, 0), code = js.reduce((t, [, n]) => t + n, 0)
@@ -33,8 +33,8 @@ export function weigh(dir) {
   for (const [label, kind] of [['phone', 'small'], ['full', 'full']]) {
     const set = files.filter(f => f.split('.')[1] === kind), size = f => statSync(join(dir, 'shapes', f)).size, now = set.filter(f => names.includes(f.split('.')[0]))
     if (now.length !== names.length) throw new Error(`${dir} holds ${now.length} of the ${names.length} ${kind} shapes of the first view`)
-    out[`${label}, first view KB`] = (main + still(...(kind === 'small' ? ['tall', 'phone'] : ['wide', 'all'])) + now.reduce((t, f) => t + size(f), 0)) / 1024
-    out[`${label}, everything KB`] = (code + still(...(kind === 'small' ? ['tall', 'phone'] : ['wide', 'all'])) + set.reduce((t, f) => t + size(f), 0)) / 1024
+    out[`${label}, first view KB`] = (main + now.reduce((t, f) => t + size(f), 0)) / 1024
+    out[`${label}, everything KB`] = (code + set.reduce((t, f) => t + size(f), 0)) / 1024
     if (kind === 'small') out['phone, first view triangles (thousands)'] = now.reduce((t, f) => t + triangles(join(dir, 'shapes', f)), 0) / 1000
   }
   return out

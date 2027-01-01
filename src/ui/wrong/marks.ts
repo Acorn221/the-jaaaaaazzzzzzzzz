@@ -24,9 +24,9 @@ export const hiddenBy = (lit: Lit[]) => { const n = lit.filter(l => HOOD.include
 
 /** Takes the view there and opens what is in the way. "Back to where I was" undoes it. */
 function go(b: Box, area: Area, from: [number, number, number] | undefined, need: Opening[], clear?: boolean) {
-  const u = useUI.getState(), { body, casing, explode, open, view } = u, before = u.before && !rig.touched ? u.before : { cam: rig.snapshot(), off: rig.offset(), ui: { body, casing, explode, open, view } }
+  const u = useUI.getState(), { body, casing, explode, open, view, slice } = u, before = u.before && !rig.touched ? u.before : { cam: rig.snapshot(), off: rig.offset(), ui: { body, casing, explode, open, view, slice } }
   rig.want = null; rig.touched = false; rig.measure()
-  u.set({ body: clear ? 'xray' : 'solid', casing: 'solid', explode: 0, specs: false, open: { ...shut, ...Object.fromEntries(need.map(o => [o, true])) }, before })
+  u.set({ body: clear ? 'xray' : 'solid', casing: 'solid', explode: 0, slice: null, specs: false, open: { ...shut, ...Object.fromEntries(need.map(o => [o, true])) }, before })
   rig.fly(poseFor(b, { area, from, plain: true }), true)
 }
 /** Marks on the tailgate itself: they would hang in the air with it open */

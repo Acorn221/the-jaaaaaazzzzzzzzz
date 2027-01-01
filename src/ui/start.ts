@@ -18,10 +18,10 @@ export function press() {
   const t = pressed; pressed = undefined
   if (t) [...document.querySelectorAll<HTMLElement>('.top button')].find(b => b.textContent === t)?.click()
 }
-/** Takes the still picture away, softly unless `now`. */
+/** Takes the loading screen away, softly unless `now`. */
 export function lift(now = false) {
-  const s = document.getElementById('still'); if (!s || s.dataset.gone) return
-  removeEventListener('resize', (window as unknown as { __still: () => void }).__still)
+  const s = document.getElementById('loading'); if (!s || s.dataset.gone) return
+  removeEventListener('resize', (window as unknown as { __place: () => void }).__place)
   s.dataset.gone = '1'; if (now) return s.remove()
   s.classList.add('gone'); setTimeout(() => s.remove(), 400)
 }

@@ -23,9 +23,9 @@ export function show(p: { lit?: string | null; box?: BoxId | null; runs?: string
 export function leave() { show({}); useFault.setState({ near: [] }) }
 /** Only for a "Show me" button. */
 export function goTo(to: Goal, open: Opening[]) {
-  const u = useUI.getState(), { body, casing, explode, view } = u
-  const before = u.before && !rig.touched ? u.before : { cam: rig.snapshot(), off: rig.offset(), ui: { body, casing, explode, open: u.open, view } }
+  const u = useUI.getState(), { body, casing, explode, view, slice } = u
+  const before = u.before && !rig.touched ? u.before : { cam: rig.snapshot(), off: rig.offset(), ui: { body, casing, explode, open: u.open, view, slice } }
   useFound.setState({ there: null }); rig.touched = false
-  u.set({ body: 'solid', explode: 0, open: { ...u.open, ...Object.fromEntries(open.map(o => [o, true])) }, before })
+  u.set({ body: 'solid', explode: 0, slice: null, open: { ...u.open, ...Object.fromEntries(open.map(o => [o, true])) }, before })
   useFault.setState(s => ({ go: { to, n: (s.go?.n ?? 0) + 1 } }))
 }

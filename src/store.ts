@@ -4,7 +4,7 @@ export type Opening = 'FL' | 'FR' | 'RL' | 'RR' | 'bonnet' | 'boot' | 'flap'
 /** How the rest of the car is drawn while a part is selected: only what is in the way faded, everything faded, or nothing else at all. */
 export type Solo = 'auto' | 'ghost' | 'only'
 /** What to go back to after being taken to a part. */
-export interface Before { cam: number[]; off: [number, number]; ui: Pick<UI, 'body' | 'casing' | 'explode' | 'open' | 'view'> }
+export interface Before { cam: number[]; off: [number, number]; ui: Pick<UI, 'body' | 'casing' | 'explode' | 'open' | 'view' | 'slice'> }
 /** A flat cut through the car: across it (x), along it (z) or level (y), at so many metres in car axes. `side` is the half that stays. */
 export interface Slice { axis: 'x' | 'y' | 'z'; at: number; side: 1 | -1 }
 export interface UI {
@@ -20,7 +20,7 @@ export interface UI {
   selected: string | null
   /** Entry of the part finder, when it is only a piece of `selected` (ui/find/spots.ts). */
   focus: string | null
-  solo: Solo; hidden: string[]; fixings: boolean
+  solo: Solo; hidden: string[]; fixings: boolean; /** Yellow marks at the jacking points. */ jacks: boolean
   /** Counts requests to take the camera to the picked part. */
   shot: number; before: Before | null
   view: View; viewTick: number
@@ -43,7 +43,7 @@ const LOOK: Record<View, Partial<UI>> = {
 }
 export const useUI = create<UI>(set => ({
   slice: null, mode: 'workshop', body: 'solid', casing: 'solid', explode: 0, slow: 0.05, open: shut,
-  lights: false, indicator: 0, hazard: false, fog: false, wipers: false, selected: null, focus: null, solo: 'auto', hidden: [], fixings: false, shot: 0, before: null, view: 'car', viewTick: 0,
+  lights: false, indicator: 0, hazard: false, fog: false, wipers: false, selected: null, focus: null, solo: 'auto', hidden: [], fixings: false, jacks: false, shot: 0, before: null, view: 'car', viewTick: 0,
   auto: true, sound: false, specs: false, hand: false,
   set: p => set(p),
   toggle: o => set(s => ({ open: { ...s.open, [o]: !s.open[o] } })),

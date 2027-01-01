@@ -15,7 +15,7 @@ import { HowWeKnow, Numbers } from '../numbers/Numbers'
 import { HEAD_NOTE, useActs, useSeatNote } from './acts'
 import { GUESSED, left, warned } from './guessed'
 import { SPOTS } from './spots'
-import { careOf, holdsFor, neighbour, PAIRED, reachOf, whereIs } from './targets'
+import { briefly, careOf, holdsFor, neighbour, PAIRED, reachOf, whereIs } from './targets'
 
 /** Restores what was on screen, or brings back parts that were hidden. */
 export function Trail() {
@@ -27,6 +27,11 @@ export function Trail() {
 function NoFixings({ id }: { id: string }) {
   const s = useSheet()
   return s && <p>{s !== 'failed' && s.torques.has(id) ? 'See “Torques” below.' : 'No fixings are recorded for this part yet.'}</p>
+}
+/** The worst of the warning. The whole of it is one tap away. */
+function Care({ all }: { all: string }) {
+  const [open, set] = useState(false), short = briefly(all)
+  return <p className="care">{open ? all : short}{short !== all && <button type="button" aria-expanded={open} onClick={() => set(!open)}>{open ? 'Shorter' : 'All warnings'}</button>}</p>
 }
 export function Card() {
   const t = useUI(current), solo = useUI(u => u.solo), before = useUI(u => u.before), layer = useUI(u => u.fixings), drive = useUI(u => u.mode === 'drive'), away = useArrived(s => s.at === 0), failed = useArrived(s => s.failed), late = useFound(s => s.late) || away, blockers = useFound(s => s.blockers), pinned = useFound(s => s.pinned), there = useFound(s => s.there), asked = useFound(s => s.asked), pull = useRef(0)
@@ -44,7 +49,7 @@ export function Card() {
       <div className="head" onPointerDown={e => { pull.current = e.clientY }} onPointerUp={e => { const d = e.clientY - pull.current; if (Math.abs(d) > 24) setMore(d < 0) }}><div><h2 aria-live="polite">{t.name}</h2><p className="low">{GUESSED.has(t.id) && <><span className="mark estimated">{GUESSED.get(t.id)}</span> </>}{where.replace(/\b(?:left|right) \((passenger's|driver's)\) side/, '$1 side')}</p></div><button type="button" className="btn" onClick={close}>Close</button></div>
       <p className="where">{where}{GUESSED.has(t.id) && <> <span className="mark estimated">{GUESSED.get(t.id)}</span></>}</p>
       <p>{reachOf(t)}</p>
-      {care && <p className="care">{care}</p>}
+      {care && <Care key={t.id} all={care} />}
       {late && !failed && <p role="status">{away || there === t.id ? 'Still loading this part.' : 'This part is not shown at the moment. “Take me there” brings it up.'}</p>}
       {HAS_WAY[t.id] && <div className="act"><button type="button" className="btn wide" onClick={() => openTake(HAS_WAY[t.id])}>Take it off</button></div>}
       {acts && <div className="act">{acts.map((a, i) => <button key={i} type="button" className="btn wide" onClick={a.run}>{a.label()}</button>)}</div>}

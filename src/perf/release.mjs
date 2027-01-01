@@ -5,7 +5,6 @@ import { cpSync, existsSync, mkdirSync, openSync, readdirSync, readFileSync, ren
 import { dirname, join } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { over, weigh } from './bake/budget.mjs'
-import { put } from './stills.mjs'
 
 const PORT = +(process.env.PORT ?? 5200), DAY = 864e5
 const root = join(dirname(fileURLToPath(import.meta.url)), '../..'), dist = join(root, 'dist'), name = `v-${new Date().toISOString().slice(0, 19).replace(/\D/g, '')}`, next = join(dist, name), site = join(dist, 'site')
@@ -18,8 +17,6 @@ const there = await page()
 if (there !== null && !there.includes('Honda Jazz')) { console.error(`Port ${PORT} belongs to something else, so nothing was done.`); process.exit(1) }
 run('tsc', '--noEmit')
 run('vite', 'build', '--config', 'vite.build.config.ts', '--outDir', `dist/${name}`, '--logLevel', 'error')
-// The still pictures are taken from this very build, so that they never show an old car. Without a browser on this machine the page goes up without them.
-await put(next)
 const w = weigh(next), bad = over(w)
 for (const [k, v] of Object.entries(w)) console.log(`${k}: ${Math.round(v)}`)
 if (bad.length) { console.error(`Over budget, so the old version stays up:\n${bad.join('\n')}`); process.exit(1) }

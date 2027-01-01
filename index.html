@@ -8,7 +8,7 @@
   </head>
   <body>
     <!-- Seen before the 3D is up. src/main.tsx says how the page comes up; src/ui/start.test.ts checks that this is the first screen of ui/Hud.tsx, word for word. -->
-    <div id="still" aria-hidden="true"><img id="still-wide" alt="" loading="lazy" hidden /><img id="still-side" alt="" loading="lazy" hidden /><img id="still-tall" alt="" loading="lazy" hidden /></div>
+    <div id="loading"><div role="status"><p>Loading the car…</p><i></i><p class="slow">Still loading. A slow connection or an older phone takes longer.</p></div></div>
     <div id="root"></div>
     <div id="first" class="hud">
       <header class="top home">
@@ -25,9 +25,8 @@
       <noscript><p class="panel">This page needs JavaScript to show the car and to search.</p></noscript>
     </div>
     <script>
-      // The same sums as in src/scene/find/fit.ts and CameraRig.tsx, so that the picture lies exactly over the car that follows.
       (function () {
-        var first = document.getElementById('first'), top = first.querySelector('.top'), begin = first.querySelector('.begin'), still = document.getElementById('still'), ask = location.search
+        var first = document.getElementById('first'), top = first.querySelector('.top'), begin = first.querySelector('.begin'), note = document.getElementById('loading').firstElementChild, ask = location.search
         // Does this device start at the phone level? Then it gets the bright room, otherwise the other one. The same rule as in src/scene/fx/quality.ts; start.test.ts compares them.
         var phone = (function () {
           var T = ['phone', 'low', 'medium', 'high'], q = new URLSearchParams(ask).get('quality'), s = null
@@ -46,16 +45,10 @@
           var bar = first.parentNode ? top : document.querySelector('#root .top'), side = first.parentNode ? begin : document.querySelector('#root .begin')
           if (narrow) { if (bar) b = h - bar.getBoundingClientRect().top } else if (home && side) l = side.getBoundingClientRect().right
           if (b > h * 0.8 || l > w * 0.7) l = b = 0
-          var k = Math.min(2.5, Math.max(1, 1.45 * h / w, 1.16 * h / (w - l))), tall = k > 1.5, img = document.getElementById(tall ? 'still-tall' : low ? 'still-side' : 'still-wide'), high = h * 1.5 * (tall ? 2.5 : 1) / k
-          still.querySelectorAll('img').forEach(function (i) { if (i !== img) i.hidden = true })
-          var file = img.getAttribute(phone ? 'data-phone' : 'data-all')
-          if (!file) return // only a release puts the pictures in (src/perf/release.mjs); otherwise the plain background
-          if (img.getAttribute('src') !== file) img.src = file
-          img.loading = 'eager'; img.hidden = false; img.style.height = high + 'px'; img.style.width = high * (tall ? 0.5 : 2) + 'px'
-          img.style.transform = 'translate(-50%,-50%) translate(' + Math.round(l / 2) + 'px,' + -Math.round(b / 2) + 'px)'
+          note.style.transform = 'translate(' + Math.round(l / 2) + 'px,' + -Math.round(b / 2) + 'px)' // the middle of what the panels leave free
         }
-        if (/[?&](rebuild=1|take=|view=)/.test(ask)) { still.textContent = ''; if (/rebuild=1|[?&]take=/.test(ask)) first.style.display = 'none' }
-        else { place(); addEventListener('resize', window.__still = place) }
+        if (/[?&](rebuild=1|take=)/.test(ask)) first.style.display = 'none'
+        place(); addEventListener('resize', window.__place = place)
         first.addEventListener('click', function (e) {
           var t = e.target.closest('button'); if (!t) return
           first.querySelectorAll('button').forEach(function (o) { o.setAttribute('aria-pressed', o === t) }); first.dataset.pressed = t.textContent
