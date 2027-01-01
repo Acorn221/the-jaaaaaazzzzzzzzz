@@ -15,19 +15,21 @@ The site: https://acorn221.github.io/the-jaaaaaazzzzzzzzz/. Every push to `main`
 | 1 | **The car disappears if the connection drops while it loads.** The body goes, no message appears, and only a reload brings it back. The cure is written and kept the car on screen through cuts of 15 seconds and 5½ minutes. It still needs the full tests, all cards, pictures and a review. It also makes the first download on a phone about 250 KB smaller. | M | `shot-perf.md` |
 | 2 | **Draw the third gear cable split pin,** at the gear lever. The cards and rebuild list already name it. | S | `research/numbers-next.md`, "Counts" |
 | 3 | **Gearbox parts that cut into each other.** Eight places are cured in a draft, among them the clutch slave cylinder, the shift lever and the starter bolts. It needs merging, tests, pictures and a review. | M | `gbx.md` |
-| 4 | **More parts in "Take a part off".** Twelve jobs are in. In the coils job the rear coils are still hard to see as they come out. The window mechanism needs its shapes corrected first. Then radio, starter, alternator, air filter box, fan and wheel, and making it work without a signal at the scrapyard. | L | `shot-takeoff.md`, `research/takeoff-facts.md` |
+| 4 | **More parts in "Take a part off".** Twelve jobs are in. The window mechanism needs its shapes corrected first. Then radio, starter, alternator, air filter box, fan and wheel, and making it work without a signal at the scrapyard. | L | `shot-takeoff.md`, `research/takeoff-facts.md` |
 | 5 | **Front towing eye and heel plate** have no card: no good source was found. | S | `ux-find.md` |
 | 6 | **Part numbers without a UK source.** 98 of 414 cards have no number, and 53 rows rest on Honda's list for the US car. The missing ones are ranked by need. | M | `research/numbers-next.md` |
 | 7 | **The edge of the dash opening round the steering column** is not finished. | S | `handbrake-canister.md` |
 | 8 | **Rear door and roof wiring: confirm the routes.** All are estimated; photos P2, P4 and P5 would settle them. | S | `wiring-doors-roof-pump.md` |
 | 9 | **The first seconds on a phone are heavy.** It draws about 1.65 million triangles at the peak, against 0.4 million once settled. A tested idea cuts the peak by about 35%: make the simpler copies as soon as the outside of the car is up. Ready as `shot-perf-early-copies.patch`; put it in after the new loading design (1). It also cures the page staying heavy for good when the signal drops at the wrong moment. The reviewer approved the code. It still needs a signal-loss test together with (1), full tests and above all a real phone, because memory rises for some seconds while loading. | S | `shot-perf.md` |
-| 10 | **Gentler lamps in the dark studio, so the paint looks less white.** The version with smaller lamps is recommended: it halves the pale area seen from the front. It needs your yes (decision A below) and pictures at Medium and Low. | S | `shot-fx.md` |
+| 10 | **Gentler lamps in the dark studio, so the paint looks less white.** The version with smaller lamps is recommended: it halves the pale area seen from the front. It needs the owner's yes (decision A below) and pictures at Medium and Low. | S | `shot-fx.md` |
 | 11 | **Look again at the cards under the bonnet,** now that it opens about 85 degrees. Seven were checked; the others were not. Its rear corners brush the hinge covers by 2 to 3 mm partway up. | S | `fixings.md`, at the end |
 
-## 2. Only you can do these
+Small fault, seen once: dragging while the gearbox rebuild is still loading can leave the gearbox outside the picture.
+
+## 2. Only the owner can do these
 
 ### Decide
-- **A. Smaller lamps in the dark studio?** Compare them in `research/handover/shot-fx-gentler-lamps.jpg`; "c" is the recommended one.
+- **A. Smaller lamps in the dark studio?** Compare them in `research/handover/shot-fx-gentler-lamps.jpg` (on the owner's computer, not in this repo); "c" is the recommended one.
 - **B. Do you like the dark studio itself?** It is on High, Medium and Low. Phones keep the light look.
 - **C. May the view move at each step of "Take a part off"?** Now it turns on Start, Next and Back. The other way is to keep it still and give each step a "Show me" button.
 - **F. Brakes, steering and suspension:** full steps, or only show where the parts are, as now?
@@ -35,7 +37,7 @@ The site: https://acorn221.github.io/the-jaaaaaazzzzzzzzz/. Every push to `main`
 
 ### Look up on the car
 - **Paint code.** The model uses Sirius Blue Metallic, B-528M. In two photos the real blue looks slightly greyer.
-- **Do the rear headrests have to come off to fold the seats?** You said yes, Honda's books say no. The model follows Honda.
+- **Do the rear headrests have to come off to fold the seats?** The owner says yes, Honda's books say no. The model follows Honda.
 
 ### Ask a Honda dealer, with your VIN
 - **Front mainshaft bearing:** does 91002-PHR-013 replace 91002-PHR-003?

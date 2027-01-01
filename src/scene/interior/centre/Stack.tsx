@@ -255,7 +255,9 @@ function keyAt(u: number, v: number): Key | null {
 }
 const LOCAL = new THREE.Vector3()
 const tapped = (e: ThreeEvent<MouseEvent>) => e.delta <= ((e.nativeEvent as PointerEvent).pointerType === 'touch' ? 10 : 4)
-/** Never drawn, only felt by the pointer: round targets a little larger than the knobs. */
+/** Never drawn, only felt by the pointer */
+const FELT = { felt: true }
+/** Round targets a little larger than the knobs. */
 const discs = new Map<number, THREE.BufferGeometry>()
 const disc = (r: number) => { let g = discs.get(r); if (!g) discs.set(r, g = new THREE.CircleGeometry(r, 24)); return g }
 
@@ -278,7 +280,7 @@ export function Radio() {
       <mesh geometry={G.silver} material={G.silverM} castShadow receiveShadow /><mesh geometry={G.rockers} material={G.rockM} /><mesh geometry={G.black} material={G.blackM} />
       <mesh ref={knob} geometry={G.knob} material={G.capM} position={[DIAL.x, DIAL.y, FACE_Z]} castShadow /><mesh geometry={G.radioDecal} material={G.radioM} renderOrder={1} />
       <mesh material={G.lcdM} position={[X(-39.6), Y(32.5), FACE_Z + 0.0006]}><planeGeometry args={[113 * U, 26.6 * U]} /></mesh>
-      <mesh visible={false} geometry={disc(19 * U)} position={[DIAL.x, DIAL.y, FACE_Z + 0.0228]} {...turn} />
+      <mesh visible={false} userData={FELT} geometry={disc(19 * U)} position={[DIAL.x, DIAL.y, FACE_Z + 0.0228]} {...turn} />
     </group>
   )
 }
@@ -304,7 +306,7 @@ export function HeaterPanel() {
     <group ref={group} position={[0.0058, -HEAT_Y, -FACE_Z]} scale={[0.956, 1, 1]} onClick={click}>{/* PHOTO08: a little narrower than first measured, and further right */}
       <mesh geometry={G.heatPanel} material={G.gripM} /><mesh geometry={G.heatDecal} material={G.heatM} renderOrder={1} /><mesh geometry={G.dots} material={G.lampM} />
       <mesh ref={slider} geometry={G.slider} material={G.darkM} position={[0.0155, HEAT_Y, FACE_Z + 0.004]} />
-      <mesh visible={false} position={[-0.004, HEAT_Y, FACE_Z + 0.0112]} {...slide}><planeGeometry args={[0.09, 0.024]} /></mesh>
+      <mesh visible={false} userData={FELT} position={[-0.004, HEAT_Y, FACE_Z + 0.0112]} {...slide}><planeGeometry args={[0.09, 0.024]} /></mesh>
     </group>
   )
 }
@@ -325,7 +327,7 @@ function HeaterKnob({ i, G }: { i: number; G: Built }) {
   useFrame((_, dt) => { const g = grip.current; g.rotation.z += ((STOPS[i][heat.stops[i]] * PI) / 180 - g.rotation.z) * (1 - Math.exp(-dt * 18)) })
   return (
     <group position={[(i - 1) * KNOB_X, KNOB_Y, FACE_Z]}>
-      <mesh ref={grip} geometry={G.grip} material={G.gripM} castShadow /><mesh visible={false} geometry={disc(KR)} position={[0, 0, 0.0245]} {...turn} />
+      <mesh ref={grip} geometry={G.grip} material={G.gripM} castShadow /><mesh visible={false} userData={FELT} geometry={disc(KR)} position={[0, 0, 0.0245]} {...turn} />
     </group>
   )
 }

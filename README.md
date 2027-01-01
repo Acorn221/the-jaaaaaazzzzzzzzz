@@ -14,6 +14,13 @@ A model of the first-generation Jazz, inside and out, for finding parts and seei
 - **Rebuild gearbox.** The five-speed manual, part by part, with the order, counts and torques.
 - **Look round.** Under the bonnet, in the cabin, the boot and underneath.
 
+## Moving around
+
+- **Turn:** drag. In the cabin, this looks round from the seat.
+- **Zoom:** scroll or pinch, towards what you point at.
+- **Move sideways:** drag with the right button, or hold Shift, or use two fingers.
+- **Underneath:** pick it under "Look round", or drag down to the floor and then drag again.
+
 ## Before you pick up a spanner
 
 **Don't work on the gearbox, brakes, steering, airbags or electrics from this model alone.** Anything marked "Estimated" was judged from photos or typical practice. Many torques come from Honda's manual for earlier cars, and some part numbers from its list for the US car. Check both for your own car, with its VIN, before you order or tighten anything.
@@ -78,4 +85,4 @@ The workshop manual describes earlier cars (3830 mm long, rear drums). Where it 
 - `src/perf`: the finished build, loading and speed
 - `research`: notes with their sources. Photos and manuals are linked, not copied
 
-This is a private project, not connected with Honda. Honda and Jazz are trademarks of Honda Motor Co.
+This is a hobby project, not connected with Honda. Honda and Jazz are trademarks of Honda Motor Co.

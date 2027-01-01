@@ -6,7 +6,7 @@ import { OutputPass } from 'three/examples/jsm/postprocessing/OutputPass.js'
 import { SMAAPass } from 'three/examples/jsm/postprocessing/SMAAPass.js'
 import { UnrealBloomPass } from 'three/examples/jsm/postprocessing/UnrealBloomPass.js'
 import { useSettled } from '../../perf/stage'
-import { after, lean, meter, pacer, thinned, useQuality } from './quality'
+import { lean, meter, moves, pacer, thinned, useQuality } from './quality'
 import './normals'
 import { ScenePass } from './ScenePass'
 import { detail, GLOW_FROM } from './surface'
@@ -80,9 +80,9 @@ function Pace() {
       const now = t, still = same(was.current, camera.matrixWorld) && same(lens.current, camera.projectionMatrix); was.current.copy(camera.matrixWorld); lens.current.copy(camera.projectionMatrix)
       const moving = held || !still
       if (over) { if (over.drawn(moving)) over = null; measure(now, true); return }
-      const by = measure(now, moving), tier = useQuality.getState().tier; if (!by) return
+      const by = measure(now, moving), { tier, soft } = useQuality.getState(); if (!by) return
       if (by < 0) pace.slow(now)
-      if (after(tier, by) === tier || (by > 0 && !pace.fast(now))) return
+      if (!moves(tier, soft, by) || (by > 0 && !pace.fast(now))) return
       over = cover(el); step(by)
     })
     return () => { off(); over?.remove(); el.removeEventListener('pointerdown', down); for (const k of ['pointerup', 'pointercancel', 'blur']) window.removeEventListener(k, up) }

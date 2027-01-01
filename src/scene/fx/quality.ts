@@ -1,3 +1,4 @@
+import { useMemo } from 'react'
 import { create } from 'zustand'
 
 /** How much the renderer spends. Phone and low are the plain forward render, phone with fewer passes; the others add post-processing. */
@@ -21,8 +22,11 @@ export const next = (t: Tier, by: 1 | -1, small: boolean): Tier => {
   return ORDER[Math.min(most, Math.max(least, ORDER.indexOf(t) + by))]
 }
 
-/** Where a step would lead on this device. */
-export const after = (t: Tier, by: 1 | -1) => next(t, by, phone)
+/** The same with the sharpness: below the lowest tier a phone still has a softer picture to fall back to, and gets its sharpness back first. */
+export const move = (t: Tier, soft: boolean, by: 1 | -1, small: boolean): { tier: Tier; soft: boolean } =>
+  by > 0 && soft ? { tier: t, soft: false } : by < 0 && small && t === 'phone' ? { tier: t, soft: true } : { tier: next(t, by, small), soft }
+/** Whether a step would change anything on this device. */
+export const moves = (t: Tier, soft: boolean, by: 1 | -1) => { const m = move(t, soft, by, phone); return m.tier !== t || m.soft !== soft }
 
 /** Where a device starts; the measured frame rate moves it from there. Browsers that do not tell the memory (in GB, 8 at most) or the threads count as well equipped. */
 export const guess = (d: { phone: boolean; touch: boolean; memory?: number; cores?: number }): Tier =>
@@ -37,18 +41,18 @@ const first = fixed ?? start(device(), found, phone)
 export const thinned = first === 'phone'
 
 /** `forced`: the tier was picked by the person or the address, and the frame rate leaves it alone. */
-export const useQuality = create<{ tier: Tier; forced: boolean; step: (by: 1 | -1) => void; pick: (t: Tier | 'auto') => void }>((set, get) => ({
-  tier: first, forced: !!fixed,
+export const useQuality = create<{ tier: Tier; soft: boolean; forced: boolean; step: (by: 1 | -1) => void; pick: (t: Tier | 'auto') => void }>((set, get) => ({
+  tier: first, soft: false, forced: !!fixed,
   pick: t => {
     try { if (t === 'auto') { localStorage.removeItem(KEY); sessionStorage.removeItem(FOUND) } else localStorage.setItem(KEY, t) } catch { /* then it lasts until the page is closed */ }
     const tier = t === 'auto' ? device() : t
     // the other set of shapes needs a fresh page, unless the address would bring the old tier back
     if ((tier === 'phone') !== thinned && !known(asked)) { try { if (localStorage.getItem(KEY) === (t === 'auto' ? null : t)) return location.reload() } catch { /* stay */ } }
-    set({ tier, forced: t !== 'auto' })
+    set({ tier, soft: false, forced: t !== 'auto' })
   },
   step: by => {
     if (get().forced) return
-    const tier = next(get().tier, by, phone); set({ tier })
+    const { tier, soft } = move(get().tier, get().soft, by, phone); set({ tier, soft })
     try { sessionStorage.setItem(FOUND, tier) } catch { /* then a reload starts from the device again */ }
   },
 }))
@@ -82,5 +86,9 @@ export function pacer(first = 30e3) {
     slow(now: number) { since = -1; if (now - climbed < 60e3) wait = Infinity; climbed = -Infinity },
   }
 }
-export const DPR: Record<Tier, [number, number]> = { phone: [0.75, 1.25], low: [0.75, 1], medium: [1, 1.5], high: [1, 2] }
+/** How sharp the picture is: pixels drawn for each of the page's own, least and most. A phone's screen has about three, so less than two looks
+    grainy there; the plain render can afford it. `soft` is for a phone that turned out too slow for that. */
+export const sharp = (t: Tier, small: boolean, soft: boolean): [number, number] =>
+  small ? (soft ? [0.75, 1.25] : t === 'phone' ? [1, 2] : [1, 2.5]) : { phone: [1, 1.75], low: [1, 1.25], medium: [1, 1.75], high: [1, 2] }[t] as [number, number]
+export const useSharp = () => { const t = useQuality(s => s.tier), soft = useQuality(s => s.soft), [a, b] = sharp(t, phone, soft); return useMemo(() => [a, b] as [number, number], [a, b]) }
 if (typeof window !== 'undefined') (window as any).__quality = useQuality

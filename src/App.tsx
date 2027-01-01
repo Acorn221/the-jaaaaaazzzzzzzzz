@@ -9,7 +9,7 @@ import { Chassis } from './scene/Chassis'
 import { Guard } from './scene/Guard'
 import { World } from './scene/World'
 import { Effects } from './scene/fx/Effects'
-import { DPR, useQuality } from './scene/fx/quality'
+import { useSharp } from './scene/fx/quality'
 import './perf/join'
 import { Perf } from './perf/Perf'
 import type { BuilderName } from './perf/build'
@@ -69,10 +69,10 @@ function Dev() {
 /** The 3D part of the page. The panels are drawn by main.tsx, which is there first. */
 export default function App() {
   useControls(); useSound()
-  const tier = useQuality(s => s.tier), [canvas, setCanvas] = useState<HTMLCanvasElement | null>(null), [back, setBack] = useState(0)
+  const dpr = useSharp(), [canvas, setCanvas] = useState<HTMLCanvasElement | null>(null), [back, setBack] = useState(0)
   return (
     <>
-      <Canvas shadows="percentage" dpr={DPR[tier]} gl={{ toneMapping: THREE.NeutralToneMapping }} camera={{ position: [3.9, 1.5, 2.9], fov: 32, near: 0.03, far: 400 }} onCreated={({ gl }) => { setCanvas(gl.domElement); gl.localClippingEnabled = true; gl.debug.checkShaderErrors = import.meta.env.DEV }} onPointerMissed={() => useUI.getState().set({ selected: null })}>
+      <Canvas shadows="percentage" dpr={dpr} gl={{ toneMapping: THREE.NeutralToneMapping }} camera={{ position: [3.9, 1.5, 2.9], fov: 32, near: 0.03, far: 400 }} onCreated={({ gl }) => { setCanvas(gl.domElement); gl.localClippingEnabled = true; gl.debug.checkShaderErrors = import.meta.env.DEV }} onPointerMissed={() => useUI.getState().set({ selected: null })}>
         <Simulation /><World key={back} /><Car /><CameraRig /><Effects /><Perf /><Dev />
       </Canvas>
       <LostGraphics canvas={canvas} onBack={() => setBack(n => n + 1)} />

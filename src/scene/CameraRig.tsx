@@ -1,8 +1,6 @@
-import { OrbitControls } from '@react-three/drei'
 import { useFrame, useThree } from '@react-three/fiber'
-import { useEffect, useRef } from 'react'
+import { useEffect, useLayoutEffect, useMemo, useRef } from 'react'
 import * as THREE from 'three'
-import type { OrbitControls as Impl } from 'three-stdlib'
 import { vehicle } from '../sim/vehicle'
 import { useUI, type View } from '../store'
 import { useLocal } from '../ui/controls'
@@ -14,6 +12,10 @@ import { FindScene } from './find/FindScene'
 import { rig } from './find/rig'
 import { CAR, back, edgeOf } from './find/fit'
 import { between } from './find/flight'
+import { surface } from './find/pick'
+import './find/quick'
+import { Nav } from './nav'
+import { GROUND_Y } from './chassis/ride'
 
 interface Shot { at: [number, number, number]; look: [number, number, number]; fov: number; fit: boolean }
 const SHOTS: Record<View, Shot> = {
@@ -28,6 +30,8 @@ const SHOTS: Record<View, Shot> = {
 }
 type V3 = [number, number, number]
 const free = () => (window as any).__freecam === true
+/** Sitting in the car and looking ahead, not at one part: a drag then turns the head. */
+const seated = (eye: THREE.Vector3, look: THREE.Vector3) => eye.x > -1.5 && eye.x < 0.75 && Math.abs(eye.z) < 0.68 && eye.y > 0.45 && eye.y < 1.45 && eye.distanceTo(look) < 0.33
 
 /** How much of the window panels cover, in pixels from the left, right, top and bottom. Panels say so with data-pane; "auto" is for one that lies along the bottom of an upright phone and at a side elsewhere. */
 function room(w: number, h: number) {
@@ -42,8 +46,26 @@ function room(w: number, h: number) {
 }
 
 export function CameraRig() {
-  const c = useRef<Impl>(null!), camera = useThree(s => s.camera) as THREE.PerspectiveCamera, size = useThree(s => s.size)
+  const camera = useThree(s => s.camera) as THREE.PerspectiveCamera, size = useThree(s => s.size), get = useThree(s => s.get), set = useThree(s => s.set)
+  const nav = useMemo(() => {
+    const ray = new THREE.Raycaster(), at = new THREE.Vector2()
+    const n: Nav = new Nav(camera, {
+      hit: (x, y) => {
+        const { gl, scene } = get(), r = gl.domElement.getBoundingClientRect(); camera.updateMatrixWorld()
+        ray.layers.mask = get().raycaster.layers.mask; ray.setFromCamera(at.set(((x - r.left) / r.width) * 2 - 1, 1 - ((y - r.top) / r.height) * 2), camera)
+        const h = surface(scene, ray), o = ray.ray.origin, down = ray.ray.direction.y < -1e-4 ? (GROUND_Y - o.y) / ray.ray.direction.y : -1
+        // the floor counts as solid from above, whatever it is drawn with
+        return down > 0 && down < 30 && !(h && h.distance < down) ? ray.ray.at(down, new THREE.Vector3()) : h && h.distance < 30 ? h.point : null
+      },
+      inside: () => seated(camera.position, n.target), ground: GROUND_Y,
+      tap: e => { (get().internal as unknown as { initialClick: [number, number] }).initialClick = [e.offsetX, e.offsetY] }, // parts only take a click that did not move; what counts as moved is decided here
+      start: () => { still.current = false; fly.current = null; rig.touched = true; rig.want = null },
+    }); return n
+  }, [camera, get]) // eslint-disable-line react-hooks/exhaustive-deps
+  const c = useRef(nav); c.current = nav
+  useLayoutEffect(() => { const was = get().controls; set({ controls: nav as unknown as THREE.EventDispatcher }); const off = nav.connect((get().events.connected ?? get().gl.domElement) as HTMLElement); return () => { off(); set({ controls: was }) } }, [nav, get, set])
   const tick = useUI(s => s.viewTick), mode = useUI(s => s.mode)
+  useLayoutEffect(() => { nav.enabled = mode === 'workshop'; nav.settle() }, [nav, mode])
   /** The one movement under way: from a to b, looking from la to lb, with the middle of the picture going from oa to ob, or to the middle of the free space if that is null */
   const fly = useRef<{ t: number; a: V3; la: V3; b: V3; lb: V3; fa: number; fb: number; oa: [number, number]; ob: [number, number] | null } | null>(null)
   /** The picture keeps to the middle of the space the panels leave free only up to the first touch or key, just after the window has changed its width, and as part of a movement. A card that opens or closes must not push it. */
@@ -52,14 +74,14 @@ export function CameraRig() {
 
   /** The camera stands where a view put it, and nobody has moved it since. */
   const still = useRef(false)
-  const start = (b: V3, lb: V3, fb: number, ob: [number, number] | null) => { fly.current = { t: 0, a: camera.position.toArray(), la: c.current.target.toArray(), b, lb, fa: camera.fov, fb, oa: [pane.current.x, pane.current.y], ob } }
+  const start = (b: V3, lb: V3, fb: number, ob: [number, number] | null) => { c.current.settle(); fly.current = { t: 0, a: camera.position.toArray(), la: c.current.target.toArray(), b, lb, fa: camera.fov, fb, oa: [pane.current.x, pane.current.y], ob } }
   const aim = (v: View, now: boolean) => {
     still.current = true
     const s = SHOTS[v], look = new THREE.Vector3(...s.look), at = new THREE.Vector3(...s.at)
     // further back in a narrow window, and where a panel at the side leaves little width
     const [l, r] = room(size.width, size.height)
     if (s.fit) at.sub(look).multiplyScalar(back(size.width, size.height, l + r)).add(look)
-    if (now) { camera.position.copy(at); camera.fov = s.fov; camera.updateProjectionMatrix(); c.current.target.copy(look); c.current.update(); return }
+    if (now) { camera.position.copy(at); camera.fov = s.fov; camera.updateProjectionMatrix(); c.current.settle(); c.current.target.copy(look); c.current.update(); return }
     start(at.toArray(), look.toArray(), s.fov, null)
   }
   useEffect(() => {
@@ -98,12 +120,13 @@ export function CameraRig() {
     if (pane.current.n++ % 12 === 0) rig.measure()
     const [l, r, t, b] = pane.current.o, ease = Math.min(1, dt * 7), p = pane.current, m = mode === 'drive' ? null : fly.current, mx = (r - l) / 2, my = (b - t) / 2
     if (m) {
-      m.t = Math.min(1, m.t + dt / 1.1)
+      m.t = Math.min(1, m.t + Math.min(dt, 1 / 30) / 1.1) // one slow picture must not make the flight leap
       const e = m.t < 0.5 ? 4 * m.t ** 3 : 1 - (-2 * m.t + 2) ** 3 / 2, q = between(m.a, m.la, m.b, m.lb, e), [ox, oy] = m.ob ?? [mx, my]
       camera.position.set(...q.at); c.current.target.set(...q.look); camera.fov = e === 1 ? m.fb : m.fa + (m.fb - m.fa) * e; camera.updateProjectionMatrix(); c.current.update()
       p.x = e === 1 ? ox : m.oa[0] + (ox - m.oa[0]) * e; p.y = e === 1 ? oy : m.oa[1] + (oy - m.oa[1]) * e
       if (m.t === 1) fly.current = null
-    } else if (mode === 'drive' || performance.now() < p.until) {
+    } else if (mode === 'workshop') c.current.step(dt)
+    if (!m && (mode === 'drive' || performance.now() < p.until)) {
       p.x += (mx - p.x) * ease; p.y += (my - p.y) * ease
       if (Math.abs(mx - p.x) < 0.5) p.x = mx; if (Math.abs(my - p.y) < 0.5) p.y = my
     }
@@ -132,11 +155,5 @@ export function CameraRig() {
       k.snap = false
     }
   })
-  return (
-    <>
-    <FindScene /><RebuildScene /><TakeScene /><WiringScene /><WrongScene />
-    <OrbitControls ref={c} makeDefault enabled={mode === 'workshop'} enableDamping dampingFactor={0.12} minDistance={0.12} maxDistance={14} zoomSpeed={0.8}
-      onStart={() => { still.current = false; fly.current = null; rig.touched = true; rig.want = null }} />
-    </>
-  )
+  return <><FindScene /><RebuildScene /><TakeScene /><WiringScene /><WrongScene /></>
 }

@@ -219,7 +219,7 @@ export function Cluster({ panel }: { panel?: THREE.Material; shell?: THREE.Mater
         {[DIALS.tacho, DIALS.speed, DIALS.fuel].map((d, i) => <mesh key={i} ref={m => { if (m) needles.current[i] = m }} geometry={G.needles[i]} material={G.needleM} position={[d[0], d[1] + PIVOT * d[2], 0.003]} rotation={[0, 0, rad([RPM0, MPH[0], FUEL0][i])]} />)}
       </group>
       <mesh geometry={G.lens} material={G.lensM} />
-      <mesh visible={false} position={[KNOB[0], KNOB[1], 0.0105]} {...turn}><circleGeometry args={[0.0125, 20]} /></mesh>
+      <mesh visible={false} userData={{ felt: true }} position={[KNOB[0], KNOB[1], 0.0105]} {...turn}><circleGeometry args={[0.0125, 20]} /></mesh>
     </>
   )
 }

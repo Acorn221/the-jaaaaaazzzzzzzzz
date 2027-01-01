@@ -1,5 +1,5 @@
 import { expect, test } from 'vitest'
-import { guess, lean, meter, next, pacer, start } from './quality'
+import { guess, lean, meter, move, next, pacer, sharp, start } from './quality'
 
 /** Feed fast stretches every 2.4 s from `t`; returns the time of the climb. */
 const climb = (p: ReturnType<typeof pacer>, t: number) => { for (let i = 0; i < 1000; i++, t += 2400) if (p.fast(t)) return t; return Infinity }
@@ -40,4 +40,9 @@ test('weaker devices start lower, and a browser that tells nothing is not held b
   expect(guess({ phone: true, touch: true, memory: 8, cores: 8 })).toBe('phone'); expect(guess(pc)).toBe('high')
   expect(guess({ ...pc, memory: 8, cores: 4 })).toBe('medium'); expect(guess({ ...pc, memory: 4, cores: 8 })).toBe('medium')
   expect(guess({ ...pc, memory: 2, cores: 4 })).toBe('low'); expect(guess({ phone: false, touch: true })).toBe('medium')
+})
+test('a phone that proves fast never gets a less sharp picture, and a slow one has something to fall back to', () => {
+  expect(sharp('low', true, false)[1]).toBeGreaterThanOrEqual(sharp('phone', true, false)[1]); expect(sharp('phone', true, false)[1]).toBeGreaterThanOrEqual(1.75)
+  expect(move('phone', false, -1, true)).toEqual({ tier: 'phone', soft: true }); expect(sharp('phone', true, true)[1]).toBeLessThan(1.5)
+  expect(move('phone', true, 1, true)).toEqual({ tier: 'phone', soft: false }); expect(move('phone', false, 1, true).tier).toBe('low'); expect(move('low', false, -1, false)).toEqual({ tier: 'low', soft: false })
 })
