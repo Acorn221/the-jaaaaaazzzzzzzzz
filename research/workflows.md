@@ -184,7 +184,7 @@ Everything needed sits in the lower half: a bar with Find, Look round and More, 
 | Where | Say |
 |---|---|
 | Anything underneath | "Never go under a car held only by a jack. Use stands on level, hard ground at the points in your handbook." ([HSE](https://www.hse.gov.uk/mvr/mechanical-repair/under-vehicles.htm)) |
-| Lifting points | Do not mark them in 3D until sourced for this car. Today "jacking points" shows a piece of sill steel, which could mislead |
+| Lifting points | Done: marked from Honda's manual and photos, sources in `src/data/jacking.ts` |
 | Airbags, belt tensioners, yellow connectors | "Leave this to a garage. It can fire." No steps. Link the free recall check ([gov.uk](https://www.gov.uk/check-vehicle-recall)); a [2015 UK recall](https://www.businesscar.co.uk/news/2015/honda-to-recall-35,000-vehicles-in-uk-fitted-with-faulty-airbags) listed 2004-2009 Jazz cars |
 | Fuel pump, pipes, injectors | Show the place, no steps. "Fuel under pressure. No flames." |
 | Brakes, steering, suspension | Show the place, no steps. "If you have not done this before, have it done" |

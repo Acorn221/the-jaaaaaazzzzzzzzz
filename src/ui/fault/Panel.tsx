@@ -21,7 +21,7 @@ const Show = ({ children = 'Show me', go }: { children?: ReactNode; go: () => vo
   const before = useUI(u => u.before)
   return <div className="acts"><button type="button" className="btn main" onClick={go}>{children}</button>{before && <button type="button" className="btn" onClick={goBack}>Go back</button>}</div>
 }
-const opens = (id: string): Opening[] => { const p = TARGETS.get(id)!.place; return id === 'headlightBulb' || id === 'frontIndicatorBulb' || p.area === 'bay' ? ['bonnet'] : p.open ?? [] }
+const opens = (id: string): Opening[] => { const p = TARGETS.get(id)!.place; return id === 'headlightBulb' || id === 'frontIndicatorBulb' || id === 'sidelightBulb' || p.area === 'bay' ? ['bonnet'] : p.open ?? [] }
 const doors = (box: BoxId): Opening[] => [box === 'bonnet' ? 'bonnet' : 'FR']
 function How({ src, notes, extra }: { src: string[]; notes: string[]; extra?: string }) {
   const l = [...new Set(src)].map(k => D.sources[k] ?? k)

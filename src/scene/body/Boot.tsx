@@ -15,6 +15,7 @@ import { LAMP } from './frit'
 import { grommet, hingeBody, rib, STRUT, strutZ, TUBE } from './gate'
 import { facing, lerp, loft, merge, normals, rbox, ss, strip, turn, type V3 } from './geom'
 import { AXIS, SWING } from './hinges'
+import { sideOn } from './lamps/side'
 import { MARK } from './marks'
 import { B } from './mats'
 import { NumberPlate } from './Plate'
@@ -65,7 +66,7 @@ export function fittingShapes(p: Pick<Panels, 'tailgate' | 'licence'>) {
 export function BootFittings() {
   const open = useUI(s => s.open.boot), taken = useUI(s => s.explode > 0 || s.body !== 'solid'), phone = useQuality(s => s.tier === 'phone')
   const g = use(built('bootParts')).fittings
-  useFrame(() => { stop.emissiveIntensity = input.brake > 0.02 ? 5 : 0; plateLamp.emissiveIntensity = useUI.getState().lights ? 3 : 0 })
+  useFrame(() => { stop.emissiveIntensity = input.brake > 0.02 ? 5 : 0; plateLamp.emissiveIntensity = sideOn(useUI.getState()) ? 3 : 0 })
   return (
     <>
       <mesh geometry={g.hem} material={pressing} /><mesh geometry={g.seam} material={B.edge} />

@@ -1,7 +1,7 @@
 import { askAll as askFault, problems as FAULTS } from '../fault/problems'
 import { edits, search, words } from '../find/search'
 import { TARGETS } from '../find/targets'
-import { AREA, asProblem, cardOf, hurry, old, placeOf, source, SYMPTOMS, type OldArea } from './ageing'
+import { AREA, asProblem, cardOf, hurry, OLD, old, placeOf, source, SYMPTOMS, type OldArea } from './ageing'
 import { GAS, SHUT, STEER, STOPS } from './also'
 import { LIST } from './problems'
 import type { Likely, Problem } from './types'
@@ -86,9 +86,20 @@ const count = new Map<string, number>(); for (const x of PHRASES) for (const w o
 const weigh = (w: string) => Math.log(1 + PHRASES.length / (1 + (count.get(w) ?? 0)))
 const sum = (l: Iterable<string>) => { let s = 0; for (const w of l) s += weigh(w); return s }
 
-export interface Hit { /** answers, best first */ list: Problem[]; /** Something is wrong, but we have no answer: where to look round, null if the search does not say where */ lost?: OldArea | null }
+export interface Hit { /** answers, best first */ list: Problem[]; /** Something is wrong, but we have no answer: where to look round, null if the search does not say where */ lost?: OldArea | null; /** The question is about age itself: the parts it names, if any, and where */ aged?: Aged }
+export interface Aged { area: OldArea | null; parts: { /** in ageing.json */ id: string; name: string; where: string; /** The card that says it, for what has no card of its own among the small parts */ card: string | null }[] }
+/** "Perished", "old rubber", "cracked hose": words for age alone, or for decay together with something that perishes */
+const AGE = /\b(perish\w*|age?ing|aged|brittle|old cars?|rubber and plastic)\b/, DECAY = /\b(old|cracked|cracking|split|splitting|rotten|hardened|dried|worn|crumbling|degraded)\b/, STUFF = /\b(rubbers?|plastics?|hoses?|pipes?|seals?|bush|bushes|boots?|gaiters?|grommets?|gaskets?|mounts?|mountings?|belts?|clips?|foam|sealant|sealer|tyres?|tires?|blades?)\b/
+const VAGUE = /^(perish\w*|age?ing|aged|brittle|rubbers?|plastics?|old|cracked|cracking|split|splitting|rotten|hardened|dried|worn|crumbling|degraded|parts?|what|which|buy|buying)$/
+const RANK = { stop: 0, soon: 1, later: 2 }, one = (w: string) => { const m = mean(w); return m.length > 3 ? m.replace(/s$/, '') : m }
+function aged(q: string): Aged | undefined {
+  const typed = raw(q), l = [typed, typed.map(spell)].find(w => { const t = w.join(' '); return AGE.test(t) || (DECAY.test(t) && STUFF.test(t)) }); if (!l) return
+  const w = strip(l).filter(x => !VAGUE.test(x)).map(one)
+  const parts = w.length ? OLD.filter(o => { const n = raw(o.name).map(one); return w.every(x => n.includes(x)) }).sort((a, b) => RANK[a.urgency] - RANK[b.urgency]).slice(0, 6) : []
+  return { area: w.length ? whereAbout(strip(l).map(mean)) : null, parts: parts.map(o => ({ id: o.id, name: o.name, where: placeOf(o), card: o.mark ? null : cardOf(o) })) }
+}
 const cache = new Map<string, Hit>()
-export function answers(q: string): Hit { let h = cache.get(q); if (!h) { if (cache.size > 200) cache.clear(); cache.set(q, h = work(q)) } return h }
+export function answers(q: string): Hit { let h = cache.get(q); if (!h) { if (cache.size > 200) cache.clear(); const old = aged(q); h = work(q); if (old) h = { list: h.list, aged: old }; cache.set(q, h) } return h }
 function work(q: string): Hit {
   // "clutch" is the one under the pedal, unless the air conditioning is named
   const pedal = /\bclutch\b/i.test(q) && !/\b(ac|a\/c|air|aircon|compressor|magnetic)\b/i.test(q)

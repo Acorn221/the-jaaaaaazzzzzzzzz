@@ -11,6 +11,7 @@ import { BOWL, lerp, SLOPE, ss, type buildLampMaps, type Pixels } from './maps'
 import { mounts } from './mounts'
 import { Ruby } from './ruby'
 import { flashing } from '../../../sim/blink'
+import { sideOn } from './side'
 
 const D = THREE.DoubleSide
 const std = (p: THREE.MeshStandardMaterialParameters) => new THREE.MeshStandardMaterial({ side: D, ...p })
@@ -34,6 +35,7 @@ const L = {
   edge: std({ color: '#5d6266', metalness: 0.2, roughness: 0.25 }),
   tube: std({ color: '#d5dce2', metalness: 0.85, roughness: 0.36 }),
   bulb: std({ color: '#b4b8ba', metalness: 0.3, roughness: 0.2, emissive: '#fff0cf', emissiveIntensity: 0 }),
+  side5w: std({ color: '#dfe3e6', metalness: 0.2, roughness: 0.12, emissive: '#ffe9bd', emissiveIntensity: 0 }),
   band: std({ color: '#dddcda', metalness: 0.95, roughness: 0.25, envMapIntensity: 1.25 }),
   bowl: std({ color: '#f3f3f1', metalness: 0.6, roughness: 0.2, emissive: '#ffffff', emissiveIntensity: 0, envMapIntensity: 1.2 }),
   lip: std({ color: '#b9b5b0', metalness: 0.5, roughness: 0.3, envMapIntensity: 0.9 }),
@@ -58,6 +60,15 @@ for (const m of [...Object.values(L), ...ruby, ...amber, ...amberFront, ...amber
 
 // from the engine bay these are plain black plastic: only their front is metallised
 for (const m of [mainMirror, L.chamber]) { m.onBeforeCompile = s => { s.fragmentShader = s.fragmentShader.replace('#include <opaque_fragment>', 'if (!gl_FrontFacing) outgoingLight *= 0.02;\n#include <opaque_fragment>') }; m.customProgramCacheKey = () => 'lampFront' }
+
+/** Sidelight: W5W, a glass bulb with no cap, in front of its holder (wiring/bodyShapes.ts), high in the outer chamber. Right lamp, mirrored for the left. From photos of the lamp's back, good to about 3 cm. It lights the chamber round it. */
+const SIDE: [number, number, number] = [1.546, 0.815, 0.622], sideGlow = { value: 0 }
+{ const own = L.chamber.onBeforeCompile
+  L.chamber.onBeforeCompile = (s, r) => {
+    s.uniforms.sideGlow = sideGlow; s.vertexShader = 'varying vec3 inLamp;\n' + s.vertexShader.replace('#include <begin_vertex>', '#include <begin_vertex>\ninLamp = position;')
+    s.fragmentShader = 'uniform float sideGlow; varying vec3 inLamp;\n' + s.fragmentShader.replace('#include <opaque_fragment>', `{ float d = distance( inLamp, vec3( ${SIDE.join(', ')} ) ); outgoingLight += vec3( 1.0, 0.86, 0.62 ) * sideGlow * smoothstep( 0.737, 0.747, inLamp.y ) * ( 0.16 + 1.3 * exp( - d * d * 900.0 ) ); }\n#include <opaque_fragment>`); own.call(L.chamber, s, r)
+  }
+  L.chamber.customProgramCacheKey = () => 'lampChamber' }
 
 const env = new THREE.SphereGeometry(1, 12, 8), SIDES = [-1, 1]
 
@@ -114,15 +125,15 @@ export function Lamps({ xray }: { xray?: THREE.Material }) {
   dress(use(built('lampMaps')))
   const g = use(built('lamps'))
   useFrame(({ clock }) => {
-    const u = useUI.getState(), on = u.lights, t = clock.elapsedTime, brake = input.brake > 0.02, back = vehicle.target < 0
-    L.bulb.emissiveIntensity = on ? 9 : 0; mainMirror.emissiveIntensity = on ? 2.6 : 0
-    ruby.forEach((m, i) => m.glow.value.set(brake ? 3.4 : on ? 1.05 : 0, i && on && u.fog ? 3 : 0)); L.reverse.emissiveIntensity = back ? 7 : 0; L.bowl.emissiveIntensity = back ? 0.7 : 0
+    const u = useUI.getState(), on = u.lights, side = sideOn(u), t = clock.elapsedTime, brake = input.brake > 0.02, back = vehicle.target < 0
+    L.bulb.emissiveIntensity = on ? 9 : 0; mainMirror.emissiveIntensity = on ? 2.6 : 0; L.side5w.emissiveIntensity = side ? 8 : 0; sideGlow.value = side ? 1 : 0
+    ruby.forEach((m, i) => m.glow.value.set(brake ? 3.4 : side ? 1.05 : 0, i && on && u.fog ? 3 : 0)); L.reverse.emissiveIntensity = back ? 7 : 0; L.bowl.emissiveIntensity = back ? 0.7 : 0
     SIDES.forEach((s, i) => {
       const lit = flashing(u, s, t); for (const m of [amber[i], amberFront[i]]) m.emissiveIntensity = lit ? 3 : 0; amberFront[i].visible = lit || !!xray // PHOTO: unlit, the bulb itself does not show, only its colour in the ribs
       for (const m of [amberGlow[i], turnGlow[i]]) { m.emissiveIntensity = lit ? 0.8 : 0; m.color.set(lit ? '#ff9a2a' : '#f1f4f7') }
     })
     // shared materials used by other parts of the car
-    M.bulb.emissiveIntensity = on ? 7 : 0; M.redLens.emissiveIntensity = brake ? 1.9 : on ? 0.55 : 0.05
+    M.bulb.emissiveIntensity = on ? 7 : 0; M.redLens.emissiveIntensity = brake ? 1.9 : side ? 0.55 : 0.05
     M.amber.emissiveIntensity = flashing(u, -1, t) || flashing(u, 1, t) ? 3 : 0
   })
   const m = (a: THREE.Material) => xray ?? a, { H, T, pose } = g
@@ -137,6 +148,7 @@ export function Lamps({ xray }: { xray?: THREE.Material }) {
             <mesh geometry={g.cap} material={m(L.tip)} /><mesh geometry={env} scale={[0.023, 0.0074, 0.0074]} position={[-0.071, 0, 0]} material={L.bulb} /><mesh geometry={g.socket} material={m(L.satin)} /><mesh geometry={g.back} material={m(L.hole)} />
           </group>
           <mesh geometry={g.tubeIn} material={m(L.tube)} />{!xray && <><mesh geometry={g.tubeOut} material={L.clear} renderOrder={2} /><mesh geometry={g.seal} material={L.rubber} /><mesh geometry={g.lip} material={L.edge} /></>}
+          <mesh name="lamp-side" geometry={env} scale={[0.0105, 0.005, 0.005]} position={SIDE} material={m(L.side5w)} />
           <group {...pose.turn}>
             <mesh geometry={g.turn} material={m(turnGlow[i])} /><mesh geometry={g.pod} material={m(L.satin)} />
             <mesh geometry={env} scale={[0.011, 0.0055, 0.0055]} position={[-0.012, 0, 0]} material={amberFront[i]} />

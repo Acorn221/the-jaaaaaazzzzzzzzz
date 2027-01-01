@@ -2,6 +2,7 @@ import { useFrame, type ThreeEvent } from '@react-three/fiber'
 import { use, useRef } from 'react'
 import { built } from '../../../perf/build'
 import * as THREE from 'three'
+import { sideOn } from '../../body/lamps/side'
 import { useUI } from '../../../store'
 import { bevelled, merge, rbox } from '../../chassis/geo'
 import { M } from '../../mats'
@@ -236,7 +237,7 @@ const useParts = () => { const g = use(built('stack')); return (shared ??= { ...
 /** Both centre vents and the hazard switch. Origin at the middle of the group. */
 export function Vents() {
   const G = useParts()
-  useFrame(() => { G.hazM.emissiveIntensity = useUI.getState().lights ? 0.25 : 0.06 })
+  useFrame(() => { G.hazM.emissiveIntensity = sideOn(useUI.getState()) ? 0.25 : 0.06 })
   return (
     <>
       <mesh geometry={G.vents} material={SLAT_FORM} castShadow /><mesh geometry={G.vanes} material={DEEP} /><mesh geometry={G.cheeks} material={PANEL} />
@@ -266,7 +267,7 @@ export function Radio() {
   const G = useParts(), next = useRef(0), knob = useRef<THREE.Mesh>(null!), group = useRef<THREE.Group>(null!), angle = useRef(0)
   const turn = useDrag(9, n => { angle.current -= n * 0.21; turnVolume(n) }, () => { radio.on = !radio.on; next.current = 0 })
   useFrame((_, dt) => {
-    const night = useUI.getState().lights
+    const night = sideOn(useUI.getState())
     G.radioM.emissiveIntensity = night ? 0.55 : 0; G.lcdM.emissiveIntensity = !radio.on ? 0.05 : night ? 0.75 : 0.2
     knob.current.rotation.z += (angle.current - knob.current.rotation.z) * (1 - Math.exp(-dt * 20))
     if ((next.current -= dt) < 0) { next.current = 0.1; runScan(); G.lcd.draw(night && radio.on) }
@@ -290,7 +291,7 @@ export function HeaterPanel() {
   const slide = useDrag(12, n => { heat.fresh = n > 0 }, () => { heat.fresh = !heat.fresh })
   // PHOTO (this car's panel and an American 2007 one): fresh air stops short of the slot's end, at the end of a paler track lying in the middle of the slot. EST: the other stop is taken to be that track's other end; no photo shows the slider there
   useFrame((_, dt) => {
-    G.heatM.emissiveIntensity = useUI.getState().lights ? 0.55 : 0
+    G.heatM.emissiveIntensity = sideOn(useUI.getState()) ? 0.55 : 0
     const p = slider.current.position; p.x += ((heat.fresh ? 0.0155 : -0.023) - p.x) * (1 - Math.exp(-dt * 20))
     const now = +heat.demist + 2 * +heat.ac; if (now === shown.current) return; shown.current = now
     const n = G.dots.attributes.position.count, c = new Float32Array(n * 3)

@@ -6,6 +6,7 @@ import { built } from '../../perf/build'
 import { useUI } from '../../store'
 import { M } from '../mats'
 import { useSills } from './InCar'
+import { Jacking } from './Jacking'
 import { inside, skirtEdge } from './paint'
 import { Part } from '../Part'
 import type { LowerPart } from './lower'
@@ -33,6 +34,7 @@ export function Lower() {
       <Part id={CARD.rearRail as PartId}><mesh geometry={G.seal} material={bare ? inside : M.dark} receiveShadow /></Part>
       <group visible={!bare}><Part id={'frRail' as PartId}><mesh geometry={G.rails} material={M.floor} receiveShadow /><mesh geometry={G.railSeal} material={M.dark} receiveShadow /></Part><Part id={'frSill' as PartId}><mesh visible={!pressed} geometry={G.sills} material={skirtEdge} /></Part><Part id={CARD.housing as PartId}><mesh geometry={G.arches} material={arch} /></Part></group>
       <Part id={'frFloor' as PartId}>{[...G.trim.plugs, ...(phone ? [] : G.trim.sealer)].map(g => <mesh key={g.uuid} geometry={g} material={bare ? inside : sealer} receiveShadow />)}</Part><Part id={CARD.gusset as PartId}><mesh geometry={G.bolts} material={bolts} /></Part>
+      <Jacking />
       <Part id={'frWelds' as PartId}><instancedMesh ref={w} visible={!phone} args={[G.weld, M.floor, G.welds.length / 16]} /></Part>
     </group>
   )

@@ -198,7 +198,7 @@ Route, THIS CAR (M `503DBAD01`, `02`): from the under-dash fuse box out at the r
 |---|---|---|---|
 | Headlamp main bulb | 3-pin H4 bulb. RED or RED/YEL feeds; RED/YEL and RED/BLU are beam wires | M exterior lights | THIS CAR |
 | Side lamp, indicator, level motor | Own plugs, ways not found | M `J32100 DAAD01` | Place THIS CAR |
-| Side repeaters | One in each front wing | M same page | THIS CAR |
+| Side repeaters | One in each front wing on the car before the 2004 facelift; on the 2008 car in the door mirrors (photos, Honda brochure) | M same page | earlier car |
 | Horn | 1P; relay in the under-bonnet box; BLU/RED | M `431FHAT00`, `J24200` | THIS CAR. Drawn left-hand drive, "RHD type is similar" |
 | Washer pumps, front and rear | 2P each, at the bottle in the **right front** corner | M `001KBAT10`, `J54300 DAAD03` | THIS CAR |
 | Front wiper motor | 5P | M `721KBAT20` | THIS CAR |

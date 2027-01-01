@@ -3,6 +3,7 @@ import { use, useRef } from 'react'
 import { built } from '../../../perf/build'
 import * as THREE from 'three'
 import { vehicle } from '../../../sim/vehicle'
+import { sideOn } from '../../body/lamps/side'
 import { useUI } from '../../../store'
 import { bevelled, merge } from '../../chassis/geo'
 import { cluster, useDrag } from './controls'
@@ -186,7 +187,7 @@ export function Cluster({ panel }: { panel?: THREE.Material; shell?: THREE.Mater
     const fuel = Math.max(0, FILL - v.fuelUsed / TANK)
     aim(0, RPM0 + RPM_STEP * Math.min(8, v.rpm / 1000)); aim(1, mphAngle(Math.abs(v.mph) * 1.035)); aim(2, live ? FUEL0 + (FUEL1 - FUEL0) * fuel : FUEL0)
     // back light: bright with the ignition, turned down with the lamps on; the print stays readable when parked
-    const glow = (!live ? 0.45 : u.lights ? 0.6 : 0.85) * cluster.bright
+    const glow = (!live ? 0.45 : sideOn(u) ? 0.6 : 0.85) * cluster.bright
     G.faceM.emissiveIntensity += (glow - G.faceM.emissiveIntensity) * k; G.lcdM.emissiveIntensity = G.faceM.emissiveIntensity * 0.8; G.needleM.emissiveIntensity = G.faceM.emissiveIntensity
     let b = 0
     if (live) {
@@ -195,7 +196,7 @@ export function Cluster({ panel }: { panel?: THREE.Material; shell?: THREE.Mater
       if (v.temp < 55 || v.temp > 110) b |= LAMP.temp
       if (fuel < 0.19) b |= LAMP.fuel
     }
-    if (u.lights) b |= LAMP.side
+    if (sideOn(u)) b |= LAMP.side
     if (live && v.handbrake) b |= LAMP.brake
     if (u.open.FL || u.open.FR || u.open.RL || u.open.RR || u.open.boot) b |= LAMP.door
     if (flashing(u, -1, clock.elapsedTime)) b |= LAMP.left

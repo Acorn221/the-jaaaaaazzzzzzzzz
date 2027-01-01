@@ -9,6 +9,7 @@ import { useBootFloor } from '../../scene/interior/boot/floor'
 import { useFuse } from '../../scene/interior/dash/fuse'
 import { useWanted } from '../rebuild/Entry'
 import { useAir } from '../../scene/hvac/airShow'
+import { useSide } from '../../scene/body/lamps/side'
 import { useGlove, type GloveStep } from '../../scene/interior/dash/glove'
 
 /** Things a part can do when clicked, offered as a button on its card as well. To add one, call addAct from the part's module. */
@@ -98,3 +99,5 @@ addAct('centreMirror', { label: () => (fit.getState().night ? 'Set the mirror fo
 for (const [k, who] of [['visorR', 'driver\'s'], ['visorL', 'passenger\'s']] as const) addAct('sunvisors', { label: () => `Turn the ${who} visor ${fit.getState()[k] ? 'up' : 'down'}`, run: () => fit.getState().visor(k), watch: f => fit.subscribe(f) })
 for (const k of ['right', 'left'] as const) addAct('mapLamp', { label: () => `Switch the ${k} lamp ${lamp.getState()[k] ? 'off' : 'on'}`, run: () => lamp.getState().press(k), watch: f => lamp.subscribe(f) })
 addAct('ceilingLamp', { label: () => ({ door: 'Switch to ON', on: 'Switch to OFF', off: 'Switch to the door position' })[lamp.getState().dome], run: () => lamp.getState().cycle(), watch: f => lamp.subscribe(f) })
+
+addAct('sidelightBulb', { label: () => (useSide.getState().on ? 'Switch the sidelights off' : 'Switch the sidelights on'), run: () => useSide.getState().flip(), watch: f => useSide.subscribe(f), note: () => (useUI.getState().lights ? 'The headlamps are on, and the sidelights with them.' : '') })

@@ -1,10 +1,10 @@
 /** Guesses that matter to somebody using the card: where the part or its bolt is, a route, a size to buy, whether the car has it.
  * Shown beside the place on the card. Every other guess is named only under "How we know". */
 const LIST: Record<string, string> = {
-  'Position estimated': 'thermostat ecu fuseBox hvMatrix hvDrain hvFeet bonnetRelease headlampAdjusters acLow acHigh acSwitch horn canister crankSensor camSensor coolantSensor knockSensor oilSwitch mapSensor pedalSensor o2Rear absFront absRear brakeSwitch gbFiller gbDrain gbSealingScrew gbSetScrew gbShiftCoverBolt gbReverseForkBolt gbLockCamBolt gbRollerBolt gbVssBolt gbBreatherClamp gbBreatherBracketBolt gbHarnessStay gbFluidDamper gbFluidBracket gbHeatCoverBolt gbDowel8 gbDowelEngine bonnetStops doorHinges checkStrap doorBoot striker jambPlugs pillarCover',
+  'Position estimated': 'thermostat ecu fuseBox hvMatrix hvDrain hvFeet bonnetRelease headlampAdjusters sidelightBulb acLow acHigh acSwitch horn canister crankSensor camSensor coolantSensor knockSensor oilSwitch mapSensor pedalSensor o2Rear absFront absRear brakeSwitch gbFiller gbDrain gbSealingScrew gbSetScrew gbShiftCoverBolt gbReverseForkBolt gbLockCamBolt gbRollerBolt gbVssBolt gbBreatherClamp gbBreatherBracketBolt gbHarnessStay gbFluidDamper gbFluidBracket gbHeatCoverBolt gbDowel8 gbDowelEngine bonnetStops doorHinges checkStrap doorBoot striker jambPlugs pillarCover',
   'Number and position estimated': 'gbFluidBolt',
   'Position of one bolt estimated': 'engineMount gbLowerPlateBolt',
-  'Position of the jacking notches estimated': 'frSill',
+  'Exact spot at the front estimated': 'trolleyPoints',
   'Route estimated': 'absFrontLead absRearLead brakePipes hvCables gbBreather bonnetCable',
   'Route of the thin pipe estimated': 'acPipes',
   'Which nut serves which wheel estimated': 'brakePipeNuts',
@@ -13,6 +13,7 @@ const LIST: Record<string, string> = {
   'Route of the cable estimated': 'eps hvSensor o2Front',
   'Colours and some routes estimated': 'loom',
   'Routes and size estimated': 'hvHoses',
+  'Which plug is for which bulb estimated': 'rearLoom',
   'Layout estimated': 'fuseBoxCabin',
   'Number of screws estimated': 'hvMatrixCover',
   'Width and offset estimated': 'wheel',

@@ -1,7 +1,7 @@
 import { Component, lazy, Suspense, useEffect, useState, type ReactNode } from 'react'
 import { useUI } from '../../store'
 import type { Hit } from './match'
-import { closeWrong, useWrong } from './state'
+import { closeWrong, useAgeing, useWrong } from './state'
 
 /* The only part of "Something's wrong" that is loaded with the page. Answers, pages and lights are fetched when the search or a card is opened. */
 class Fence extends Component<{ children: ReactNode }, { broken: boolean }> {
@@ -23,8 +23,8 @@ const Groups0 = lazy(() => import('./Rows').then(m => ({ default: m.Groups }))),
 const Small = lazy(() => import('./Small').then(m => ({ default: m.Small }))), Page = lazy(() => import('./Panel').then(m => ({ default: m.Page }))), Glow = lazy(() => import('../../scene/wrong/Glow').then(m => ({ default: m.Glow })))
 const wrap = (x: ReactNode, wait: ReactNode = null) => <Fence><Suspense fallback={wait}>{x}</Suspense></Fence>
 export const Groups = ({ pick }: { pick: (id: string) => void }) => wrap(<Groups0 pick={pick} />, <p role="status">Loading.</p>)
-/** "Ages: …" on the card of a part that does */
-export const Ages = ({ id }: { id: string }) => wrap(<Age0 id={id} />)
+/** What ages, on the card of a part that does: only if switched on, or if this card was opened from an age list or search */
+export const Ages = ({ id }: { id: string }) => (useAgeing(s => s.on || s.asked === id) ? wrap(<Age0 id={id} />) : null)
 /** The page stays as it was behind the card of a part that was tapped. */
 export function WrongPage() {
   const open = useWrong(s => s.open), small = useWrong(s => s.small), card = useUI(u => !!u.selected), wait = <p className="panel part" role="status">Loading.</p>

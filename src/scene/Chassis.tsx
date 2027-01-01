@@ -23,6 +23,7 @@ import { Bay } from './bay/Bay'
 import { M } from './mats'
 import { Part } from './Part'
 import { BodyElectrics } from './wiring/BodyElectrics'
+import { RearWires } from './wiring/view/RearWires'
 import { PedalSensor } from './engine/bolton'
 
 /** Dimensions in metres. [S] sourced, [E] estimated. */
@@ -119,7 +120,7 @@ function Under() {
       )))}
       {SIDES.map(s => <Part key={'splash' + s} id="innerFender"><group scale={[1, 1, s]}><mesh geometry={G.splash} material={lining} position={[0, 0, SPLASH_Z]} /><mesh geometry={G.railCover} material={lining} /><mesh geometry={G.archLiner} material={lining} /></group></Part>)}
       <Bay /><MissingBay /><SubframeWeight />
-      <BodyElectrics />
+      <BodyElectrics /><RearWires />
       <PedalSensor />
     </Sprung>
   )

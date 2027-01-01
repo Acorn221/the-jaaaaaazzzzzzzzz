@@ -8,6 +8,7 @@ import { lean, useQuality } from '../../fx/quality'
 import { M } from '../../mats'
 import { lensMaps } from './pattern'
 import { flashing } from '../../../sim/blink'
+import { MirrorWires } from '../../wiring/view/DoorWires'
 import { keeper } from '../../../perf/kept'
 
 const keep = keeper()
@@ -43,7 +44,7 @@ export function Mirror({ s }: { s: number }) {
     <group name="mirror" scale={[1, 1, s]}>
       <mesh geometry={g.paint} material={M.paint} castShadow receiveShadow />
       <mesh geometry={g.black} material={M.dark} />
-      <mesh geometry={g.lens} material={lens} />
+      <mesh geometry={g.lens} material={lens} /><MirrorWires />
       <group position={g.glassAt} rotation={[0, -Math.PI / 2 - g.yaw, 0]}>
         <mesh ref={still} geometry={g.glass} material={silver} />
         {live && <primitive object={live} />}

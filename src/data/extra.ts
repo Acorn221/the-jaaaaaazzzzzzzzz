@@ -265,7 +265,7 @@ Rear disc, thinnest allowed | 8 mm (new: 9 mm) | | brakeR | Bosch, Brembo, SKF, 
 Spark plug gap | 1.1 mm | 8 plugs, all the same | plugIn,plugEx | Denso K20PR-U11, 1.4 iDSI
 @Bulbs
 Headlamps | H4, 60/55 W | 2 on the car | headlightBulb | Honda UK list
-Side lamps | W5W, 5 W | 2 on the car | headlamps | Honda UK list
+Side lamps | W5W, 5 W | 2 on the car | sidelightBulb | Honda UK list
 Front indicators | WY21W, 21 W amber | 2 on the car. Fit the same colour as the old bulb | frontIndicatorBulb | 21 W: Honda UK list; amber wedge: Abakus lamp | e
 Tail and brake lamps | W21/5W | 2 on the car | tailLamps | Honda UK list
 Rear indicators, reversing and fog lamp | W21W, 21 W | Fit the same colour as the old bulb | tailLamps | Honda UK list, which does not say which lamp | e

@@ -41,13 +41,13 @@ export function showMe(id: string, go = false) {
 export function takeThere(id: string) {
   const t = TARGETS.get(id); if (!t) return
   rig.want = null; if (useUI.getState().mode === 'drive') setMode('workshop')
-  const u = useUI.getState(), { body, casing, explode, open, view } = u
+  const u = useUI.getState(), { body, casing, explode, open, view, slice } = u
   const need = doorsOf(t)
   // going on to another part without having looked round in between, "Go back" still leads to the view one had oneself
-  const before = u.before && !rig.touched ? u.before : { cam: rig.snapshot(), off: rig.offset(), ui: { body, casing, explode, open, view } }
+  const before = u.before && !rig.touched ? u.before : { cam: rig.snapshot(), off: rig.offset(), ui: { body, casing, explode, open, view, slice } }
   useFound.setState({ pinned: null, hover: null, blockers: [], there: t.id, asked: t.id })
   u.set({
-    body: t.place.area === 'steel' ? 'frame' : 'solid', casing: 'solid', explode: 0, open: { ...shut, ...Object.fromEntries(need.map(o => [o, true])) },
+    body: t.place.area === 'steel' ? 'frame' : 'solid', casing: 'solid', explode: 0, slice: null, open: { ...shut, ...Object.fromEntries(need.map(o => [o, true])) },
     selected: t.part, focus: focusOf(t), solo: 'auto', specs: false, hidden: u.hidden.filter(h => h !== t.part && h !== t.id), shot: u.shot + 1, before,
   })
 }

@@ -6,13 +6,13 @@
  */
 import * as THREE from 'three'
 import { tailX } from '../../geo/body'
-import type { V3 } from '../../geo/mech'
+import { cyl, type V3 } from '../../geo/mech'
 import { steel, TUBE } from '../body/gate'
 import { MARK } from '../body/marks'
 import { rest } from '../chassis/geo'
 import { COVER, coverTop } from '../chassis/pumpCover'
 import { TANK } from '../chassis/tank'
-import { note, pack, plug, stand, taped, tint, wire } from './kit'
+import { note, pack, plug, socket, stand, taped, tint, wire } from './kit'
 type G = THREE.BufferGeometry
 const DARK = '#26282b', PALE = '#d9d8cf'
 /** A plug with its wires from a point on the run. `dir`: from the part it is pushed into, back along the wires. */
@@ -40,8 +40,11 @@ export function buildRearWires() {
   for (const k of [1, -1] as const) {
     const name = 'rear lamp ' + (k > 0 ? 'right' : 'left'), root: V3 = [-1636, 694, k * 645]
     // EST: one plug behind each bulb: brake and tail, indicator, reversing or fog, and the lower red field. Their wires' colours are known for two circuits only
-    for (const [y, z, x, codes] of [[975, 640, -1684, ['RED/BLK', 'NEUTRAL', 'BLK']], [886, 672, -1649, ['NEUTRAL', 'BLK']], [886, 610, -1682, ['GRN/BLK', 'BLK']], [800, 606, -1708, ['NEUTRAL', 'BLK']]] as const)
-      end(s, name, root, y > 850 ? [[-1622, 740, k * 652], [Math.max(x + 34, -1632), y - 45, k * (z + 660) / 2]] : [[-1630, 740, k * 630]], [x + 9, y, k * z], [1, 0, 0], [0, 1, 0], [...codes], DARK, 0.7)
+    // `gap`: from the plug's face to the lamp's housing (body/lamps/geo.ts), which its holder reaches into. Holders EST
+    for (const [y, z, x, gap, codes] of [[975, 640, -1684, 16.4, ['RED/BLK', 'NEUTRAL', 'BLK']], [886, 672, -1649, 16.2, ['NEUTRAL', 'BLK']], [886, 610, -1682, 9.3, ['GRN/BLK', 'BLK']], [800, 606, -1708, 10.8, ['NEUTRAL', 'BLK']]] as const) {
+      const at: V3 = [x + 9, y, k * z], M = stand(at, [1, 0, 0], [0, 1, 0]); for (const g of socket(codes.length, DARK)[0]) s.push(g.scale(0.7, 0.7, 0.7).applyMatrix4(M)); s.push(tint(cyl(13, Math.max(5, gap - 7), 'y', [0, 2 - gap + Math.max(5, gap - 7) / 2 - 4, 0], 13, 10), DARK).applyMatrix4(M))
+      end(s, name, root, y > 850 ? [[-1622, 740, k * 652], [Math.max(x + 34, -1632), y - 45, k * (z + 660) / 2]] : [[-1630, 740, k * 630]], at, [1, 0, 0], [0, 1, 0], [...codes], DARK, 0.7)
+    }
     // harness half for the rear wheel sensor's lead, on the floor under the boot trim's front edge. Place: photos of the real lead (57470- and 57475-SAA-003) have the plug some 6 cm above the floor grommet (chassis/corner/sensors.ts). Way there EST
     end(s, 'wheel sensor ' + (k > 0 ? 'right' : 'left'), [-765, 410, k * 660], [[-800, 429.5, k * 654], [-830, 438, k * 648], [-862, 446, k * 634], [-895, 450, k * 610]], [-948, 446.5, k * 597], [1, 0, 0], [0, 1, 0], N(2), PALE, 0.8)
   }

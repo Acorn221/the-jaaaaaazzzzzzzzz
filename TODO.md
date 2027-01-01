@@ -73,7 +73,7 @@ Good light, straight on, with a ruler in the picture where a size matters. Cover
 | P10 | ABS unit: label, plug, and the red part at its outer front corner | Part number; the red part is not identified |
 | P11 | Front with the bumper off: from ahead and both corners | Crash beam's lower edge and colour |
 | P12 | From underneath, on a proper lift or stands only: rear axle at the body, fuel tank, pipes ahead of it | Hidden contacts and pipe routes |
-| P13 | Lifting points along both sills, and the handbook page about them | Not marked in the model, because a wrong one is dangerous |
+| P13 | The four jacking points on the sills with a ruler (distance from the wheel arch), and the middle of the front subframe from below | Marked from photos to about 2 cm (src/data/jacking.ts); the exact trolley spot at the front is estimated |
 | P14 | Wiring by the driver's feet, along the sills and under the dash | Wiring behind the dash |
 | P15 | Tailgate latch with a ruler; inner door handle bowl without its cover; brake fluid tank with its round label | Three small open points |
 

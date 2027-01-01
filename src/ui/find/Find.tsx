@@ -8,7 +8,7 @@ import { showWiring } from '../wiring/state'
 import { aboutService, aboutWiring, advice, missing, search } from './search'
 import { BY_AREA, TARGETS, whereIs, type Target } from './targets'
 import { Groups, useProblems } from '../wrong/Entry'
-import { openWrong } from '../wrong/state'
+import { askAgeing, openSmall, openWrong } from '../wrong/state'
 
 const FOCUS = 'find-part'
 const LOOK = { bay: 'under the bonnet', under: 'underneath and at the wheels', doors: 'doors, boot and seals', cabin: 'cabin' }
@@ -28,7 +28,7 @@ export function Find() {
   const hits = useMemo(() => (num ? [...(found?.keys() ?? [])].flatMap(id => TARGETS.get(id) ?? []).slice(0, 40) : search(q)), [q, num, found]), gone = useMemo(() => missing(q), [q]), says = useMemo(() => advice(q), [q])
   // grouped by area, areas in the order of their best result
   const groups = useMemo(() => { const g = new Map<Area, Target[]>(); for (const t of hits) g.set(t.place.area, [...(g.get(t.place.area) ?? []), t]); return [...g] }, [hits]), flat = useMemo(() => groups.flatMap(g => g[1]), [groups])
-  const why = useProblems(q, open && !num), ills = why?.list ?? [], more = ills.length
+  const why = useProblems(q, open && !num), ills = why?.list ?? [], aged = why?.aged, more = ills.length + (aged ? aged.parts.length + 1 : 0)
   useEffect(() => { ask = (s, w) => { setQ(s); setWrong(w); setOpen(true); if (w) field.current?.focus() }; return () => { ask = () => {} } }, [])
   useEffect(() => { setAt(0); setSvc(/pressure|\bpsi\b/i.test(q) && /tyre|tire|psi/i.test(q)) }, [q])
   useEffect(() => { if (picked) setOpen(false) }, [picked])
@@ -41,11 +41,14 @@ export function Find() {
   if (drive) return null
   const go = (t: Target) => { setOpen(false); setQ(''); field.current?.blur(); showMe(t.id) }
   const answer = (id: string, a: string | null = null) => { setOpen(false); setWrong(false); field.current?.blur(); openWrong(id, q, a); setQ('') }
+  /** A part of the age list, or behind the last one the list itself */
+  const age = (i: number) => { const a = aged?.parts[i]; if (!a) return answer('old', aged?.area ?? null); if (a.card) { const t = TARGETS.get(a.card)!; askAgeing(t.id); go(t) } else { setOpen(false); setQ(''); field.current?.blur(); openSmall(a.id) } }
   const key = (e: KeyboardEvent) => {
     if (e.key === 'Escape') { if (q) setQ(''); else { setOpen(false); field.current?.blur() } e.stopPropagation() }
     else if (e.key === 'ArrowDown' && flat.length + more) { setAt(Math.min(flat.length + more - 1, at + 1)); e.preventDefault() }
     else if (e.key === 'ArrowUp' && flat.length + more) { setAt(Math.max(0, at - 1)); e.preventDefault() }
     else if (e.key === 'Enter' && ills[at]) { answer(ills[at].id); e.preventDefault() }
+    else if (e.key === 'Enter' && aged && at < more) { age(at - ills.length); e.preventDefault() }
     else if (e.key === 'Enter' && flat[at - more]) { go(flat[at - more]); e.preventDefault() }
   }
   const row = (t: Target, i?: number) => (
@@ -66,6 +69,7 @@ export function Find() {
           {asked ? <>
             <p className="sr" role="status">{flat.length + more} results</p>
             {ills.length > 0 && <div role="listbox" aria-label="Answers"><h3>What it could be</h3>{ills.map((p, i) => <button key={p.id} type="button" id={`${list}-${i}`} role="option" aria-selected={i === at} tabIndex={-1} className="hit" onClick={() => answer(p.id)}>{p.stop && <span className="halt">{p.stop}</span>}<b>{p.title}</b><span>{p.parts.length ? `Look at: ${p.parts.slice(0, 3).map(x => x.name ?? TARGETS.get(x.id ?? '')?.name).join(', ')}` : p.answer}</span></button>)}</div>}
+            {aged && <div role="listbox" aria-label="What ages"><h3>What ages</h3>{[...aged.parts, { id: '', name: 'Old rubber and plastic', where: 'The whole list, to check over an old car or one you want to buy' }].map((a, i) => <button key={a.id} type="button" id={`${list}-${ills.length + i}`} role="option" aria-selected={ills.length + i === at} tabIndex={-1} className="hit" onClick={() => age(i)}><b>{a.name}</b><span>{a.where}</span></button>)}</div>}
             {why?.lost !== undefined && <div className="gone"><p>We have no answer for that yet.{!why.lost && ' Say where it is, such as “front wheel” or “boot”.'}</p><button type="button" className="btn wide" onClick={() => answer('old', why.lost)}>{why.lost ? `Look over what ages: ${LOOK[why.lost]}` : 'Look over what ages on this car'}</button></div>}
             {!ills.length && says.map(s => <p key={s} className="says">{s}</p>)}
             {aboutWiring(q) && <button type="button" className="btn wide" onClick={() => { setOpen(false); setQ(''); field.current?.blur(); showWiring(true) }}>Show wiring</button>}

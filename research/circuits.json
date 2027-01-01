@@ -37,7 +37,9 @@
   "U": "Honda parts drawing of the whole car's wiring, American Fit (wire_harness, SLN4B0700A).",
   "O-pin": "One owner's partial list of the Bosch computer's pins: https://clubjazz.org/forum/index.php?topic=8695.0",
   "T": "Honda rodent tape 4019-2317: https://static.nhtsa.gov/odi/tsbs/2022/MC-10220351-0001.pdf (another model) and https://www.vehicleservicepros.com/tsbs/article/53091142/rodent-hot-sauce-2017-07-17",
-  "MOD": "The model's own notes in cards.ts; an estimate."
+  "MOD": "The model's own notes in cards.ts; an estimate.",
+  "M-lamp": "Same manual, Headlight Replacement (SAA2E00J32133100000KBAD02): the four plugs at each headlamp.",
+  "PH-lamp": "Sellers' photos of the lamp of this shape (Stanley P4944): round holders with 2-pin sockets for the indicator and the side lamp."
  },
  "rules": [
   "Fit the rating printed on your fuse cover. Never a bigger one.",
@@ -850,12 +852,14 @@
    ],
    "route": {
     "runs": [
+     "sidelight left",
      "front run bay"
     ],
     "words": "From the box under the bonnet forward to the right headlamp, then along the front panel to the left headlamp.",
     "level": "likely",
     "src": [
-     "M-bay"
+     "M-bay",
+     "M-lamp"
     ]
    },
    "causes": [
@@ -996,12 +1000,14 @@
    ],
    "route": {
     "runs": [
+     "sidelight right",
      "front run bay"
     ],
     "words": "From the box under the bonnet forward along the inner wing to the right headlamp.",
     "level": "likely",
     "src": [
-     "M-bay"
+     "M-bay",
+     "M-lamp"
     ]
    },
    "causes": [
@@ -1781,14 +1787,19 @@
    "route": {
     "runs": [
      "front run bay",
-     "rear lamp left"
+     "front indicator left",
+     "rear lamp left",
+     "x-door-passenger",
+     "door mirror left",
+     "door repeater left"
     ],
-    "words": "Front: with the headlamp wiring. Rear: along the driver's sill to the back. One small lamp in the front wing.",
+    "words": "Front: with the headlamp wiring. Rear: along the driver's sill to the back. Side repeater: through the front door to its mirror.",
     "level": "likely",
     "src": [
      "M-bay",
      "M-floor",
-     "M-parts"
+     "M-parts",
+     "M-lamp"
     ]
    },
    "causes": [
@@ -2010,14 +2021,19 @@
    "route": {
     "runs": [
      "front run bay",
-     "rear lamp right"
+     "front indicator right",
+     "rear lamp right",
+     "x-door-driver",
+     "door mirror right",
+     "door repeater right"
     ],
-    "words": "Front: with the headlamp wiring. Rear: along the driver's sill to the back. One small lamp in the front wing.",
+    "words": "Front: with the headlamp wiring. Rear: along the driver's sill to the back. Side repeater: through the front door to its mirror.",
     "level": "likely",
     "src": [
      "M-bay",
      "M-floor",
-     "M-parts"
+     "M-parts",
+     "M-lamp"
     ]
    },
    "causes": [
@@ -14324,6 +14340,182 @@
    "moreWires": false,
    "wiresFrom": "Honda diagram for the 2002-2005 car"
   },
+  "front indicator right": {
+   "name": "Right front indicator plug",
+   "area": "engine bay front",
+   "passes": [
+    "indicator-right"
+   ],
+   "cut": [
+    "The right front indicator."
+   ],
+   "wires": [],
+   "wireSize": "1.25 mm2 (American list)",
+   "plugs": [
+    "2-pin plug on the headlamp"
+   ],
+   "harness": "32200-SAA-E14",
+   "harness_level": "likely",
+   "repairPlug": {
+    "v": "Plug 04321-S5A-305, wires with pins 04320-S5A-A00",
+    "plug": "04321-S5A-305",
+    "pigtail": "04320-S5A-A00",
+    "wireSize": "1.25 mm2",
+    "level": "likely",
+    "src": [
+     "U-con"
+    ],
+    "note": "Honda's list for the American Fit 2007-2008, front turn light. Sold in packs. Compare the plug before you order.",
+    "tag": "Estimated: compare with your old plug",
+    "estimated": true
+   },
+   "drawn": true,
+   "level": "likely",
+   "src": [
+    "M-lamp",
+    "PH-lamp",
+    "M-parts"
+   ],
+   "homeRepair": true,
+   "moreWires": true
+  },
+  "front indicator left": {
+   "name": "Left front indicator plug",
+   "area": "engine bay front",
+   "passes": [
+    "indicator-left"
+   ],
+   "cut": [
+    "The left front indicator."
+   ],
+   "wires": [],
+   "wireSize": "1.25 mm2 (American list)",
+   "plugs": [
+    "2-pin plug on the headlamp"
+   ],
+   "harness": "32200-SAA-E14",
+   "harness_level": "likely",
+   "repairPlug": {
+    "v": "Plug 04321-S5A-305, wires with pins 04320-S5A-A00",
+    "plug": "04321-S5A-305",
+    "pigtail": "04320-S5A-A00",
+    "wireSize": "1.25 mm2",
+    "level": "likely",
+    "src": [
+     "U-con"
+    ],
+    "note": "Honda's list for the American Fit 2007-2008, front turn light. Sold in packs. Compare the plug before you order.",
+    "tag": "Estimated: compare with your old plug",
+    "estimated": true
+   },
+   "drawn": true,
+   "level": "likely",
+   "src": [
+    "M-lamp",
+    "PH-lamp",
+    "M-parts"
+   ],
+   "homeRepair": true,
+   "moreWires": true
+  },
+  "sidelight right": {
+   "name": "Right sidelight plug",
+   "area": "engine bay front",
+   "passes": [
+    "side-front-right"
+   ],
+   "cut": [
+    "The right front side lamp."
+   ],
+   "wires": [
+    {
+     "colour": "RED/BLK",
+     "job": "supply"
+    },
+    {
+     "colour": "BLK",
+     "job": "earth"
+    }
+   ],
+   "wireSize": "0.5 mm2 (American list)",
+   "plugs": [
+    "2-pin plug on the headlamp"
+   ],
+   "harness": "32200-SAA-E14",
+   "harness_level": "likely",
+   "repairPlug": {
+    "v": "Plug 04321-SM4-309, wires with pins 04320-SP0-S00",
+    "plug": "04321-SM4-309",
+    "pigtail": "04320-SP0-S00",
+    "wireSize": "0.5 mm2",
+    "level": "likely",
+    "src": [
+     "U-con"
+    ],
+    "note": "Honda's list for the American Fit 2007-2008, front position light. Sold in packs. Compare the plug before you order.",
+    "tag": "Estimated: compare with your old plug",
+    "estimated": true
+   },
+   "drawn": true,
+   "level": "likely",
+   "src": [
+    "M-lamp",
+    "PH-lamp",
+    "M-ext"
+   ],
+   "homeRepair": true,
+   "moreWires": false,
+   "wiresFrom": "Honda diagram for the 2002-2005 car"
+  },
+  "sidelight left": {
+   "name": "Left sidelight plug",
+   "area": "engine bay front",
+   "passes": [
+    "side-front-left"
+   ],
+   "cut": [
+    "The left front side lamp."
+   ],
+   "wires": [
+    {
+     "colour": "RED/BLK",
+     "job": "supply"
+    },
+    {
+     "colour": "BLK",
+     "job": "earth"
+    }
+   ],
+   "wireSize": "0.5 mm2 (American list)",
+   "plugs": [
+    "2-pin plug on the headlamp"
+   ],
+   "harness": "32200-SAA-E14",
+   "harness_level": "likely",
+   "repairPlug": {
+    "v": "Plug 04321-SM4-309, wires with pins 04320-SP0-S00",
+    "plug": "04321-SM4-309",
+    "pigtail": "04320-SP0-S00",
+    "wireSize": "0.5 mm2",
+    "level": "likely",
+    "src": [
+     "U-con"
+    ],
+    "note": "Honda's list for the American Fit 2007-2008, front position light. Sold in packs. Compare the plug before you order.",
+    "tag": "Estimated: compare with your old plug",
+    "estimated": true
+   },
+   "drawn": true,
+   "level": "likely",
+   "src": [
+    "M-lamp",
+    "PH-lamp",
+    "M-ext"
+   ],
+   "homeRepair": true,
+   "moreWires": false,
+   "wiresFrom": "Honda diagram for the 2002-2005 car"
+  },
   "condenser fan": {
    "name": "Air conditioning fan",
    "area": "engine bay front",
@@ -15937,7 +16129,8 @@
     "window-rear-right",
     "locking",
     "mirrors",
-    "mirror-heaters"
+    "mirror-heaters",
+    "indicator-right"
    ],
    "cut": [
     "Driver's window.",
@@ -15979,7 +16172,8 @@
     "window-passenger",
     "locking",
     "mirrors",
-    "mirror-heaters"
+    "mirror-heaters",
+    "indicator-left"
    ],
    "cut": [
     "Window, lock and mirror of this door."
@@ -16319,92 +16513,6 @@
    ],
    "homeRepair": true,
    "moreWires": true,
-   "wiresFrom": "Honda diagram for the 2002-2005 car"
-  },
-  "x-front-indicator": {
-   "name": "Front indicator plugs",
-   "area": "engine bay front",
-   "passes": [
-    "indicator-left",
-    "indicator-right"
-   ],
-   "cut": [
-    "One front indicator."
-   ],
-   "wires": [],
-   "wireSize": "1.25 mm2 (American list)",
-   "plugs": [
-    "Plug on the headlamp"
-   ],
-   "harness": "32200-SAA-E14",
-   "harness_level": "likely",
-   "repairPlug": {
-    "v": "Plug 04321-S5A-305, wires with pins 04320-S5A-A00",
-    "plug": "04321-S5A-305",
-    "pigtail": "04320-S5A-A00",
-    "wireSize": "1.25 mm2",
-    "level": "likely",
-    "src": [
-     "U-con"
-    ],
-    "note": "Honda's list for the American Fit 2007-2008, front turn light. Sold in packs. Compare the plug before you order.",
-    "tag": "Estimated: compare with your old plug",
-    "estimated": true
-   },
-   "drawn": false,
-   "level": "likely",
-   "src": [
-    "M-parts"
-   ],
-   "homeRepair": true,
-   "moreWires": true
-  },
-  "x-front-side": {
-   "name": "Front side lamp plugs",
-   "area": "engine bay front",
-   "passes": [
-    "side-front-left",
-    "side-front-right"
-   ],
-   "cut": [
-    "One front side lamp."
-   ],
-   "wires": [
-    {
-     "colour": "RED/BLK",
-     "job": "supply"
-    },
-    {
-     "colour": "BLK",
-     "job": "earth"
-    }
-   ],
-   "wireSize": "0.5 mm2 (American list)",
-   "plugs": [
-    "2-pin plug on the headlamp"
-   ],
-   "harness": "32200-SAA-E14",
-   "harness_level": "likely",
-   "repairPlug": {
-    "v": "Plug 04321-SM4-309, wires with pins 04320-SP0-S00",
-    "plug": "04321-SM4-309",
-    "pigtail": "04320-SP0-S00",
-    "wireSize": "0.5 mm2",
-    "level": "likely",
-    "src": [
-     "U-con"
-    ],
-    "note": "Honda's list for the American Fit 2007-2008, front position light. Sold in packs. Compare the plug before you order.",
-    "tag": "Estimated: compare with your old plug",
-    "estimated": true
-   },
-   "drawn": false,
-   "level": "likely",
-   "src": [
-    "M-ext"
-   ],
-   "homeRepair": true,
-   "moreWires": false,
    "wiresFrom": "Honda diagram for the 2002-2005 car"
   },
   "x-steering-cord": {

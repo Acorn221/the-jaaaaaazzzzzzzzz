@@ -788,8 +788,8 @@ Swap test: only the five under the bonnet. Honda's list shows one kind for that 
 | x-wing-right (not drawn) | Both headlamps. Front side lamps and indicators. Cooling fans. Horn and washers. Perhaps ABS. Perhaps a front crash sensor. | - | - | 32200-SAA-E14 | none found | Leave wires in a yellow sleeve, and those of the ABS, alone. | likely |
 | x-horn (not drawn) | Horn. | BLU/RED supply | 1-pin plug on the horn | 32200-SAA-E14 | Plug 04321-S87-305, wires with pins 04320-SP0-U10, 1.25 mm2 | - | likely |
 | x-washers (not drawn) | Front or rear washer. | GRN/BLK supply | 2-pin plug on each pump | 32200-SAA-E14 | Front pump plug 04321-SM4-405, rear pump plug 04321-SM4-309; wires with pins 04320-SP0-U00, 2.0 mm2 | - | likely |
-| x-front-indicator (not drawn) | One front indicator. | - | Plug on the headlamp | 32200-SAA-E14 | Plug 04321-S5A-305, wires with pins 04320-S5A-A00, 1.25 mm2 | - | likely |
-| x-front-side (not drawn) | One front side lamp. | RED/BLK supply; BLK earth | 2-pin plug on the headlamp | 32200-SAA-E14 | Plug 04321-SM4-309, wires with pins 04320-SP0-S00, 0.5 mm2 | - | likely |
+| front indicator right, front indicator left | The front indicator of that side. | - | 2-pin plug on the headlamp | 32200-SAA-E14 | Plug 04321-S5A-305, wires with pins 04320-S5A-A00, 1.25 mm2 | - | likely |
+| sidelight right, sidelight left | The front side lamp of that side. | RED/BLK supply; BLK earth | 2-pin plug on the headlamp | 32200-SAA-E14 | Plug 04321-SM4-309, wires with pins 04320-SP0-S00, 0.5 mm2 | - | likely |
 | x-front-crash (not drawn); not at home: airbag | A front crash sensor. The airbag light comes on. | - | 2-pin plug on each sensor | 32118-SAA-E21 | none found | - | likely |
 
 ### Engine

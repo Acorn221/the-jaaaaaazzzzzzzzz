@@ -9,7 +9,8 @@ A model of the first-generation Jazz, inside and out, for finding parts and seei
 ## What you can do with it
 
 - **Find a part.** Type what you call it, or tap it on the car. Its card says where it is, how to reach it, what holds it on, and the part number and torque where a source was found.
-- **Something's wrong.** Pick what has stopped working, and it shows the fuse, relay, plug and wiring to check. It also covers the rubber and plastic that fails with age.
+- **Something's wrong.** Pick what has stopped working, and it shows the fuse, relay, plug and wiring to check. Leaks, noises and smells are there too.
+- **Old rubber and plastic.** More > "Show old rubber and plastic" opens a list for checking over an old car, and part cards then say what ages. Off unless you switch it on.
 - **Take a part off.** Step by step, off and back on: battery, lights, door trim, coils, wiper motor and more.
 - **Rebuild gearbox.** The five-speed manual, part by part, with the order, counts and torques.
 - **Look round.** Under the bonnet, in the cabin, the boot and underneath.

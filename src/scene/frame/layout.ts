@@ -41,8 +41,8 @@ export const PADS = {
   strikerF: { at: [-0.174, 0.672, 0.722], size: [0.05, 0.062] }, strikerR: { at: [-1.082, 0.8, 0.726], size: [0.05, 0.062] },
 } as const satisfies Record<string, { at: V3; size: [number, number] }>
 /**
- * Sill box, right side: inner wall, flat underside, the welded pinch flange below it, jacking notches and drain plugs.
+ * Sill box, right side: inner wall, flat underside, the welded pinch flange below it and drain plugs. Jacking points: data/jacking.ts.
  * PHOTO (underside of a 2006 US Fit with the same body, NHTSA test 5664, photos 26, 28 and 30, camera fitted to chart points): the flat underside lies 45 to 60 mm below the
  * chart's base line, give or take 15; plugs at these places to about 10 mm; the flange stands about 0.71 from the centre line. EST: everything else. `outer` is as far out as the sill's trim allows.
  */
-export const SILL = { front: 0.86, rear: -0.84, inner: 0.655, outer: 0.729, top: 0.325, floor: 0.188, pinch: 0.712, low: 0.164, seam: 0.182, skirt: 0.214, jack: [0.62, -0.62], plugs: [0.42, 0.31, 0.14, -0.1, -0.27, -0.39, -0.5] } as const
+export const SILL = { front: 0.86, rear: -0.84, inner: 0.655, outer: 0.729, top: 0.325, floor: 0.188, pinch: 0.712, low: 0.164, seam: 0.182, skirt: 0.214, plugs: [0.42, 0.31, 0.14, -0.1, -0.27, -0.39, -0.5] } as const

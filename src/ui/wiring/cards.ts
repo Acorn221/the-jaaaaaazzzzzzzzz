@@ -10,7 +10,7 @@ const PHOTO = 'Photos of related cars.'
 const GATE = 'Honda\'s tailgate drawing, mirrored.'
 const DOOR = 'Honda workshop manual, plugs and clips in the door only.'
 const ROOF = 'Honda workshop manual, the places of the lamps only.'
-const OURS = ''
+const OURS = '', HOLDER = 'Honda workshop manual and photos of the lamp, plugs only.'
 const US = 'Honda\'s drawings of the American car, mirrored.'
 const EFI = 'Honda\'s diagram for the older version with a cable throttle', MAN = 'Honda\'s circuit diagrams, May 2006', OWNER = 'one owner\'s copy of a diagram'
 const c = (name: string, level: Level, way: string, how: string, code?: string, tint?: string, ways?: string, est?: string): Card => ({ name, level, way, how, code, tint, ways, est })
@@ -54,6 +54,8 @@ const RUNS: Record<string, Card> = {
   'front run bay': c('Engine bay harness', 'car', 'From the under-bonnet box to the right headlamp and along the front panel to the left one.', BODY),
   'headlamp right': c('Right headlamp bulb', 'car', 'To the back of the right headlamp.', BODY, undefined, MAN),
   'headlamp left': c('Left headlamp bulb', 'car', 'To the back of the left headlamp.', BODY, undefined, MAN),
+  ...each(['right', 'left'], k => ['front indicator ' + k, c(`${k === 'right' ? 'Right' : 'Left'} front indicator bulb`, 'guess', 'Behind the lamp at the end nearest the grille, to the front harness.', HOLDER, undefined, undefined, '2 ways')]),
+  ...each(['right', 'left'], k => ['sidelight ' + k, c(`${k === 'right' ? 'Right' : 'Left'} sidelight bulb`, 'guess', 'Behind the upper outer part of the lamp, down to the front harness.', HOLDER, undefined, MAN, '2 ways')]),
   'condenser fan': c('Air conditioning fan', 'guess', 'On the fan\'s frame, to the front harness.', OURS, undefined, 'Honda\'s air conditioning diagram, version with a cable throttle'),
   'ac pressure switch': c('Air conditioning pressure switch', 'guess', 'On the pipe at the right of the condenser, up to the front harness.', OURS, undefined, 'Honda\'s air conditioning diagram, version with a cable throttle'),
   'abs unit': c('ABS unit', 'guess', 'From the front harness beside the right headlamp up to the unit. Leave ABS wiring to a garage.', 'Honda workshop manual, plug and unit.', 'C301', undefined, '25 ways'),
@@ -89,6 +91,7 @@ const RUNS: Record<string, Card> = {
   ...each(['right', 'left'], k => ['door speaker ' + k, c(`Speaker, ${k} front door`, 'guess', 'Behind the speaker, on a ribbed lead.', DOOR)]),
   ...each(['right', 'left'], k => ['door switches ' + k, c(`Window switches, ${k} front door`, 'guess', 'Behind the trim, under the switches in the armrest.', DOOR)]),
   ...each(['right', 'left'], k => ['door mirror ' + k, c(`Door mirror, ${k}`, 'guess', 'From the foot of the mirror down inside the front of the door, in a ribbed tube.', 'Honda\'s drawing of the American mirror.')]),
+  ...each(['right', 'left'], k => ['door repeater ' + k, c(`Side repeater, ${k} mirror`, 'guess', 'From the foot of the mirror up to the indicator in its outer end.', OURS)]),
   ...each(['right', 'left'], k => ['x-door-rear-' + k, c(`Rear door harness, ${k}`, 'guess', 'Through the rubber sleeve between the hinges, then back along the inside of the door behind the trim.', DOOR)]),
   ...each(['right', 'left'], k => ['rear door window ' + k, c(`Window motor, ${k} rear door`, 'guess', 'Behind the trim, just below the motor.', DOOR)]),
   ...each(['right', 'left'], k => ['rear door lock ' + k, c(`Door lock, ${k} rear door`, 'guess', 'From the harness back to the lock at the rear edge of the door.', DOOR)]),

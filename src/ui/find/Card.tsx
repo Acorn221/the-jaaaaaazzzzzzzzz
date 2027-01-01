@@ -5,8 +5,9 @@ import { HAS_WAY } from '../../data/takeoff/list'
 import { openTake } from '../takeoff/Entry'
 import { unmarked } from '../../data/fixings/counts'
 import { useUI, type Solo } from '../../store'
-import { choose, close, current, goBack, hidePart, lendMarks, showAll, takeThere, useFound } from './actions'
+import { choose, close, current, goBack, hidePart, lendMarks, showAll, showMe, takeThere, useFound } from './actions'
 import { FixingInfo, Mark } from './Legend'
+import { DOTS } from '../../data/jacking'
 import { Locator } from './Locator'
 import { Ages } from '../wrong/Entry'
 import { useSheet } from '../numbers/load'
@@ -56,21 +57,23 @@ export function Card() {
       <div className="body">
         <p>{t.text}</p>
         {note?.open && <p>{note.open}</p>}
+        {!DOTS[t.id] && /jacking points|lifting points/.test(care) && <button type="button" className="btn wide" onClick={() => showMe('jackingPoints')}>Show the jacking points</button>}
         <Ages id={t.id} />
         {t.id === 'magic' && HEAD_NOTE && <p>{HEAD_NOTE}</p>}
         {(t.id === 'magic' || t.id === 'seats') && seatNote && <p role="status">{seatNote}</p>}
         {blockers.length > 0 && <p>In front of it from here: {blockers.slice(0, 6).join(', ')}{blockers.length > 6 ? ` and ${blockers.length - 6} more` : ''}.</p>}
-        {!welded && <h3>What holds it on</h3>}
-        {welded ? null : groups.length ? <>
+        {!welded && !DOTS[t.id] && <h3>What holds it on</h3>}
+        {welded || DOTS[t.id] ? null : groups.length ? <>
           <ul className="fixes">{groups.map(f => { const n = fix.filter(x => key(x) === key(f)).length; return (
             <li key={f.id}><button type="button" aria-expanded={now === key(f)} onClick={() => { useFound.setState({ pinned: now === key(f) ? null : f }); lendMarks(true) }}><Mark kind={f.kind} guess={f.evidence.level === 'estimated'} /><span>{n > 1 ? `${n} × ` : ''}{plain(f.name)}{f.evidence.level === 'estimated' && <small> position estimated</small>}{left(f.evidence.note) && <small className="gap">{left(f.evidence.note)}</small>}</span></button>{now === key(f) && <FixingInfo f={pinned!} />}</li>) })}</ul>
           <button type="button" className="btn" aria-pressed={layer} onClick={() => lendMarks(!layer)}>Mark them on the car</button>
         </> : lacking.length ? <p>None of its fixings can be shown yet.</p> : <NoFixings id={t.id} />}
         {lacking.length > 0 && <p style={{ marginTop: 12 }}>Not marked: {lacking.join('; ')}.</p>}
-        <Numbers id={t.id} />
-        <Locator box={t.box} pair={PAIRED.has(t.id)} where={where} />
+        {!DOTS[t.id] && <Numbers id={t.id} />}
+        {DOTS[t.id] && <Locator box={t.box} pair={PAIRED.has(t.id)} where={where} dots={DOTS[t.id]} />}
         <button type="button" className="btn wide" aria-pressed={solo === 'only'} onClick={() => way('only')}>Show it alone</button>
         <details className="extra" open={extra} onToggle={e => setExtra(e.currentTarget.open)}><summary>More for this part</summary>
+          {!DOTS[t.id] && <Locator box={t.box} pair={PAIRED.has(t.id)} where={where} />}
           <div className="pair"><button type="button" className="btn" aria-pressed={solo === 'ghost'} onClick={() => way('ghost')}>Fade the rest</button>{!SPOTS[t.id]?.mesh.cut && <button type="button" className="btn" onClick={hidePart}>Hide it</button>}</div>
           <div className="pair"><button type="button" className="btn" onClick={() => step(-1)}>Previous nearby</button><button type="button" className="btn" onClick={() => step(1)}>Next nearby</button></div>
           <button type="button" className="btn wide" onClick={copy}>{copied ? 'Link copied' : 'Copy a link to this part'}</button>

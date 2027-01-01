@@ -248,8 +248,8 @@ const pierce = (m: Mesh, holes: Field[], round = 0) => { for (const [i, h] of ho
 function strip(from: (x: number) => [number, number], section: [number, number][], out: number): Mesh {
   const m: Mesh = { p: [], n: [], i: [] }, N = 84
   for (let k = 0; k <= N; k++) {
-    const x = SILL.front + ((SILL.rear - SILL.front) * k) / N, notch = Math.min(...SILL.jack.map(j => Math.abs(x - j))) < 0.032 ? 0.005 : 0
-    ;[from(x), ...section].forEach(([z, y], j) => { m.p.push(x, j > section.length - 1 ? y + notch : y, z); m.n.push(0, 0, out) })
+    const x = SILL.front + ((SILL.rear - SILL.front) * k) / N
+    ;[from(x), ...section].forEach(([z, y]) => { m.p.push(x, y, z); m.n.push(0, 0, out) })
   }
   const w = section.length + 1
   for (let k = 0; k < N; k++) for (let j = 0; j < w - 1; j++) { const a = k * w + j, b = a + w; out > 0 ? m.i.push(a, a + 1, b, b, a + 1, b + 1) : m.i.push(a, b, a + 1, b, b + 1, a + 1) }

@@ -153,6 +153,16 @@ export function buildBodyElectrics() {
   // H4 bulb plugs, high and low beam with a shared feed [MANUAL]. Place: on the main reflector's axis behind the housing (body/lamps/geo.ts; axis from photos, good to about 8 mm, housing's back judged)
   lead('headlamp right', [1494, 724, 600], [-1, 0, 0], [0, 1, 0], ['RED', 'RED/WHT', 'RED/BLU'], [[1458, 715, 600], [1447, 700, 598], [1444, 686, 594]], '#d9d6ca')
   lead('headlamp left', [1494, 724, -600], [-1, 0, 0], [0, 1, 0], ['RED/YEL', 'RED/WHT', 'RED/BLU'], [[1458, 715, -600], [1447, 700, -598], [1444, 686, -594]], '#d9d6ca')
+  // Indicator and sidelight, a lead and a two-pin plug each. MANUAL drawing "Headlight Replacement": of the four plugs at a lamp one is by its tip and one behind its upper outer part, all on leads from this run.
+  // PHOTO (sellers' pictures of the facelift lamp, Stanley P4944): round holders, pale for the indicator and black for the sidelight, each with a two-pin socket facing back. Sidelight's place EST, to about 3 cm; ways of the leads EST. Colours at the indicator's plug not published
+  for (const k of [1, -1]) {
+    const side = k > 0 ? 'right' : 'left', at = (...p: V3[]) => p.map(([x, y, z]): V3 => [x, y, k * z]), S = 0.7
+    const bulb = (id: string, p: V3, dir: V3, lock: V3, w: string[], via: V3[], hex: string, r: number) => {
+      lead(id + ' ' + side, at(p)[0], dir, at(lock)[0], w, at(...via), hex, true, S); fr.push(tint(cyl(r, 12, 'y', [0, -15 * S - 3, 0], r, 18), hex).applyMatrix4(stand(at(p)[0], dir, at(lock)[0])))
+    }
+    bulb('front indicator', [1601.5, 679, 503], [-1, 0, 0], [0, 0, 1], ['NEUTRAL', 'NEUTRAL'], k > 0 ? [[1579, 672, 506], [1580, 654, 510], [1590, 632, 516], [1606, 613, 526]] : [[1579, 672, 506], [1580, 654, 511], [1594, 633, 521], [1618, 615, 531]], '#d9d6ca', 13.5)
+    bulb('sidelight', [1478, 815, 622], [-0.95, -0.3, 0], [0, -1, 0], ['RED/BLK', 'BLK'], [[1455, 805, 622], [1445, 788, 621], [1441, 760, 617], [1438, 730, 606], [1432, 701, 595]], '#26282b', 11.5)
+  }
   // the two fans [colours MANUAL, European A/C diagram], plugged in on top of their shrouds (places EST, bay/radiator.ts); the leads join behind the radiator's top tank
   lead('condenser fan', [1690, 612, 120], [0, 1, 0], [-1, 0, 0], ['BLU/YEL', 'BLK'], [[1682, 641, 134], [1684, 636, 200], [1692, 626, 250], [1690, 628, 300], [1696, 632, 352], [1712, 634, 388], [1728, 629, 404]], '#26292d') // condenser fan, under the A/C hose's bend
   lead('radiator fan', [1690, 612, -30], [0, 1, 0], [-1, 0, 0], ['BLU/BLK', 'BLK'], [[1682, 640, -16], [1674, 643, 40], [1674, 645, 110], [1676, 645, 160]], '#26292d') // radiator fan

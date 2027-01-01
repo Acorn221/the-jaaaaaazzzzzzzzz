@@ -42,13 +42,13 @@ const REACH: Record<Area, string> = {
 }
 export const reachOf = (t: Target) => t.place.reach ?? REACH[t.place.area]
 
-const UNDER = 'Never go under a car held only by a jack. Use stands on hard, level ground, at the points in the car\'s handbook.'
-const RAISED = 'Never go under a car held only by a jack: use stands on hard, level ground, at the points in its handbook.'
+const UNDER = 'Never go under a car held only by a jack. Use stands on hard, level ground, at the car\'s four jacking points.'
+const RAISED = 'Never go under a car held only by a jack: use stands on hard, level ground, at its four jacking points.'
 const GARAGE = 'If you have not done this work before, leave it to a garage.', FUEL = 'Petrol catches fire easily. No flames or sparks. Leave this to a garage.', HOT = 'Let the engine cool first. Never open the cooling system while it is hot.', GAS = 'The air conditioning is under pressure even with the engine off. Never open its pipes: a garage with the right equipment has to do that.', STOP = 'Engine off and key out first.'
 const FANS = 'The cooling fans can start by themselves, even with the engine off: keep hands and sleeves clear.', LIVE = 'The thick cable here is live even with the key out: take the negative battery lead off first.', NO_OPENING = 'Never open the cooling system while the engine is hot.'
 const BAGS = 'Airbag parts sit in this area and can fire. Before you take anything apart: key out, negative battery lead off, then wait at least 3 minutes. Do not pull at or unplug anything yellow.'
 const BATT = 'Take the negative lead off first and put it back last. Never let a tool touch both posts, or the positive post and the body. No flames or sparks: the gas can explode, and the acid burns skin and eyes.'
-const LIFT = 'Hard, level ground, handbrake on, first gear, a block against a wheel that stays down, and the jack only at the lifting points in the car\'s handbook. Loosen the nuts a little before you raise the car, and tighten them fully with the wheel back on the ground. Never go under a car held only by a jack.'
+const LIFT = 'Hard, level ground, handbrake on, first gear, a block against a wheel that stays down, and the jack only at the car\'s lifting points. Loosen the nuts a little before you raise the car, and tighten them fully with the wheel back on the ground. Never go under a car held only by a jack.'
 const PUMP = 'After any work on the brakes, press the pedal until it is hard before you drive.', VAPOUR = 'Petrol vapour catches fire easily. No flames, sparks or cigarettes.', HANG = 'The rear engine mount sits on the subframe: hang the engine from a hoist before the subframe is lowered.', DISCHARGE = 'Gas discharge lamps use high voltage: if the car has them, leave them to a dealer.'
 /** The same line for each of these cards. Later entries in CARE win. */
 const each = (ids: string, line: string) => Object.fromEntries(ids.split(' ').map(k => [k, line]))
@@ -58,6 +58,8 @@ const CARE: Record<string, string> = {
   ...Object.fromEntries('tank injectors canister purgeValve'.split(' ').map(k => [k, FUEL])), ...Object.fromEntries('radiator radiatorCap coolantTank waterPump thermostat coolantSensor hvMatrix hvMatrixCover hvHoses'.split(' ').map(k => [k, HOT])), ...Object.fromEntries('hvEvaporator hvValve hvAcPipes hvValveCover hvSensor acLow acHigh acSwitch acPipes acCondenser'.split(' ').map(k => [k, GAS])),
   ...Object.fromEntries('oilFilter oilSwitch gbFiller'.split(' ').map(k => [k, 'Hot oil burns. Let the engine cool first.'])),
   ...Object.fromEntries('coils coilsFront coilsRear plugIn plugEx belt alternator starter loom throttle crankSensor camSensor knockSensor mapSensor pedalSensor reverseSwitch'.split(' ').map(k => [k, STOP])), ...Object.fromEntries('exhaust exhaustManifold catalyst rearSilencer o2Front o2Rear'.split(' ').map(k => [k, 'It stays hot for a long time after driving.'])),
+  jackingPoints: 'Hard, level ground, handbrake on, first gear, and a block against a wheel that stays down. If the edge is rusty or bent, do not lift there. Never go under a car held only by a jack: use axle stands.',
+  trolleyPoints: 'Hard, level ground. Block the wheels that stay down, in front and behind. Never go under a car held only by a jack: use axle stands.',
   sump: 'Hot oil burns. Let the engine cool first. The gearbox has a drain plug of its own, on the passenger\'s side: do not mix them up.',
   gbDrain: 'Hot oil burns. Let the engine cool first. This is not the engine oil plug: that one is in the oil pan.',
   egr: STOP + ' Let the engine cool first: exhaust gas flows through this valve, and it and the pipes near it stay hot for a long time after driving.',
@@ -74,7 +76,7 @@ const CARE: Record<string, string> = {
   eps: `Its supply is live even with the ignition off. ${GARAGE}`,
   ...each('exhaust catalyst rearSilencer', `${RAISED} Work on a cold exhaust only, as it stays hot for a long time after driving, and support it before the last bolt comes out.`),
   engineMount: `These mounts carry the engine and gearbox: support both before you undo any of them. ${GARAGE}`, gearCase: `Its mounts help to carry the engine: support both engine and gearbox before you undo any of them. ${GARAGE}`, ...each('subframe rack', `${HANG} ${GARAGE}`),
-  ...Object.fromEntries('headlamps headlightBulb frontIndicatorBulb'.split(' ').map(k => [k, 'Lights off, and let the bulb cool. Do not touch its glass.'])), ...each('headlamps headlightBulb', `${DISCHARGE} Lights off, and let the bulb cool. Do not touch its glass.`),
+  ...Object.fromEntries('headlamps headlightBulb frontIndicatorBulb sidelightBulb'.split(' ').map(k => [k, 'Lights off, and let the bulb cool. Do not touch its glass.'])), ...each('headlamps headlightBulb', `${DISCHARGE} Lights off, and let the bulb cool. Do not touch its glass.`),
 }
 /** What to be careful about, or nothing. Work under the car, or with a wheel off, always says so. */
 export function careOf(t: Target) { const own = CARE[t.id]; return [own, !own?.includes('held only by a jack') && (/on stands|wheel off/i.test(reachOf(t)) || t.place.area === 'under') ? UNDER : ''].filter(Boolean).join(' ') }

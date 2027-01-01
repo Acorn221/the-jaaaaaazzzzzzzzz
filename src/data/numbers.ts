@@ -935,10 +935,12 @@ Rubber, second blade | Y766BSAAE01 | | | 76632SAAE01
 @headlamps
 Headlamp, right (driver's side) | 33101SAAE52 | 1
 Headlamp, left (passenger's side) | 33151SAAE52 | 1
-Bulb holder, two-pin | 34303SX0003 | | The list does not say for which bulb
 @headlightBulb
 Bulb, H4 | 33111S6DG01HE | 2 | | 33115SM4003,33115SV4G01,33115SV4003
 Rubber cover behind the bulb | 33126S0A003 | 2
+@sidelightBulb
+Bulb, W5W | 34901S6DG01HE | 2 | | 33301SA0741
+Holder, two-pin | 34303SX0003 | 2 | The list does not name the bulb, but the indicator has its own holder
 @frontIndicatorBulb
 Bulb, 12 V 21 W | 33303S2R003 | 2
 Holder | 33303SAA003 | 2

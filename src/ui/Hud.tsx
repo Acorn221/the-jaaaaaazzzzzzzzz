@@ -18,7 +18,7 @@ import { openTake, TakePanel } from './takeoff/Entry'
 import { WiringCard, WiringKey } from './wiring/Entry'
 import { showWiring, useWiring } from './wiring/state'
 import { WrongPage } from './wrong/Entry'
-import { openWrong, useWrong } from './wrong/state'
+import { flipAgeing, useAgeing, useWrong } from './wrong/state'
 import { held, nextCam, pick, setAuto, setMode, toggleEngine, touch, turnTo, useLocal } from './controls'
 
 function useLive(fn: () => void) {
@@ -58,7 +58,7 @@ function useFold() {
     const wheel = (e: WheelEvent) => { if ((e.target as HTMLElement).tagName === 'CANVAS') fold() }
     window.addEventListener('pointerdown', down, true); window.addEventListener('pointermove', move, true); window.addEventListener('wheel', wheel, { passive: true })
     const a = useUI.subscribe((u, was) => { if ((u.selected && !was.selected) || u.specs || u.viewTick !== was.viewTick || u.mode !== was.mode) fold() })
-    const x = useWrong.subscribe(s => { if (s.open) fold() }), w = useWiring.subscribe(s => { if (s.picked || (s.on && narrow())) fold() })
+    const x = useWrong.subscribe(s => { if (s.open || s.small) fold() }), w = useWiring.subscribe(s => { if (s.picked || (s.on && narrow())) fold() })
     const b = useLocal.subscribe(l => { if (l.home && (l.help || (l.panel && narrow()) || l.dock)) fold() })
     return () => { a(); b(); w(); x(); window.removeEventListener('pointerdown', down, true); window.removeEventListener('pointermove', move, true); window.removeEventListener('wheel', wheel) }
   }, [])
@@ -132,7 +132,7 @@ function CabinControls() {
   )
 }
 function Options() {
-  const u = useUI(), open = useLocal(s => s.panel), dock = useLocal(s => s.dock), wiring = useWiring(s => s.on), close = () => useLocal.getState().set({ panel: false })
+  const u = useUI(), open = useLocal(s => s.panel), dock = useLocal(s => s.dock), wiring = useWiring(s => s.on), ageing = useAgeing(s => s.on), close = () => useLocal.getState().set({ panel: false })
   if (!open) return null
   const w = u.mode === 'workshop'
   return (
@@ -149,7 +149,7 @@ function Options() {
         </>}
       </div>
       {w && <div className="pair"><button type="button" className="btn" onClick={() => { close(); openTake() }}>Take a part off</button><button type="button" className="btn" onClick={() => { close(); openRebuild() }}>Rebuild gearbox</button></div>}
-      {w && <button type="button" className="btn wide" onClick={() => { close(); openWrong('old') }}>Old rubber and plastic</button>}
+      {w && <button type="button" className="btn wide" aria-pressed={ageing} onClick={() => { if (!ageing || narrow()) close(); flipAgeing() }}>Show old rubber and plastic</button>}
       {w && <>
         <h3>See inside</h3>
         <Choice<UI['body']> label="Body" value={u.body} options={[['solid', 'Solid'], ['xray', 'X-ray'], ['frame', 'Frame'], ['off', 'Off']]} onChange={body => u.set({ body })} />

@@ -5,7 +5,7 @@ import { buildGateWires, buildRearWires, buildTankWires } from './rearShapes'
 
 for (const [name, build] of [['rear', buildRearWires], ['tailgate', buildGateWires], ['tank', buildTankWires]] as const) {
   const p = build().s.attributes.position, all = Array.from({ length: p.count }, (_, i) => [p.getX(i), p.getY(i), p.getZ(i)])
-  test(name + ': whole and modest', () => { expect(all.flat().every(Number.isFinite)).toBe(true); expect(p.count / 3).toBeLessThan(26000) })
+  test(name + ': whole and modest', () => { expect(all.flat().every(Number.isFinite)).toBe(true); expect(p.count / 3).toBeLessThan(28000) })
   test(name + ': every line lies on its own harness, on the side its name says', () => {
     for (const { id, p, at } of noting(build)) {
       const side = / right$/.test(id) ? 1 : / left$|^boot lamp/.test(id) ? -1 : 0

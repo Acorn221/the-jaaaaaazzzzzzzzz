@@ -16,7 +16,11 @@
 .wrong .area{min-height:44px}
 .wrong .foot2{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}
 .kinds2{display:flex;flex-direction:column}
-.ages{padding-left:9px;border-left:4px solid #c98a2b}
+.ages{margin:12px 0;padding-left:9px;border-left:4px solid #c98a2b}
+.ages-head{display:flex;justify-content:space-between;align-items:center;gap:8px}.part .ages-head h3{margin:0}
+.ages .hit{min-height:36px;padding:6px 0}.ages .hit b{font-weight:400;text-decoration:underline;text-decoration-color:var(--line);text-underline-offset:3px}
+@media (pointer:coarse){.ages .hit{min-height:44px}}
+.ages-on{display:flex;align-items:center;gap:8px;min-height:44px;margin-top:4px;cursor:pointer}.ages-on input{width:22px;height:22px;margin:0;accent-color:var(--blue)}
 @media (max-width:900px){.part.wrong{max-height:50dvh}.wrong .head{position:sticky;top:-10px;background:var(--panel);padding:6px 0;margin-top:-6px;z-index:1}}
 @media (min-width:480px) and (max-width:900px) and (max-height:500px) and (orientation:landscape){
   .hud:not(.driving)>div>.part{align-self:start;justify-self:start;width:min(320px,46vw);max-height:100%}

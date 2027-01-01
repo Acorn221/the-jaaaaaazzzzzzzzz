@@ -8,7 +8,7 @@ import { CARDS, type Level } from '../../../ui/wiring/cards'
 import { pickWire, useWiring } from '../../../ui/wiring/state'
 import { AXIS, LEAN, SWING } from '../../body/hinges'
 import { carRoot } from '../../find/live'
-import { Floor, Gate, Rear, RoofRun, Tank } from './Floor'
+import { Floor, Gate, RoofRun, Tank } from './Floor'
 import type { Line } from './lines'
 
 const COARSE = typeof matchMedia !== 'undefined' && matchMedia('(pointer: coarse)').matches
@@ -113,7 +113,7 @@ export function Lines() {
   const only = (m: THREE.ShaderMaterial) => (_: unknown, __: unknown, c: THREE.Camera) => { const v = c === camera ? 1 : 0; if (m.uniforms.show.value !== v) { m.uniforms.show.value = v; m.uniformsNeedUpdate = true } }
   return (
     <group ref={group} matrixAutoUpdate={false} visible={whole}>
-      <Suspense fallback={null}><Floor /></Suspense><Suspense fallback={null}><Rear /></Suspense><Suspense fallback={null}><Gate /></Suspense><Suspense fallback={null}><Tank /></Suspense><Suspense fallback={null}><RoofRun /></Suspense>
+      <Suspense fallback={null}><Floor /></Suspense><Suspense fallback={null}><Gate /></Suspense><Suspense fallback={null}><Tank /></Suspense><Suspense fallback={null}><RoofRun /></Suspense>
       {LEVELS.map((l, i) => <mesh key={l} geometry={s.geo[l]} material={mats[l]} frustumCulled={false} renderOrder={23 - i} raycast={() => {}} onBeforeRender={only(mats[l])} />)}
       <points geometry={s.plugs} material={dot} frustumCulled={false} renderOrder={24} raycast={() => {}} onBeforeRender={only(dot)} />
     </group>

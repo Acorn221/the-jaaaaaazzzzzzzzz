@@ -9,7 +9,8 @@
 import * as THREE from 'three'
 import { sideZ } from '../../geo/body'
 import type { V3 } from '../../geo/mech'
-import { band, conduit, note, pack, plug, stand, taped, wire } from './kit'
+import { cyl } from '../../geo/mech'
+import { band, conduit, note, pack, plug, socket, stand, taped, tint, wire } from './kit'
 type G = THREE.BufferGeometry
 const DARK = '#26282b', PALE = '#d9d8cf'
 /** x and y in the car, and how far in from the door's outer skin. Inner steel at 49, lowered glass at 30, plastic sheet at 51. */
@@ -43,7 +44,14 @@ export function buildDoorWires() {
   lead('door mirror', [[655, 915, 15], [666, 896, 28], [670, 862, 36], [671, 825, 40], [670, 795, 41.5]], [668, 752, 42], [0.05, 1, 0], [1, 0, 0], 3, 0.5, { ribbed: true, r: 2.6 })
   // hangs behind the trim, under the switches
   lead('door switches', [[402, 749, 53], [398, 743, 58], [393, 730, 65]], [390, 716, 84], [0, 0, 1], [0, 1, 0], 4, 0.55)
-  return { s: pack(s) }
+  return { s: pack(s), m: pack(mirrorWires()) }
+}
+/** Inside the door mirror, which takes it along: from the lead at its foot, past the front of the glass, to the indicator repeater's holder. That the repeater sits in the mirror: photos of the 2007 SE. Its lead, plug and holder EST. */
+function mirrorWires() {
+  const s: G[] = [], S = 0.5, p: V3 = [604, 1036, 894], M = stand(p, [0, 0, -1], [0, -1, 0]), way: V3[] = [[655, 915, 742], [645, 936, 757], [633, 957, 774], [627, 972, 800], [630, 988, 835], [627, 1010, 866], [612, 1032, 878]]
+  for (const g of [...plug(2, DARK), ...socket(2, DARK).flat(), tint(cyl(13, 14, 'y', [0, -21, 0], 13, 16), DARK)]) s.push(g.scale(S, S, S).applyMatrix4(M))
+  s.push(taped(way, 1.8)); for (const k of [-1, 1]) s.push(wire([[612, 1032, 878], [607 + k, 1035, 881.5], [604 + k * 1.2, 1036, 886]], 'NEUTRAL', 0.8, 6, 5))
+  note('door repeater', [...way, p], p, ['NEUTRAL', 'NEUTRAL']); return s
 }
 
 /** Rear door: in through the sleeve, out through the slim front opening, then back along the inner steel between the two rear openings. */
