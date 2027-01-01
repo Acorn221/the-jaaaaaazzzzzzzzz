@@ -10,6 +10,7 @@ import { LINE_START } from './corner/geo'
 import { PIVOT, RearPose, solveRear } from './corner/kin'
 import { normal } from '../frame/floor'
 import { cyl, floorTop, merge, rbox, rest, tube, type V3 } from './geo'
+import { brakesOver } from './overTank'
 import { CHART_BASE } from './ride'
 import { Part } from '../Part'
 import { flareNut, fromUnit, MASTER_PORTS, toUnit } from '../bay/abs'
@@ -48,7 +49,7 @@ export const bundle = (k: number, back = true): V3[] => {
   const beside = mid.map(([x, y, a], i): V3 => { const p = mid[Math.max(0, i - 1)], q = mid[Math.min(mid.length - 1, i + 1)], dx = q[0] - p[0], dz = q[2] - p[2], l = Math.hypot(dx, dz); return [x - (dz / l) * r, y, a + (dx / l) * r] })
   return [
     [1.056, 0.452 - o * 0.2, -0.152 - o], [1.038, 0.43, -0.154 - o], [0.98, 0.347, -0.158 - o], [0.93, 0.272, -0.162 - o], [0.905, 0.24, -0.164 - o], [0.885, C - 0.012, z(0, -0.166)], [0.868, C - 0.012, z(0, -0.166)], [0.845, C - 0.012 - low * 0.016, z(0.1, -0.167)], [0.8, C - 0.012 - low * 0.018, z(0.85, -0.168)], [0.77, C - 0.012 - low * 0.01, z(1, -0.168)], [0.728, C - 0.03, z(1, -0.168)], [0.703, C - 0.066, z(1, -0.169)], [0.675, C - 0.0715, z(1, -0.17)],
-    ...beside, ...(back ? [below(0.402, -0.236 - r, 0.007), below(0.36, -0.234 - r, 0.0075), below(0.31 - k * 0.004, -0.212 - r, 0.0075), below(0.25 - k * 0.004, -0.17 - o * 1.2, 0.007), below(0.17, -0.127 - o, 0.007), below(0, -0.127 - o, 0.007), below(-0.13, -0.122 - o * 0.9, 0.0145)] : []),
+    ...beside, ...(back ? brakesOver(k) : []),
   ]
 }
 /**

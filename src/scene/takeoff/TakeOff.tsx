@@ -28,6 +28,7 @@ function meshesOf(p: Piece, root: THREE.Object3D): THREE.Mesh[] {
   return f.meshes.filter((m, i) => {
     if (other.has(m)) return false
     if (p.names && !p.names.includes(m.name)) return false
+    if (p.skip?.includes(m.name)) return false
     if (p.nth && !p.nth.includes(i)) return false
     if (p.panel && panelOf(m) !== p.panel) return false
     const b = boxOf(m, root) as number[]
@@ -108,7 +109,7 @@ export function TakeOff() {
       const own = moving.map(m => S.painter.before(m)); for (const m of moving) want.set(m, () => NOTHING)
       S.painter.paint(want as Map<THREE.Mesh, (was: THREE.Material | THREE.Material[]) => THREE.Material | THREE.Material[]>)
       if (import.meta.env.DEV) (window as unknown as { __take?: unknown }).__take = { gone: away.length, moving: moving.map(m => m.name || m.parent?.name || '?'), asked: stop?.off?.map(p => `${p.of}:${meshesOf(p, root).length}`) }
-      if (import.meta.env.DEV && moving.length && stop?.out) (window as unknown as { __sweep?: unknown }).__sweep = () => sweep(moving, (w => (w ? swungWay(stop.out!, w) : stop.out!))(swing(root, stop.ride)), S.far, root, away)
+      if (import.meta.env.DEV && moving.length && stop?.out) (window as unknown as { __sweep?: unknown }).__sweep = (o: V3 = stop.out!) => sweep(moving, (w => (w ? swungWay(o, w) : o))(swing(root, stop.ride)), S.far, root, away)
       const count = S.count !== moving.length
       if (count) {
         S.count = moving.length; S.still = moving; move.current.clear(); S.out = stop?.out && moving.length ? stop.out : null; S.ride = stop?.ride
@@ -138,7 +139,7 @@ function sweep(moving: THREE.Mesh[], out: V3, far: number, root: THREE.Object3D,
   const skip = new Set<THREE.Object3D>([...moving, ...away]), rest: THREE.Mesh[] = [], ray = new THREE.Raycaster(), v = new THREE.Vector3(), d = new THREE.Vector3(...out).normalize().transformDirection(root.matrixWorld), hit = new Map<string, number>(); let n = 0
   const zone = new THREE.Box3(); for (const m of moving) zone.expandByObject(m); zone.union(zone.clone().translate(d.clone().multiplyScalar(far)))
   root.traverse(o => { const m = o as THREE.Mesh; if (m.isMesh && !skip.has(m) && !(m as THREE.InstancedMesh).isInstancedMesh && m.material !== NOTHING && new THREE.Box3().setFromObject(m).intersectsBox(zone)) rest.push(m) }); ray.far = far
-  for (const m of moving) { const p = m.geometry.attributes.position, step = Math.max(1, Math.floor(p.count / 60)); for (let i = 0; i < p.count; i += step) { n++; ray.set(v.fromBufferAttribute(p as THREE.BufferAttribute, i).applyMatrix4(m.matrixWorld).addScaledVector(d, 0.012), d); const h = ray.intersectObjects(rest, false)[0]; if (h) { const b = boxOf(h.object as THREE.Mesh, root).slice(0, 6).map(x => (x as number).toFixed(2)).join(); let q: THREE.Object3D | null = h.object, who = ''; for (; q && who.length < 40; q = q.parent) if (q.name || q.userData.id) who += (q.name || q.userData.id) + '<'; const k = `${m.name || m.parent?.name || '?'} meets ${who || '?'} at y ${h.point.y.toFixed(1)} after ${h.distance.toFixed(1)} ${b}`; hit.set(k, (hit.get(k) ?? 0) + 1) } } }
+  for (const m of moving) { const p = m.geometry.attributes.position, step = Math.max(1, Math.floor(p.count / 60)); for (let i = 0; i < p.count; i += step) { n++; ray.set(v.fromBufferAttribute(p as THREE.BufferAttribute, i).applyMatrix4(m.matrixWorld).addScaledVector(d, 0.012), d); const h = ray.intersectObjects(rest, false)[0]; if (h) { const b = boxOf(h.object as THREE.Mesh, root).slice(0, 6).map(x => (x as number).toFixed(2)).join(); let q: THREE.Object3D | null = h.object, who = ''; for (; q && who.length < 40; q = q.parent) if (q.name || q.userData.part) who += (q.name || q.userData.part) + '<'; const k = `${m.name || m.parent?.name || '?'} meets ${who || '?'} at y ${h.point.y.toFixed(1)} after ${h.distance.toFixed(1)} ${b}`; hit.set(k, (hit.get(k) ?? 0) + 1) } } }
   return { rays: n, hits: [...hit].sort((a, b) => b[1] - a[1]).slice(0, 8) }
 }
 const holder = (m: THREE.Object3D | null): string => { for (; m; m = m.parent) if (m.userData.on) return m.userData.on; return '' }

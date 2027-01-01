@@ -20,6 +20,8 @@ const find = () => COWL.pivots.map(([plan, z], i) => {
 let known: ReturnType<typeof find> | undefined
 /** Worked out at first use: it needs the whole roof line, which takes a phone about a second. */
 export const pivots = () => known ??= find()
+/** Driver's foot of the frame. PHOTO (right-hand-drive car, panel off, camera solved): ahead of the pivot and 5 cm below it, on the shelf behind the strut tower; good to 15 mm. */
+export const FOOT: V3 = [1.183, 0.9095, 0.578]
 export const LEVER = 0.04, CRANK = { at: [1.156, 0.982, 0.402] as V3, r: 0.03 }
 const up = new THREE.Vector3(0, 1, 0)
 const onAxis = (g: G, at: THREE.Vector3, n: THREE.Vector3) => g.applyQuaternion(new THREE.Quaternion().setFromUnitVectors(up, n)).translate(at.x, at.y, at.z)
@@ -36,9 +38,9 @@ export function buildWiperDrive() {
   for (const [q, i] of [[D, 0], [P, 1]] as const) {
     frame.push(onAxis(lathe([[0.0062, -0.0105], [0.0135, -0.0105], [0.0145, -0.008], [0.0125, 0.004], [0.0105, 0.012], [0.0105, 0.0165], [0.0062, 0.0165]], 'y', [0, 0, 0], 24).translate(0, 0.0085, 0), q.base, q.n), onAxis(cyl(0.0052, 0.05, 'y', [0, 0.018, 0], 0.0052, 18), q.base, q.n))
     // ribbed arm to the tube and the ear with its rubber bush beyond the pivot
-    const s = i ? -1 : 1, ear = V([q.base.x - (i ? 0.012 : 0.008), 0, q.base.z + s * (i ? 0.043 : 0.034)]); ear.y = q.base.y - 0.003
+    const s = i ? -1 : 1, ear = i ? V([q.base.x - 0.012, q.base.y - 0.003, q.base.z - 0.043]) : V(FOOT)
     for (const h of [-0.0065, 0.0065]) frame.push(bar(pt(q.base, 0.008 + h, 0.002, -s * 0.006), pt(q.base, (i ? 0.007 : 0.017) + h, 0, -s * 0.034), 0.0055, 0.0038, 14))
-    frame.push(bar(pt(q.base, -0.002, 0, s * 0.008), [ear.x, ear.y, ear.z - s * 0.008], 0.0075, 0.0055, 14), cyl(0.0125, 0.008, 'y', [ear.x, ear.y, ear.z], 0.0125, 28))
+    frame.push(bar(pt(q.base, i ? -0.002 : 0.006, i ? 0 : -0.004, i ? -0.008 : 0), i ? [ear.x, ear.y, ear.z + 0.008] : [ear.x - 0.004, ear.y + 0.004, ear.z + 0.003], 0.0075, 0.0055, 14), cyl(0.0125, 0.008, 'y', [ear.x, ear.y, ear.z], 0.0125, 28))
     rub.push(cyl(0.0098, 0.0125, 'y', [ear.x, ear.y, ear.z], 0.0098, 24), onAxis(cyl(0.0175, 0.0035, 'y', [0, i ? 0.026 : 0.0195, 0], 0.0165, 30), q.base, q.n)); motor.push(...bolt([ear.x, ear.y + 0.0062, ear.z], [0, 1, 0], 0.0045, 0.004, 1.5))
   }
   // mounting plate from the gear case to the tube

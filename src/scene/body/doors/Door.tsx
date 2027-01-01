@@ -62,7 +62,7 @@ export function DoorInside({ g: p, k, s }: { g: DoorGeo; k: Pane; s: number }) {
   return (
     <group scale={[1, 1, s]}>
       <mesh name="door-steel" geometry={g.steel} material={D.steel} receiveShadow /><mesh name="door-bolts" geometry={g.steelBolts} material={M.steel} /><mesh name="door-plugs" geometry={g.plugs} material={M.rubber} /><mesh name="door-liner" geometry={g.liner} material={D.liner} /><mesh name="door-basket" geometry={g.basket} material={M.steelDark} /><mesh name="door-cone" geometry={g.cone} material={D.cone} />
-      <Stage step={Infinity} need={useNeed('doors')} shapes={['doorWorks']}><Works p={p} w={w} /></Stage>{w === 'F' && <DoorWires />}
+      <Stage step={Infinity} need={useNeed('doors')} shapes={['doorWorks']}><Works p={p} w={w} /></Stage><DoorWires w={w} />
       <mesh name="door-frameIn" geometry={p.frameIn} material={M.dark} /><mesh name="door-frameRim" geometry={p.frameRim} material={M.dark} />
       <mesh name="door-seals" geometry={g.seals} material={M.rubber} />
       <group ref={trim}><Part id="doorTrim">

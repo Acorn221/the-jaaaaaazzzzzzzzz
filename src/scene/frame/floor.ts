@@ -8,6 +8,7 @@
  */
 import { cut, join, refine, type Mesh } from '../../geo/body'
 import { EDGE, floorAt, floorGeo, floorTop, PRESS } from '../chassis/geo'
+import { PUMP_HOLE } from '../chassis/pumpCover'
 import { BAY } from '../bay/layout'
 import { ease, fold, mix, punch, stops, type Strip } from './fold'
 import { BASE, CHART, chartAt, SILL, type ChartId, type V3 } from './layout'
@@ -109,6 +110,7 @@ export function floorSheet(): Mesh {
   for (const s of [1, -1]) { const { x, z, d } = CHART.j; q = nearby(q, [x, 0, z * s], p => hole(p, [x, floorTop(x, z * s), z * s], d / 2)) }
   for (const [x, z, r] of DRAINS) q = nearby(q, [x, 0, z], p => hole(p, [x, floorTop(x, z), z], r))
   for (const [x, z, r] of CABLES) q = nearby(q, [x, 0, z], p => bore(p, [x, floorTop(x, z), z], normal(x, z), r))
+  { const [x, z, r] = PUMP_HOLE; q = outline(q, (a, b) => Math.hypot(a - x, b - z) < 0.1, p => bore(p, [x, floorTop(x, z), z], normal(x, z), r)) }
   // ends at the back wall of the bulkhead's pocket over the exhaust manifold: inside the pocket nothing holds it (bay/panels.ts)
   { const { bulkhead: X, recess: r } = BAY, x0 = X - r.d + 0.003; q = cut(q, (x, _, z) => Math.max(x0 - x, r.z0 - z, z - r.z1)).outside }
   return (sheet = cut(q, () => -1).inside) // drops the points left over

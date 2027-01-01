@@ -1,10 +1,35 @@
-# Honda Jazz 1.4 i-DSI (GD, 2008) in React and three.js
+# Honda Jazz Mk1 (GD, 2008, 1.4 i-DSI) in 3D
 
-A working model of the first-generation Jazz, inside and out. All geometry is generated in code; there are no model files.
+**Open it: https://acorn221.github.io/the-jaaaaaazzzzzzzzz/**
+
+![The model on its first screen](docs/jazz.jpg)
+
+A model of the first-generation Jazz, inside and out, for finding parts and seeing how they come off. It runs in the browser, on a phone too, with nothing to install. The car is a UK 1.4 i-DSI SE, five-speed manual, right-hand drive. Much also holds for other first-generation Jazz and Fit cars, but check before you rely on it.
+
+## What you can do with it
+
+- **Find a part.** Type what you call it, or tap it on the car. Its card says where it is, how to reach it, what holds it on, and the part number and torque where a source was found.
+- **Something's wrong.** Pick what has stopped working, and it shows the fuse, relay, plug and wiring to check. It also covers the rubber and plastic that fails with age.
+- **Take a part off.** Step by step, off and back on: battery, lights, door trim, coils, wiper motor and more.
+- **Rebuild gearbox.** The five-speed manual, part by part, with the order, counts and torques.
+- **Look round.** Under the bonnet, in the cabin, the boot and underneath.
+
+## Before you pick up a spanner
+
+**Don't work on the gearbox, brakes, steering, airbags or electrics from this model alone.** Anything marked "Estimated" was judged from photos or typical practice. Many torques come from Honda's manual for earlier cars, and some part numbers from its list for the US car. Check both for your own car, with its VIN, before you order or tighten anything.
+
+## Run it yourself
 
     npm install
     npm run dev      # then open the address it prints
-    npm test         # engine geometry, powertrain and body checks
+    npm test         # all tests; takes some minutes
+    npm run build    # the finished version, in dist
+
+Every push to `main` is tested and published by `.github/workflows/pages.yml`.
+
+## Help wanted
+
+`TODO.md` lists what is next. Photos of a real car settle more than anything else: see "Photograph" there. Cover the number plate and VIN first. If a part is wrong, open an issue and say how you know.
 
 ## How accurate is it?
 
@@ -50,3 +75,7 @@ The workshop manual describes earlier cars (3830 mm long, rear drums). Where it 
 - `src/geo`: bodyshell surface and panel cutting, gears
 - `src/scene`: the 3D parts
 - `src/ui`: controls and readouts
+- `src/perf`: the finished build, loading and speed
+- `research`: notes with their sources. Photos and manuals are linked, not copied
+
+This is a private project, not connected with Honda. Honda and Jazz are trademarks of Honda Motor Co.

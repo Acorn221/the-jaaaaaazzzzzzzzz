@@ -1,29 +1,28 @@
 # What to do next on the Jazz model
 
-Written on the night of 31 December 2026. Everything that went live that night has been taken out.
+The site: https://acorn221.github.io/the-jaaaaaazzzzzzzzz/. Every push to `main` is tested and published there.
 
-- The live page: http://127.0.0.1:5199. The faster finished copy: http://127.0.0.1:5200. Both open only on this computer.
 - **Size:** S = up to two hours, M = about half a day, L = a day or more. These are rough guesses.
 - "Draft" means it is written but not live. The drafts are listed at the top of `research/handover/todo-details.md`, with places and measurements for the numbers below.
 - File names without a folder are in `research/handover/`.
 
 ## 1. Next up
 
-**Start here:** ten finished patches (from 2, 4, 5, 7, 8, 11 and small extras) already go together. 1,287 tests passed, none failed; the whole-car clash run found nothing new that shows; the reviewer said yes to nine, and to the tenth (`shot-takeoff-next`) after four small points, which are in `shot-takeoff-next-fixes.patch`, except that the rear coils are still hard to see as they come out. Order and folders: `research/handover/next-combined.md`; verdicts: `pre-review.md`. To go live: put them in, take the loading pictures again, one full test run, one look at the live page.
+**Put in on 1 January 2027:** the ten patches now in `research/handover/applied`: 24 cards and "Hide it", split pin wording, steering joint, pump and fuel lines, rear door and roof wiring, the bonnet hinge, and the jobs for coils, windscreen cover and wiper motor. What is left of them is below.
 
 | | Job | Size | Read first |
 |---|---|---|---|
 | 1 | **The car disappears if the connection drops while it loads.** The body goes, no message appears, and only a reload brings it back. The cure is written and kept the car on screen through cuts of 15 seconds and 5½ minutes. It still needs the full tests, all cards, pictures and a review. It also makes the first download on a phone about 250 KB smaller. | M | `shot-perf.md` |
-| 2 | **Gear cable split pins, clips and washers: name the one at the gear lever.** Two pins sit at the gearbox, a third at the lever; the cards and rebuild list only mention the gearbox end. Ready as `counts.patch` with `counts-docs.patch`, reviewed; put the cards (5) in first. The third pin still has to be drawn. | S | `research/numbers-next.md`, "Counts" |
+| 2 | **Draw the third gear cable split pin,** at the gear lever. The cards and rebuild list already name it. | S | `research/numbers-next.md`, "Counts" |
 | 3 | **Gearbox parts that cut into each other.** Eight places are cured in a draft, among them the clutch slave cylinder, the shift lever and the starter bolts. It needs merging, tests, pictures and a review. | M | `gbx.md` |
-| 4 | **More parts in "Take a part off".** Nine jobs are live. Coils, windscreen cover and wiper motor are drafted and need pictures and a review; run the last two again once the bonnet hinge (11) is right. The window mechanism needs its shapes corrected first. Then radio, starter, alternator, air filter box, fan and wheel. Making it work without a signal at the scrapyard is part of this, and needs a web address with https. | L | `shot-takeoff.md`, `research/takeoff-facts.md` |
-| 5 | **Cards for 24 loose pieces, and "Hide it" that hides too much.** Today "Hide it" on the front bumper also hides the painted body. The patch cures that for all cards and adds the missing cards, 23 part numbers and better viewing angles. Reviewed once, changes are in; it needs a second look and a phone build. The front towing eye and heel plate were left out: no good source. | S | `ux-find.md`, `pre-review.md` |
+| 4 | **More parts in "Take a part off".** Twelve jobs are in. In the coils job the rear coils are still hard to see as they come out. The window mechanism needs its shapes corrected first. Then radio, starter, alternator, air filter box, fan and wheel, and making it work without a signal at the scrapyard. | L | `shot-takeoff.md`, `research/takeoff-facts.md` |
+| 5 | **Front towing eye and heel plate** have no card: no good source was found. | S | `ux-find.md` |
 | 6 | **Part numbers without a UK source.** 98 of 414 cards have no number, and 53 rows rest on Honda's list for the US car. The missing ones are ranked by need. | M | `research/numbers-next.md` |
-| 7 | **Top of the fuel pump, fuel lines over the tank, and steering column.** The pump and fuel line step is nearly ready: it needs a whole-car clash run and a review. Moving the steering joint 10 mm away from the brake pedal is a separate, tested step. The edge of the dash opening is not finished. | M | `handbrake-canister.md` |
-| 8 | **Wiring in the rear doors and roof.** A draft is ready and passes its own tests. All its routes are estimated. | M | `wiring-doors-roof-pump.md` |
+| 7 | **The edge of the dash opening round the steering column** is not finished. | S | `handbrake-canister.md` |
+| 8 | **Rear door and roof wiring: confirm the routes.** All are estimated; photos P2, P4 and P5 would settle them. | S | `wiring-doors-roof-pump.md` |
 | 9 | **The first seconds on a phone are heavy.** It draws about 1.65 million triangles at the peak, against 0.4 million once settled. A tested idea cuts the peak by about 35%: make the simpler copies as soon as the outside of the car is up. Ready as `shot-perf-early-copies.patch`; put it in after the new loading design (1). It also cures the page staying heavy for good when the signal drops at the wrong moment. The reviewer approved the code. It still needs a signal-loss test together with (1), full tests and above all a real phone, because memory rises for some seconds while loading. | S | `shot-perf.md` |
 | 10 | **Gentler lamps in the dark studio, so the paint looks less white.** The version with smaller lamps is recommended: it halves the pale area seen from the front. It needs your yes (decision A below) and pictures at Medium and Low. | S | `shot-fx.md` |
-| 11 | **The bonnet opens too little.** It opens 49 degrees; photos show about 85. Its hinges sit about 20 cm too far back, inside the dash. `bonnet-hinge.patch` corrects it and is ready for review. Afterwards, look again at the 76 cards under the bonnet not checked yet, the jobs with the bonnet open and the loading pictures. Do this before any other work under the bonnet. | M | `fixings.md`, at the end |
+| 11 | **Look again at the cards under the bonnet,** now that it opens about 85 degrees. Seven were checked; the others were not. Its rear corners brush the hinge covers by 2 to 3 mm partway up. | S | `fixings.md`, at the end |
 
 ## 2. Only you can do these
 
@@ -31,8 +30,6 @@ Written on the night of 31 December 2026. Everything that went live that night h
 - **A. Smaller lamps in the dark studio?** Compare them in `research/handover/shot-fx-gentler-lamps.jpg`; "c" is the recommended one.
 - **B. Do you like the dark studio itself?** It is on High, Medium and Low. Phones keep the light look.
 - **C. May the view move at each step of "Take a part off"?** Now it turns on Start, Next and Back. The other way is to keep it still and give each step a "Show me" button.
-- **D. Start keeping versions with git, on this computer only?** The project has no history, and most safety copies sit in a temporary folder.
-- **E. Where should it be hosted?** Use without a signal needs https. Some figures and shapes come from a third-party copy of Honda's manual that is probably unlicensed, so think about that before making it public.
 - **F. Brakes, steering and suspension:** full steps, or only show where the parts are, as now?
 - **G. Keep the driving mode?** Nobody was found asking for one. It is under "More".
 
@@ -50,7 +47,7 @@ Written on the night of 31 December 2026. Everything that went live that night h
 
 ### Try
 - **Look whether the flashes and the streaks in the floor are gone** on your own screen. If not: where on the car, which device, which browser.
-- **Open it on a real phone.** So far phones were only imitated on a computer. Use the 5200 copy, not 5199. The phone first needs a way to reach this computer.
+- **Open it on a real phone.** So far phones were only imitated on a computer. Open the site's address on it.
 - **Watch two or three Jazz owners use it,** without helping them.
 
 ### Buy, if you want better sources
@@ -77,11 +74,6 @@ Good light, straight on, with a ruler in the picture where a size matters. Cover
 | P13 | Lifting points along both sills, and the handbook page about them | Not marked in the model, because a wrong one is dangerous |
 | P14 | Wiring by the driver's feet, along the sills and under the dash | Wiring behind the dash |
 | P15 | Tailgate latch with a ruler; inner door handle bowl without its cover; brake fluid tank with its round label | Three small open points |
-
-### Delete, when you are ready
-- **The temporary folder, about 94 GB.** The drafts and sources worth keeping were copied to `engine_model-saved/keep` and checked, so it can go. A restart may empty it anyway.
-- **Old finished copies in `dist`:** every `v-…` folder except `v-20261231230201`, which port 5200 shows.
-- **`src/scene/interior/seats/feet.test.ts`,** a left-over test.
 
 ## 3. Everything else, by area
 
@@ -119,7 +111,6 @@ Good light, straight on, with a ruler in the picture where a size matters. Cover
 ### Clips, screws and bolts
 | No. | What | Size |
 |---|---|---|
-| C1 | Two small drafts to review: 2 nuts of the weight under the rear axle (`axle-weight-nuts.patch`), and one sentence on the tailgate hinge card (`tailgate-hinge-text.patch`). Tailgate hinge nuts and door handle bolts are marked already; their places are estimated | S |
 | C2 | Mark the four compressor bolts | S |
 | C3 | Counted but not marked: sill covers, arch fairings, dash trays, tailgate trim and others. Most need a drawing or a part the model lacks. List: `research/fixings-audit.md` | L |
 | C4 | Check the marks with the real car in front of you | M |
@@ -146,7 +137,6 @@ Good light, straight on, with a ruler in the picture where a size matters. Cover
 | F4 | Windscreen pillar steel: a smoother inner edge. A draft exists | M |
 | F5 | Front door open: painted strip at the hinge corner is angular, the black end piece isn't flush, a black tube stands free beside the frame, and blue patches show under the small window | S |
 | F6 | Rear door hinge plates and check strap sit on the wrong part of the pillar | S |
-| F7 | Bonnet hinge sits about 20 cm too far back, and the bonnet opens 49 degrees instead of about 85. Draft: `bonnet-hinge.patch`, clashes solved but for 2 to 3 mm at the corners. Needs review, a full test run and a look at every view that opens the bonnet; list at the end of `fixings.md` | M |
 | F8 | Tailgate: strut stands less steeply than in photos; small gaps at hinge and trim | S |
 | F9 | Washer cap's rim and point, bumper pocket's thin line of light, headlamp streaks and rear outline | S |
 | F10 | Small marks: line of light under the right rear door seal, grey piece behind the front tyre, blue specks by the door lock, faint specks along the small front window | S |
@@ -220,20 +210,5 @@ Good light, straight on, with a ruler in the picture where a size matters. Cover
 | S4 | Loading picture is about 4% too large on an upright tablet, so the car jumps a little | S |
 | S6 | Between the loading picture and the finished car, the seats and black wheel arch liners are missing for a moment | S |
 | S5 | One hitch of 0.15 to 0.3 s on the first jump to the engine, on every quality level | M |
-
-## 4. State at the end of the night
-
-| | |
-|---|---|
-| Live page (5199) | Last change 31 December, 22:56:20 |
-| First full test run | On the live version of 22:27:53: 1,166 passed, 1 skipped, none failed |
-| Second full test run | On the final version: 1,255 passed, 1 skipped, none failed |
-| Finished copy (5200) | `dist/v-20261231230201`, up since 23:05, same source as the live page |
-| First download | Phone 3,355 KB (limit 3,500), full 5,808 KB (limit 7,500) |
-| Start, on this fast computer | High: car visible after 1.6 s, everything after 3.9 s. Phone version: 1.2 s and 2.6 s. Phone version slowed 4 times on a 20 Mbit/s line: 3.5 s and 8.7 s |
-| Smoothness, on this fast computer | 4 to 9 ms per picture on every level (under 16.7 ms is smooth). The dark studio costs nothing measurable |
-| After a jump | The view settles in about 1 s. The first jump to the engine has one hitch of 0.15 to 0.3 s |
-| Real phone | Not tried |
-| Safety copies outside the temporary folder | The live version: `/home/acorn221/projects/experiments/engine_model-saved/live-20261231-2302.tgz`. Notes and patches included: the newest `live-20270101-….tgz` there. Drafts and sources: `engine_model-saved/keep` |
 
 **Keep in mind when using it:** never cut, drill or order from an "estimated" place or number alone.

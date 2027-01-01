@@ -27,7 +27,7 @@ const focusOf = (t: { id: string; part: string }) => (t.id === t.part ? null : t
 export function choose(id: string) {
   const t = TARGETS.get(id), u = useUI.getState(); if (!t) return
   later(); later = () => {}; rig.want = null
-  useFound.setState({ pinned: null, hover: null, there: null }); u.set({ selected: t.part, focus: focusOf(t), solo: 'auto', hidden: u.hidden.filter(h => h !== t.part) })
+  useFound.setState({ pinned: null, hover: null, there: null }); u.set({ selected: t.part, focus: focusOf(t), solo: 'auto', hidden: u.hidden.filter(h => h !== t.part && h !== t.id) })
 }
 /** For something chosen by name, from the search, a list or a shortcut. If it can be seen well enough from here nothing moves; else the camera goes there. `go`: do not look first, as for a link.
     Before the car is up only the card opens; the rest follows by itself, so that the flight starts from something and nothing gets ahead of the outside. */
@@ -48,7 +48,7 @@ export function takeThere(id: string) {
   useFound.setState({ pinned: null, hover: null, blockers: [], there: t.id, asked: t.id })
   u.set({
     body: t.place.area === 'steel' ? 'frame' : 'solid', casing: 'solid', explode: 0, open: { ...shut, ...Object.fromEntries(need.map(o => [o, true])) },
-    selected: t.part, focus: focusOf(t), solo: 'auto', specs: false, hidden: u.hidden.filter(h => h !== t.part), shot: u.shot + 1, before,
+    selected: t.part, focus: focusOf(t), solo: 'auto', specs: false, hidden: u.hidden.filter(h => h !== t.part && h !== t.id), shot: u.shot + 1, before,
   })
 }
 /** Back to exactly the view one had before being taken to a part. */
@@ -60,9 +60,9 @@ export function goBack() {
 }
 export const close = () => { rig.want = null; useFound.setState({ pinned: null, there: null }); useUI.getState().set({ selected: null, focus: null, solo: 'auto' }) }
 export function hidePart() {
-  const u = useUI.getState(); if (!u.selected) return
+  const u = useUI.getState(), id = currentId(u); if (!id) return
   useFound.setState({ pinned: null, hover: null })
-  u.set({ hidden: [...new Set([...u.hidden, u.selected])], selected: null, focus: null, solo: 'auto' })
+  u.set({ hidden: [...new Set([...u.hidden, id])], selected: null, focus: null, solo: 'auto' })
 }
 export const showAll = () => useUI.getState().set({ hidden: [], solo: 'auto' })
 export const current = (u: UI) => { const id = currentId(u); return id ? TARGETS.get(id) ?? null : null }

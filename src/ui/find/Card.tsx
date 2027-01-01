@@ -13,6 +13,7 @@ import { useSheet } from '../numbers/load'
 import { HowWeKnow, Numbers } from '../numbers/Numbers'
 import { HEAD_NOTE, useActs, useSeatNote } from './acts'
 import { GUESSED, left, warned } from './guessed'
+import { SPOTS } from './spots'
 import { careOf, holdsFor, neighbour, PAIRED, reachOf, whereIs } from './targets'
 
 /** Restores what was on screen, or brings back parts that were hidden. */
@@ -70,7 +71,7 @@ export function Card() {
         <Locator box={t.box} pair={PAIRED.has(t.id)} where={where} />
         <button type="button" className="btn wide" aria-pressed={solo === 'only'} onClick={() => way('only')}>Show it alone</button>
         <details className="extra" open={extra} onToggle={e => setExtra(e.currentTarget.open)}><summary>More for this part</summary>
-          <div className="pair"><button type="button" className="btn" aria-pressed={solo === 'ghost'} onClick={() => way('ghost')}>Fade the rest</button><button type="button" className="btn" onClick={hidePart}>Hide it</button></div>
+          <div className="pair"><button type="button" className="btn" aria-pressed={solo === 'ghost'} onClick={() => way('ghost')}>Fade the rest</button>{!SPOTS[t.id]?.mesh.cut && <button type="button" className="btn" onClick={hidePart}>Hide it</button>}</div>
           <div className="pair"><button type="button" className="btn" onClick={() => step(-1)}>Previous nearby</button><button type="button" className="btn" onClick={() => step(1)}>Next nearby</button></div>
           <button type="button" className="btn wide" onClick={copy}>{copied ? 'Link copied' : 'Copy a link to this part'}</button>
         </details>

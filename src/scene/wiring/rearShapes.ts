@@ -10,6 +10,7 @@ import type { V3 } from '../../geo/mech'
 import { steel, TUBE } from '../body/gate'
 import { MARK } from '../body/marks'
 import { rest } from '../chassis/geo'
+import { COVER, coverTop } from '../chassis/pumpCover'
 import { TANK } from '../chassis/tank'
 import { note, pack, plug, stand, taped, tint, wire } from './kit'
 type G = THREE.BufferGeometry
@@ -71,14 +72,15 @@ export function buildGateWires() {
   return { s: pack(s) }
 }
 
-/** From the crossing back along the top of the tunnel under the carpet, through a grommet beside the pump, to the flat plug on the pump. Way EST; plug and colours MANUAL. */
+/** From the crossing back along the top of the tunnel under the carpet, over the pump's cover, down through its grommet and forward to the flat plug on the pump. Plug and colours MANUAL; its place on the pump, the grommet and the clip on the cover (chassis/pumpCover.ts) DRAWING (SAA2E07A20326428301KBAD04 and KBAD02, scaled on the lock ring, about 5 mm). The rest of the way EST. */
 export function buildTankWires() {
-  const s: G[] = [], codes = ['YEL/GRN', 'BLK', 'YEL/BLK', 'BLK', 'NEUTRAL'], { pump, top } = TANK, y = top * 1000 + 9, z0 = -52, hole = 268
-  const on = (x: number, z: number): V3 => [x, rest(x / 1000, z / 1000, 0.0011, 1) * 1000 + 1.25, z], M = stand([pump.x * 1000 + 14, y, z0 + 34], [1, 0, 0], [0, 1, 0])
+  const s: G[] = [], codes = ['YEL/GRN', 'BLK', 'YEL/BLK', 'BLK', 'NEUTRAL'], { pump, top } = TANK, y = top * 1000 + 10, z0 = 2 /* between the feet of the gear lever's housing */, R = 2, at: V3 = [pump.x * 1000 + 32, y, pump.z * 1000 + 15]
+  const [gx, gz] = COVER.grommet.map(v => v * 1000), on = (x: number, z: number): V3 => [x, rest(x / 1000, z / 1000, 0.0011, 1) * 1000 + 1.25, z], lid = (x: number, z: number, up = R + 0.2): V3 => [x, coverTop(x / 1000, z / 1000) * 1000 + up, z], M = stand(at, [1, 0, 0], [0, 1, 0])
   for (const g of plug(5, PALE)) s.push(g.scale(0.55, 0.42, 0.75).applyMatrix4(M))
-  const way: V3[] = [on(466, z0), on(448, z0), on(438, z0), on(432, z0), on(420, z0), on(390, z0), on(350, z0), on(310, z0), on(hole + 16, z0), [hole + 5, on(hole, z0)[1] + 1, z0], [hole, on(hole, z0)[1] - 2.5, z0], [hole - 4, on(hole, z0)[1] - 7, z0 + 1], [hole - 18, y, z0 + 10], [pump.x * 1000 + 28, y, z0 + 34]]
-  codes.forEach((c, i) => { const o = (i - 2) * 2.2; s.push(wire(way.map(([a, b, d]) => [a, b, d + o]), c, 0.8, 40, c.includes('/') ? 6 : 4)) })
-  s.push(tint(new THREE.TorusGeometry(8, 2, 6, 16).rotateX(Math.PI / 2).translate(hole, on(hole, z0)[1] - 1.5, z0), '#17181a'))
-  note('fuel pump', way, [pump.x * 1000 + 14, y, z0 + 34], codes)
+  const floor: V3[] = [466, 448, 438, 432, 420, 392, 385.5, 379, 370, 350, 325].map(x => on(x, z0)), sleeve: V3[] = [[314, on(314, z0)[1] + 1.4, z0], lid(300, 9), lid(286, 22, 3), lid(272, 33, 3.2), lid(256, 38.5), lid(236, 34, 3), lid(212, 22, 3), lid(186, 9, 3.4), lid(166, 2.5, 3.6), lid(gx + 8, gz, 3.6), lid(gx + 1.8, gz, 2.4), lid(gx, gz, -2.5), [gx + 1.5, y + 2, gz], [gx + 8, y, gz], [gx + 30, y, gz + 0.6], [gx + 62, y, gz + 0.6], [gx + 88, y, gz - 0.4]]
+  const tail: V3[] = [[at[0] + 28, y, gz + 2], [at[0] + 30.5, y, gz + 7], [at[0] + 27, y, at[2] - 1.5], [at[0] + 20, y, at[2]], [at[0] + 14, y, at[2]]], way = [...floor, ...sleeve, ...tail]
+  codes.forEach((c, i) => { const o = (i - 2) * 2.2, k = c.includes('/') ? 6 : 4; s.push(wire([...floor, sleeve[0]].map(([a, b, d], j) => [a, b, d + o * (j < 11 ? 1 : 0.35)]), c, 0.8, 34, k), wire([tail[2], tail[3], tail[4]].map(([a, b, d], j) => [a, b, d + o * [0.3, 0.8, 1][j]]), c, 0.8, 6, k)) })
+  s.push(taped([...sleeve, tail[0], tail[1], tail[2]], R))
+  note('fuel pump', way, at, codes)
   return { s: pack(s) }
 }

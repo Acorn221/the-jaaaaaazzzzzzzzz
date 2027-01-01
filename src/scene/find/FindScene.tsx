@@ -9,7 +9,7 @@ import { useActs } from '../../ui/find/acts'
 import { TARGETS, type Target } from '../../ui/find/targets'
 import { Fixings } from './Fixings'
 import { poseFor } from './frame'
-import { boxOf, carMeshes, carRoot, find, panelOf, partOf, seen, type Found } from './live'
+import { boxOf, carMeshes, carRoot, find, hiddenMeshes, panelOf, partOf, seen, type Found } from './live'
 import { drawn } from './pick'
 import { rig } from './rig'
 
@@ -121,7 +121,7 @@ class Sight {
 export function FindScene() {
   const { scene, camera, gl } = useThree(), setEvents = useThree(s => s.setEvents)
   const over = useRef<THREE.Group>(null!), tag = useRef<THREE.Group>(null!), wrap = useRef<THREE.Group>(null!)
-  const S = useMemo(() => ({ painter: new Painter(), sight: new Sight(), root: null as THREE.Object3D | null, found: null as Found | null, id: null as string | null, dirty: true, n: 0, block: new Set<THREE.Object3D>(), eye: new THREE.Vector3(1e3, 0, 0), last: new THREE.Vector3(), still: 0, scanned: false, shot: 0, from: new THREE.Vector3(), far: 0,
+  const S = useMemo(() => ({ painter: new Painter(), sight: new Sight(), root: null as THREE.Object3D | null, found: null as Found | null, id: null as string | null, dirty: true, n: 0, hid: new Map<string, Set<THREE.Mesh>>(), block: new Set<THREE.Object3D>(), eye: new THREE.Vector3(1e3, 0, 0), last: new THREE.Vector3(), still: 0, scanned: false, shot: 0, from: new THREE.Vector3(), far: 0,
     /** The flight that was asked for */ goal: null as { n: number; at: number; calm: number; eye: V3 | null; box: string } | null, /** Looks whether something can be seen from here */ peek: new Sight(), wait: 0, /** What was gone to: only for that things in the way are faded */ fade: null as string | null }), [])
   const picked = useUI(u => { const t = current(u); return t && !t.id.startsWith('gb') && t.id !== 'body' ? t.name : null })
   /** Once there, the label's holder stays and is only emptied: taking it away while React is drawing logs an error */
@@ -155,11 +155,11 @@ export function FindScene() {
     else if (!bare) for (const o of S.block) if (!bits || partOf(o)?.userData.part !== t?.part) o.traverse(m => { if ((m as THREE.Mesh).isMesh && !kept.has(m as THREE.Mesh)) want.set(m as THREE.Mesh, () => GHOST) })
     // what is mounted on a panel fades with it, or the number plate hangs in the air before the crash bar
     if (!bare && u.solo === 'auto') { const gone = new Set([...S.block].map(o => o.name).filter(Boolean)); if (gone.size) root.traverse(o => { if (gone.has(o.userData.on)) o.traverse(m => { if ((m as THREE.Mesh).isMesh && !kept.has(m as THREE.Mesh)) want.set(m as THREE.Mesh, () => GHOST) }) }) }
-    if (u.hidden.length) root.traverse(o => { if (u.hidden.includes(o.userData.part)) o.traverse(m => { if ((m as THREE.Mesh).isMesh) want.set(m as THREE.Mesh, () => NOTHING) }) })
+    for (const m of hiddenMeshes(u.hidden, TARGETS, root, S.hid)) want.set(m, () => NOTHING)
     // the whole bodyshell in orange would help nobody
     if (t && !bare && t.id !== 'body' && !t.id.startsWith('gb')) for (const m of own) if (!m.userData.cap) want.set(m, litAny)
     S.painter.paint(want)
-    const gone = !!t && u.hidden.includes(t.part), shown = t && bits && !bare && !gone ? bits.filter(m => seen(m.userData.of)) : null
+    const gone = !!t && (u.hidden.includes(t.part) || u.hidden.includes(t.id)), shown = t && bits && !bare && !gone ? bits.filter(m => seen(m.userData.of)) : null
     const g = over.current, list = shown ? [...shown, ...shown] : t && !bare && t.id !== 'body' ? [...own].filter(m => !(m as any).isInstancedMesh && seen(m)).slice(0, 90) : []
     while (g.children.length > list.length) g.remove(g.children[g.children.length - 1])
     list.forEach((m, i) => {

@@ -2,7 +2,8 @@
  * Bonnet stay: a thin rod whose foot turns in a rubber bush in the left inner wing, beside the strut tower. Metres, car axes.
  * SOLVED = foot, both bends and the black grip from two photos with solved cameras (an Australian i-DSI and a Japanese GD1), good to about 12 mm. The holder on the strap beside the
  *          lamp from the same Australian car and a 2006 1.4, to about 27 mm. None is a UK 2008 car. DRAWING: Honda lists the stay, its bush, its grip and a rod holder.
- * DERIVED = where the open bonnet's frame crosses the rod's line: that is the hole it hooks into. EST: thickness, both bent ends, how it lies when the bonnet is shut (turned about its bush, no clash).
+ * PHOTO (r54; a white Japanese car): the top turns at a right angle and goes inwards through the side wall of the bonnet's frame, close to the hinge's front bolt. The place of that hook in r54 and the
+ *          bonnet's angle there (about 85 degrees) agree to about 15 mm. EST: thickness, the hook's length, how it lies when the bonnet is shut (turned about its bush, no clash).
  */
 import * as THREE from 'three'
 import { topY } from '../../geo/body'
@@ -14,12 +15,12 @@ const V = (a: number, b: number, c: number) => new THREE.Vector3(a, b, c), R = 0
 /** The foot's axis, square to the wing there, pointing to the engine. */
 export const TURN = V(-0.49, 0, 0.8717).normalize()
 export const FOOT = V(1.379, 0.834, -0.599), WALL = FOOT.clone().addScaledVector(TURN, -0.0085)
-/** Middle line with the bonnet open, from inside the wing to inside the bonnet's frame. */
-export const LINE = [FOOT.clone().addScaledVector(TURN, -0.02), FOOT, V(1.35, 0.89, -0.597), V(1.317, 1.02, -0.622), V(1.303, 1.055, -0.624), V(1.271, 1.127, -0.625), V(1.24, 1.2285, -0.625)]
-/** Hole in the bonnet's frame, place with the bonnet shut. */
-export const HOLE = { x: 1.34, z: -0.633 }
+/** Middle line with the bonnet open, from inside the wing to the hook's end inside the bonnet's frame. */
+export const LINE = [FOOT.clone().addScaledVector(TURN, -0.02), FOOT, V(1.35, 0.89, -0.597), V(1.317, 1.02, -0.622), V(1.303, 1.055, -0.624), V(1.271, 1.127, -0.625), V(1.237, 1.18, -0.632), V(1.2375, 1.179, -0.597)]
+/** Hole in the side wall of the bonnet's frame, place with the bonnet shut; h: how far under the skin. */
+export const HOLE = { x: 1.377, z: -0.6165, h: 0.0125 }
 /** How far it turns down to lie along the wing and over the corner of the front panel. */
-export const DOWN = (-121 * Math.PI) / 180
+export const DOWN = (-122.5 * Math.PI) / 180
 
 const Z = V(0, 0, 1), HINGE = V(...(AXIS.bonnet as unknown as [number, number, number]))
 /** Depth of a point under the bonnet's skin when the bonnet stands at angle w. */
@@ -28,9 +29,9 @@ export const at = (p: THREE.Vector3, turn: number) => p.clone().sub(FOOT).applyA
 const STEPS = 32
 /** Angle of the rod for even steps of the bonnet, from shut to open: it follows the bonnet up and never reaches through it. */
 export function follow(): number[] {
-  const tip = [LINE[5], LINE[5].clone().lerp(LINE[6], 0.5), LINE[6]], out: number[] = []
+  const tip = [LINE[5], LINE[5].clone().lerp(LINE[6], 0.5), LINE[6], LINE[7]], out: number[] = []
   for (let i = 0; i <= STEPS; i++) {
-    const k = i / STEPS, late = Math.max(0, (k - 0.88) / 0.12), need = 0.036 - 0.0245 * late, free = (t: number) => tip.every((p, j) => depth(at(p, DOWN * (1 - t)), k * OPEN.bonnet) > (j === 2 ? need : 0.036))
+    const k = i / STEPS, late = Math.max(0, (k - 0.88) / 0.12), need = 0.036 - 0.0245 * late, free = (t: number) => tip.every((p, j) => depth(at(p, DOWN * (1 - t)), k * OPEN.bonnet) > (j >= 2 ? need : 0.036))
     let lo = 0, hi = Math.min(1, Math.max(0, (k - 0.3) / 0.65)); if (k === 1) lo = 1; else if (hi > 0 && free(hi)) lo = hi; else for (let n = 0; n < 9; n++) { const t = (lo + hi) / 2; free(t) ? (lo = t) : (hi = t) }
     out.push(DOWN * (1 - Math.max(lo, 0)))
   }
@@ -41,7 +42,7 @@ export const turnAt = (table: number[], w: number) => { const s = Math.min(STEPS
 
 /** Rod and grip, drawn with the foot at the origin and the bonnet open; the holder and bush in car axes. */
 export function stayShapes() {
-  const P = LINE.map(p => p.clone().sub(FOOT)), path = new THREE.CurvePath<THREE.Vector3>(), r = [0, 0.007, 0.022, 0.012, 0.004, 0.004, 0]
+  const P = LINE.map(p => p.clone().sub(FOOT)), path = new THREE.CurvePath<THREE.Vector3>(), r = [0, 0.007, 0.022, 0.012, 0.004, 0.004, 0.006, 0]
   let from = P[0]
   for (let i = 1; i < P.length - 1; i++) { if (!r[i]) continue; const a = P[i].clone().add(P[i - 1].clone().sub(P[i]).setLength(r[i])), b = P[i].clone().add(P[i + 1].clone().sub(P[i]).setLength(r[i])); path.add(new THREE.LineCurve3(from, a)); path.add(new THREE.QuadraticBezierCurve3(a, P[i], b)); from = b }
   path.add(new THREE.LineCurve3(from, P[P.length - 1]))

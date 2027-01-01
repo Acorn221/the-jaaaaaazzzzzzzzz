@@ -2,7 +2,7 @@ import { expect, test } from 'vitest'
 import D from '../../data/circuits.json'
 import { PLACE, steps } from '../../ui/fault/model'
 import type { Data } from '../../ui/fault/types'
-import { buildDoorWires } from './doorShapes'
+import { buildDoorWires, buildRearDoorWires } from './doorShapes'
 import { buildLines } from './view/lines'
 
 const p = buildDoorWires().s.attributes.position, all = Array.from({ length: p.count }, (_, i) => [p.getX(i), p.getY(i), p.getZ(i)])
@@ -17,4 +17,16 @@ test('every line lies on the wiring of its own door and turns with it', () => {
 test('the fault finder calls the way of the door wires estimated', () => {
   const d = D as unknown as Data
   for (const id of ['window-driver', 'window-passenger', 'locking', 'mirrors', 'mirror-heaters']) { const s = steps(d.circuits.find(c => c.id === id)!, d).find(s => s.id === 'path')!; expect(s.runs, id).toContain('x-door-passenger'.replace('passenger', id === 'window-passenger' ? 'passenger' : 'driver')); expect(s.tag, id).toBe('Route estimated'); expect(s.care, id).toContain(PLACE) }
+})
+
+const q = buildRearDoorWires().s.attributes.position, rear = Array.from({ length: q.count }, (_, i) => [q.getX(i), q.getY(i), q.getZ(i)])
+test('rear doors: whole, inside the door, and every line on its own door', () => {
+  expect(rear.flat().every(Number.isFinite)).toBe(true); expect(q.count / 3).toBeLessThan(12000)
+  expect(rear.filter(([x, y, z]) => !(x > -1.05 && x < -0.25 && y > 0.5 && y < 0.9 && z > 0.66 && z < 0.8))).toEqual([])
+  const l = buildLines().filter(x => x.lid === 'RR' || x.lid === 'RL'); expect(new Set(l.map(x => x.id)).size).toBe(10)
+  for (const { id, p, at, lid } of l) { const s = lid === 'RR' ? 1 : -1; expect(id).toMatch(s > 0 ? /right$/ : /left$/); for (const a of [p, ...(at ? [at] : [])]) for (let i = 0; i < a.length; i += 3) expect(Math.min(...rear.map(v => Math.hypot(v[0] - a[i], v[1] - a[i + 1], v[2] - a[i + 2] * s))), id).toBeLessThan(0.02) }
+})
+test('rear windows, room lamps: route estimated in the fault finder', () => {
+  const d = D as unknown as Data
+  for (const id of ['window-rear-left', 'window-rear-right', 'room-lamps']) { const s = steps(d.circuits.find(c => c.id === id)!, d).find(s => s.id === 'path')!; expect(s.runs!.length, id).toBeGreaterThan(2); expect(s.tag, id).toBe('Route estimated'); expect(s.care, id).toContain(PLACE) }
 })

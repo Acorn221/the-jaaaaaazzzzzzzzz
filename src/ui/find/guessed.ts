@@ -1,7 +1,7 @@
 /** Guesses that matter to somebody using the card: where the part or its bolt is, a route, a size to buy, whether the car has it.
  * Shown beside the place on the card. Every other guess is named only under "How we know". */
 const LIST: Record<string, string> = {
-  'Position estimated': 'thermostat ecu fuseBox hvMatrix hvDrain hvFeet bonnetRelease headlampAdjusters acLow acHigh acSwitch horn canister crankSensor camSensor coolantSensor knockSensor oilSwitch mapSensor pedalSensor o2Rear absFront absRear brakeSwitch gbFiller gbDrain gbSealingScrew gbSetScrew gbShiftCoverBolt gbReverseForkBolt gbLockCamBolt gbRollerBolt gbVssBolt gbBreatherClamp gbBreatherBracketBolt gbHarnessStay gbFluidDamper gbFluidBracket gbHeatCoverBolt gbDowel8 gbDowelEngine',
+  'Position estimated': 'thermostat ecu fuseBox hvMatrix hvDrain hvFeet bonnetRelease headlampAdjusters acLow acHigh acSwitch horn canister crankSensor camSensor coolantSensor knockSensor oilSwitch mapSensor pedalSensor o2Rear absFront absRear brakeSwitch gbFiller gbDrain gbSealingScrew gbSetScrew gbShiftCoverBolt gbReverseForkBolt gbLockCamBolt gbRollerBolt gbVssBolt gbBreatherClamp gbBreatherBracketBolt gbHarnessStay gbFluidDamper gbFluidBracket gbHeatCoverBolt gbDowel8 gbDowelEngine bonnetStops doorHinges checkStrap doorBoot striker jambPlugs pillarCover',
   'Number and position estimated': 'gbFluidBolt',
   'Position of one bolt estimated': 'engineMount gbLowerPlateBolt',
   'Position of the jacking notches estimated': 'frSill',

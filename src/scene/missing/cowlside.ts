@@ -19,7 +19,7 @@ const smooth = (a: number, b: number, x: number) => { const t = Math.min(1, Math
 /** Bulb radii: across the car's length, and upright, where the shut bonnet presses on it */
 const RX = 0.0092, RY = 0.0086
 function seal(): { bulb: G; clip: G } {
-  const n = 72, around = 16, end = 0.622, line = Array.from({ length: n + 1 }, (_, i) => { const z = -end + (2 * end * i) / n, [x, y] = ledge(z), back = 0.01 * smooth(0.57, 0.625, Math.abs(z)); return new THREE.Vector3(x + 0.0105 - back, y - 0.0365, z) }), C = new THREE.CatmullRomCurve3(line)
+  const n = 72, around = 16, end = 0.607 /* PHOTO (white car, close view): it ends at the inner edge of the bonnet hinge */, line = Array.from({ length: n + 1 }, (_, i) => { const z = -end + (2 * end * i) / n, [x, y] = ledge(z); return new THREE.Vector3(x + 0.0165 /* PHOTO r54, camera solved: 6 mm further forward than first drawn */, y - 0.0365, z) }), C = new THREE.CatmullRomCurve3(line)
   const sweep = (sec: [number, number][], closed: boolean) => {
     const p: number[] = [], ix: number[] = [], m = sec.length, t = new THREE.Vector3(), s = new THREE.Vector3(), c = new THREE.Vector3()
     for (let i = 0; i <= n; i++) { C.getPointAt(i / n, c); C.getTangentAt(i / n, t); s.set(t.z, 0, -t.x).normalize(); for (const [a, b] of sec) p.push(c.x + s.x * a, c.y + b, c.z + s.z * a); if (i) for (let j = 0; j < (closed ? m : m - 1); j++) { const A = (i - 1) * m + j, B = (i - 1) * m + ((j + 1) % m); ix.push(A, B, A + m, B, B + m, A + m) } }
@@ -29,7 +29,7 @@ function seal(): { bulb: G; clip: G } {
   // cut ends show the hollow
   const ends = [0, n].map(i => { const p = C.getPointAt(i / n), t = C.getTangentAt(i / n), s = new THREE.Vector3(t.z, 0, -t.x).normalize(), v: number[] = [], ix: number[] = []; for (const k of [1, 0.72, 0.72]) for (const [a, b] of ring(k)) v.push(p.x + s.x * a, p.y + b, p.z); const d = (i ? -1 : 1) * 0.012; for (let j = 0; j < around; j++) v[(2 * around + j) * 3 + 2] += d; const e = v.length / 3; v.push(p.x, p.y, p.z + d); for (let j = 0; j < around; j++) { const q = (j + 1) % around; for (const r of [0, 1]) { const A = r * around + j, B = r * around + q; i ? ix.push(A, B, A + around, B, B + around, A + around) : ix.push(A, A + around, B, B, A + around, B + around) } i ? ix.push(2 * around + j, 2 * around + q, e) : ix.push(2 * around + q, 2 * around + j, e) } const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(v, 3)); g.setIndex(ix); g.computeVertexNormals(); return g })
   // grip: a channel over the panel's turned-down edge, behind the bulb
-  const x = -0.0105
+  const x = -0.0165
   return { bulb: done([sweep(ring(1), true), ...ends]), clip: done([sweep([[x + 0.0024, -0.006], [x + 0.0024, 0.0062], [x + 0.0014, 0.0072]], false), sweep([[-RX * 0.94, 0.003], [x + 0.0024, 0.005], [x + 0.0024, -0.004], [-RX * 0.94, -0.003]], false)]) }
 }
 

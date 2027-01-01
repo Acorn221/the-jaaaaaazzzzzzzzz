@@ -9,6 +9,7 @@ const LOOM = 'Honda\'s harness drawing, right-hand drive Jazz with a cable throt
 const PHOTO = 'Photos of related cars.'
 const GATE = 'Honda\'s tailgate drawing, mirrored.'
 const DOOR = 'Honda workshop manual, plugs and clips in the door only.'
+const ROOF = 'Honda workshop manual, the places of the lamps only.'
 const OURS = ''
 const US = 'Honda\'s drawings of the American car, mirrored.'
 const EFI = 'Honda\'s diagram for the older version with a cable throttle', MAN = 'Honda\'s circuit diagrams, May 2006', OWNER = 'one owner\'s copy of a diagram'
@@ -88,6 +89,14 @@ const RUNS: Record<string, Card> = {
   ...each(['right', 'left'], k => ['door speaker ' + k, c(`Speaker, ${k} front door`, 'guess', 'Behind the speaker, on a ribbed lead.', DOOR)]),
   ...each(['right', 'left'], k => ['door switches ' + k, c(`Window switches, ${k} front door`, 'guess', 'Behind the trim, under the switches in the armrest.', DOOR)]),
   ...each(['right', 'left'], k => ['door mirror ' + k, c(`Door mirror, ${k}`, 'guess', 'From the foot of the mirror down inside the front of the door, in a ribbed tube.', 'Honda\'s drawing of the American mirror.')]),
+  ...each(['right', 'left'], k => ['x-door-rear-' + k, c(`Rear door harness, ${k}`, 'guess', 'Through the rubber sleeve between the hinges, then back along the inside of the door behind the trim.', DOOR)]),
+  ...each(['right', 'left'], k => ['rear door window ' + k, c(`Window motor, ${k} rear door`, 'guess', 'Behind the trim, just below the motor.', DOOR)]),
+  ...each(['right', 'left'], k => ['rear door lock ' + k, c(`Door lock, ${k} rear door`, 'guess', 'From the harness back to the lock at the rear edge of the door.', DOOR)]),
+  ...each(['right', 'left'], k => ['rear door speaker ' + k, c(`Speaker, ${k} rear door`, 'guess', 'Behind the speaker, on a ribbed lead.', DOOR)]),
+  ...each(['right', 'left'], k => ['rear door switches ' + k, c(`Window switch, ${k} rear door`, 'guess', 'Behind the trim, under the switch in the armrest.', DOOR)]),
+  'x-roof': c('Roof harness', 'guess', 'On top of the roof lining, between the two lamps.', ROOF),
+  'map lamps': c('Map lamps', 'guess', 'Above the front roof lamp.', ROOF),
+  'ceiling lamp': c('Ceiling lamp', 'guess', 'Above the middle roof lamp.', ROOF),
   'fuel pump': c('Fuel pump and gauge', 'guess', 'On top of the tank, under a cover in the floor below the centre console. The fuel tank is there: leave this plug to a garage.', 'Honda workshop manual, plug and its place.', 'C217', MAN),
 }
 /** Said first in the red line: what is live or can move with the ignition off. Only the two battery cables have no fuse at all (data/circuits.json). */

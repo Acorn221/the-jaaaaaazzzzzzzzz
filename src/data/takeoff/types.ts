@@ -5,7 +5,7 @@ export type V3 = [number, number, number]
 export type Level = JobStep['level']
 export type Door = 'FR' | 'FL'
 /** Which meshes of a finder entry are meant: all of them, those on one side, those by name, those inside boxes, or by their order in the part. */
-export interface Piece { of: string; side?: 'L' | 'R'; names?: string[]; in?: [number, number, number, number, number, number][]; nth?: number[]; /** the one on this door */ panel?: Door; /** with `panel`: the group of this name on that door, for what the finder knows only by its place on the shut door */ whole?: string; /** leave out what belongs to these finder entries, which lies in the same place */ not?: string[] }
+export interface Piece { of: string; side?: 'L' | 'R'; names?: string[]; /** meshes that stay on the car */ skip?: string[]; /** what to call it once it is off, if not by its card */ label?: string; in?: [number, number, number, number, number, number][]; nth?: number[]; /** the one on this door */ panel?: Door; /** with `panel`: the group of this name on that door, for what the finder knows only by its place on the shut door */ whole?: string; /** leave out what belongs to these finder entries, which lies in the same place */ not?: string[] }
 /** One screen. `text` says one thing to do on the way off, `fit` the same thing on the way back. */
 export interface TakeStep {
   id: string; text: string; fit: string

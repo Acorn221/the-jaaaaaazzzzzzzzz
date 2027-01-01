@@ -7,6 +7,7 @@
     "dev": "vite",
     "build": "tsc --noEmit && vite build --config vite.build.config.ts",
     "release": "node src/perf/release.mjs",
+    "pages": "node src/perf/pages.mjs",
     "preview": "vite preview",
     "test": "vitest run"
   },

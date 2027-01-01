@@ -29,7 +29,7 @@ const FIRST: Record<string, string> = {
   'engine light': 'egr', 'water in boot': 'bootFloor', 'water leak': 'bootFloor', 'wet carpet': 'bootFloor', 'gearbox bearing': 'gbBearingMainFront', 'input shaft bearing': 'gbBearingMainFront',
   'whining noise': 'gbBearingMainFront', 'rebuild gearbox': 'gearCase', 'gearbox oil': 'gbFiller', 'cotter pin': 'gbCotterPin', 'ground cable': 'battery', 'glovebox': 'glovebox', 'change clutch': 'clutch', 'handbrake': 'handbrake', 'rear caliper': 'brakeR',
   'brake pads': 'brakeF', 'pollen filter': 'hvFilter', 'cabin filter': 'hvFilter', 'air filter': 'airbox', 'washer jet': 'washerBottle', 'washer fluid': 'washerBottle', 'wiper blade': 'wipers',
-  'fold seats': 'magic', 'magic seats': 'magic', 'flat tyre': 'spareWheel', 'jacking points': '', 'jack': 'toolKit', 'towing eye': '', 'obd port': '', 'airbag': 'airbag', 'airbag light': 'airbag',
+  'fold seats': 'magic', 'magic seats': 'magic', 'flat tyre': 'spareWheel', 'jacking points': '', 'jack': 'toolKit', 'towing eye': 'towingEye', 'tow hook': 'towingEye', 'seat belt': 'seatBelts', 'floor mat': 'floorMats', carpet: 'carpet', 'heel plate': 'carpet', 'door hinge': 'doorHinges', 'check strap': 'checkStrap', striker: 'striker', bulkhead: 'bulkhead', firewall: 'bulkhead', 'inner wing': 'innerWing', 'b pillar trim': 'bPillarTrim', 'obd port': '', 'airbag': 'airbag', 'airbag light': 'airbag',
   'radio': 'radio', 'remove radio': 'radio', 'door lock': 'doorLatch', 'central locking': 'doorLatch', 'wheel bearing': 'brakeF', 'drop link': 'subframe', 'drain plug': 'sump',
   'ac service port': 'acLow', 'low pressure port': 'acLow', 'high pressure port': 'acHigh', 'regas': 'acLow', 'ac charging point': 'acLow', 'ac pressure switch': 'acSwitch', 'ac pipes': 'acPipes',
   'coolant': 'coolantTank', 'ac condenser': 'acCondenser', condenser: 'acCondenser', 'rust': 'brakePipes', 'bonnet': 'bonnet', 'open bonnet': 'bonnetRelease', 'boot': 'tailgate', 'aux': 'radio', 'catalytic converter': 'catalyst',
@@ -132,4 +132,11 @@ it('puts the doors back when a view is chosen after a part was shown', () => {
 })
 it('knows which edge a panel lies at', () => {
   expect([edgeOf(8, 374, 390), edgeOf(8, 320, 844), edgeOf(516, 320, 844), edgeOf(12, 340, 1280), edgeOf(968, 300, 1280)]).toEqual(['bottom', 'left', 'right', 'left', 'right'])
+})
+it('lists the fixings and torques we hold on the cards of belts, hinges, check straps and strikers', async () => {
+  const { FIXINGS } = await import('../../data/fixings'), { holdsFor } = await import('./targets'), { torques } = await import('../numbers/lookup')
+  const on = (id: string) => FIXINGS.filter(f => [f.holds, ...(f.also ?? [])].some(h => holdsFor(h, TARGETS.get(id)!)))
+  expect(['seatBelts', 'striker', 'doorHinges', 'checkStrap'].map(id => on(id).length)).toEqual([8, 8, 24, 2])
+  for (const f of on('seatBelts')) expect(f.torque, f.id).toMatch(/^32 N·m/)
+  expect(torques.get('seatBelts')!.map(t => t.value).join()).toMatch(/32/); expect(torques.get('striker')!.map(t => t.value + t.how).join()).toMatch(/18.*US manual/)
 })

@@ -187,9 +187,9 @@ const RAW = {
   gbHeatCover: item('Heat cover, right driveshaft', 'Metal strap round the right inner joint.', `${HB} (drawing SAHEB2100)`, EST),
   gbHeatCoverBolt: item('6 mm bolts, heat cover', 'Three, 6 x 14 mm: two above and one below.', `${HB} (drawing SAHEB2100)`, 'The size is printed there. Count and positions estimated.'),
   // gear cables, gearbox end
-  gbCableClip: item('Shift cable clips', 'Two, holding the cables in the bracket. Honda says to replace them.', SH, EST),
-  gbCableWasher: item('Washers, cable ends', 'Four: on each cable end one of 1.6 mm and one of 0.5 mm, both between the eye and the split pin.', SH, `${KIT} both thicknesses. Diameters, and which of the two lies next to the eye, are estimated.`),
-  gbCotterPin: item('Split pins, cable ends', 'Two, one through each lever pin. Honda says to replace them.', SH, EST),
+  gbCableClip: item('Shift cable clips', 'Two at the gearbox, holding the cables in the bracket. A third is at the gear lever. Honda says to replace them.', SH, EST),
+  gbCableWasher: item('Washers, cable ends', 'Four: on each cable end one of 1.6 mm and one of 0.5 mm, both between the eye and the split pin. The gear lever end has one more washer.', SH, `${KIT} both thicknesses. Diameters, and which of the two lies next to the eye, are estimated.`),
+  gbCotterPin: item('Split pins, cable ends', 'Two at the gearbox, one through each lever pin. A third is at the gear lever. Honda says to replace them.', SH, EST),
   // speed sensor
   gbVssBody: item('Vehicle speed sensor', 'Counts turns of the differential for the speedometer.', CH, `${UNIT} Size estimated.`),
   gbVssRing: item('O-ring, speed sensor', 'Honda says to replace it.', CH),

@@ -1,5 +1,6 @@
 import * as THREE from 'three'
 import { ARCHES, cut, FIELDS, join, topY, type Mesh } from '../../geo/body'
+import { shelfY } from '../body/bonnetArm'
 import { COWL } from '../body/marks'
 import { merge, rbox, cyl } from '../chassis/geo'
 import { RAIL } from '../frame/rail'
@@ -85,9 +86,12 @@ const ledgeLine = () => range(-0.64, 0.64, 48).map(ledgeEdge)
 /** PHOTO (right-hand-drive car, panel off): the trough drops behind its front lip, and the wiper motor lies in it. Depth EST: down to the air conditioning pipe below. */
 const wellFloor = (z: number) => 0.9185 + 0.05 * ss(0.47, 0.53, Math.abs(z)), wiperWell = (f: number, y: number, z: number): V3[] => { const x = Math.min(f - 0.03, 1.212), t = Math.min(y - 0.041, wellFloor(z)); return [[x, y - 0.041, z], [x - 0.006, t, z]] }
 /** Closing shelf under the cowl, from the ledge's turned-down edge (25 mm below the skin) back to the bulkhead. */
-export const cowl = () => sheet(ledgeLine().map(([x, y, z]) => { const back = BAY.bulkhead + 0.012, f = Math.max(x + 0.001 - 0.01 * ss(0.57, 0.625, Math.abs(z)), back + 0.02) // drawn back at the ends, under the bonnet's rear corners
+export const cowl = () => sheet(ledgeLine().filter(p => Math.abs(p[2]) < 0.553) /* PHOTO: open at both ends, over the shelf */.map(([x, y, z]) => { const back = BAY.bulkhead + 0.012, f = Math.max(x + 0.001 - 0.01 * ss(0.57, 0.625, Math.abs(z)), back + 0.02) // drawn back at the ends, under the bonnet's rear corners
  
   return soften([[f, y - 0.023, z], [f - 0.001, y - 0.03, z], [f - 0.001, y - 0.043, z], [f - 0.018, y - 0.041, z], ...wiperWell(f, y, z), [back, Math.min(y - 0.04, topY(back, z) - 0.04, wellFloor(z)), z], [back - 0.002, Math.min(y - 0.04, topY(back, z) - 0.04), z]]) }))
+/** PHOTO (panel off, both corners): the trough ends short of the wings; a shelf behind the strut tower carries the bonnet's hinge and, on the driver's side, the wiper frame's foot. Outline EST. */
+export const hingeShelf = (s: number) => sheet(range(1.122, 1.22, 12).map(x => { const y = shelfY(x), e = 0.564 + 0.014 * Math.max(0, (x - 1.17) / 0.05); return [[y - 0.013, e - 0.004], [y - 0.004, e], [y, e + 0.004], [y, 0.59], [y, 0.61], [y, 0.63], [y, 0.6405]].map(([b, c]): V3 => [x, b, s * c]) }), s > 0)
+
 /**
  * The foot of the windscreen is closed on the cabin side. PARTS LIST: an upper dashboard panel (61100-SAA-E10ZZ) carries the glass above the bulkhead; PHOTO (scuttle panel off):
  * its painted edge runs along under the glass. Its shape on the cabin side is in no photo, so only a strip of it is drawn, just ahead of the dash pad's edge. EST.

@@ -1,3 +1,4 @@
+import { SHELL } from './shell'
 import type { PartInfo } from '../../data/parts'
 import type { Opening } from '../../store'
 import type { Box, Place } from './places'
@@ -10,7 +11,7 @@ const PIC = 'Photo and Honda drawing.'
 const both = ([a, b, c, d, e, f]: Box): Box[] => [[a, b, c, d, e, f], [a, b, -f, d, e, -c]]
 export const SPOTS: Record<string, Spot> = {
   bonnetRelease: spot('Bonnet release', 'Lever that unlocks the bonnet. The bonnet then rises a little and is held by a second catch at the front edge.', 'estimated', 'Photos. Size and position estimated.',
-    { boxes: [[0.77, 0.42, 0.66, 0.84, 0.46, 0.71]] }, { plain: true, area: 'cabin', near: 'by the driver\'s door, low down beside the sill', also: 'hood release latch lever open bonnet pull handle', reach: 'Open the driver\'s door and look low down, ahead of the seat.', from: [-0.8, 0.8, -0.6], open: ['FR'] }),
+    { boxes: [[0.77, 0.42, 0.66, 0.84, 0.46, 0.71]] }, { plain: true, area: 'cabin', near: 'by the driver\'s door, low down beside the sill', also: 'hood release latch lever open bonnet pull handle', reach: 'Open the driver\'s door and look low down, ahead of the seat.', from: [-1, 0.3, 0.2], open: ['FR'] }),
   bonnetCatch: spot('Bonnet catch', 'Holds the bonnet shut at the front edge. After pulling the release inside, lift the bonnet a little and work the safety catch here.', 'derived', 'Honda drawing. Sizes estimated.',
     { names: ['bonnet-lock'] }, { plain: true, area: 'bay', near: 'at the front edge', also: 'hood latch lock safety catch', from: [0.7, 1, 0.2] }),
   fuseBoxCabin: spot('Fuse box inside the car', 'Fuses for the cabin, behind a cover under the dash.', 'estimated', 'Two fuse diagram sites and Honda\'s drawing. Layout and exact position estimated.',
@@ -149,7 +150,7 @@ Object.assign(SPOTS, {
   wiperLever: spot('Wiper switch', 'Lever on the right of the steering column, for the wipers and washers.', 'derived', 'Photos of 2008 cars.',
     { cut: [[0.445, 0.893, 0.43, 0.55, 0.975, 0.535]] }, { plain: true, area: 'cabin', near: 'on the right of the steering column', also: 'wiper switch wiper stalk wiper lever washer switch rear wiper switch column switch combination switch', from: [-0.64, 0.53, 0.56] }, 'steering'),
   lightLever: spot('Light and indicator switch', 'Lever on the left of the steering column, for the lights and the indicators.', 'derived', 'Photos of 2008 cars.',
-    { cut: [[0.445, 0.893, 0.125, 0.55, 0.975, 0.23]] }, { plain: true, area: 'cabin', near: 'on the left of the steering column', also: 'light switch headlight switch lamp switch indicator stalk indicator lever turn signal switch dipped beam main beam high beam switch fog light switch column switch combination switch', from: [-1, 0.5, -0.35] }, 'steering'),
+    { cut: [[0.445, 0.893, 0.125, 0.55, 0.975, 0.23]] }, { plain: true, area: 'cabin', near: 'on the left of the steering column', also: 'light switch headlight switch lamp switch indicator stalk indicator lever turn signal switch dipped beam main beam high beam switch fog light switch column switch combination switch', from: [-1, 0.3, -1] }, 'steering'),
   hazardSwitch: spot('Hazard light switch', 'Red button between the two middle air vents. It makes all the indicators flash.', 'derived', 'Photos of 2008 cars.',
     { names: ['hazard-switch'] }, { plain: true, area: 'cabin', near: 'between the middle air vents', also: 'hazard switch hazard button hazard warning lights flashers four way flasher', from: [-1, 0.5, 0.1] }, 'dash'),
   luggageCover: { ...spot('Luggage cover', 'Roller cover over the boot. It pulls out from a case behind the rear seats and hooks in at each side.', 'derived', 'Photos of 2008 cars.',
@@ -160,11 +161,13 @@ Object.assign(SPOTS, {
     { names: ['aerial'] }, { plain: true, area: 'outside', near: 'at the front of the roof', also: 'antenna radio aerial roof aerial mast', reach: 'From outside.', from: [0.5, 0.6, 1], open: [] }, 'body'), quiet: true },
 } satisfies Record<string, Spot>)
 
+Object.assign(SPOTS, SHELL)
+
 /** Everyday things that are not in the model. Finding one of these says so instead of showing something else. */
 export const MISSING: { name: string; also: string; instead?: string }[] = [
   { name: 'Fuel filter', also: 'fuel petrol filter' },
   { name: 'Jack', also: 'jack scissor lifting', instead: 'toolKit' },
-  { name: 'Towing eye', also: 'tow towing eye hook' },
+  { name: 'Front towing eye', also: 'front tow towing eye hook', instead: 'frontBumper' },
   { name: 'Diagnostic socket', also: 'obd obd2 diagnostic port socket dlc' },
   { name: 'PCV valve', also: 'pcv crankcase breather positive ventilation valve' },
   { name: 'Air flow meter', also: 'maf mass air flow sensor airflow meter' },

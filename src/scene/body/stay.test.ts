@@ -6,7 +6,7 @@ import { at, depth, DOWN, HOLE, LINE, stayShapes, turnAt } from './stay'
 
 const S = stayShapes(), line: THREE.Vector3[] = []; for (let i = 1; i < LINE.length - 1; i++) for (let t = 0; t <= 1; t += 0.2) line.push(LINE[i].clone().lerp(LINE[i + 1], t))
 it('reaches the hole in the open bonnet, inside its frame', () => {
-  const d = depth(LINE[LINE.length - 1], OPEN.bonnet); expect(d).toBeGreaterThan(0.008); expect(d).toBeLessThan(0.02)
+  const [a, b] = LINE.slice(-2), d = depth(a.clone().lerp(b, (HOLE.z - a.z) / (b.z - a.z)), OPEN.bonnet); expect(d).toBeGreaterThan(0.008); expect(d).toBeLessThan(0.02)
   expect(FIELDS.bonnet(HOLE.x, topY(HOLE.x, HOLE.z), HOLE.z)).toBeLessThan(-0.01); expect(S.table[S.table.length - 1]).toBeCloseTo(0, 6)
 })
 it('lies under the shut bonnet and never comes through it', () => {

@@ -74,4 +74,18 @@ export function find(t: Target, root: THREE.Object3D): Found | null {
   const from = (m: THREE.Mesh): THREE.Mesh => (spot?.mesh.cut ? m.userData.of : m)
   return { meshes: [...new Set(list.map(x => from(x.m)))], bits: spot?.mesh.cut ? list.map(x => x.m) : undefined, box: join(look.map(x => x.b)), pair, inner: !list.some(x => seen(from(x.m))) }
 }
+/** Whether a card's thing can be hidden: not what is only a piece of a bigger mesh. */
+export const canHide = (id: string) => !SPOTS[id]?.mesh.cut
+/** The meshes of everything on the hidden list. A part goes with all it holds, a piece with a card of its own by itself.
+    `had` remembers them, because a piece found by its place would come back once the car is pulled apart or a door opens. */
+export function hiddenMeshes(ids: string[], targets: ReadonlyMap<string, Target>, root: THREE.Object3D, had: Map<string, Set<THREE.Mesh>>) {
+  for (const id of had.keys()) if (!ids.includes(id)) had.delete(id)
+  for (const id of ids) {
+    if (!canHide(id)) continue
+    const set = had.get(id) ?? new Set<THREE.Mesh>(), t = targets.get(id); had.set(id, set)
+    if (SPOTS[id]) { if (t) for (const m of find(t, root)?.meshes ?? []) set.add(m) }
+    else root.traverse(o => { if (o.userData.part === id) o.traverse(m => { if ((m as THREE.Mesh).isMesh) set.add(m as THREE.Mesh) }) })
+  }
+  return new Set([...had.values()].flatMap(s => [...s]))
+}
 export const toWorld = (p: V, root: THREE.Object3D) => new THREE.Vector3(...p).applyMatrix4(root.matrixWorld)

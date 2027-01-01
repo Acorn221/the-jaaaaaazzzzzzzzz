@@ -241,7 +241,7 @@ Column joint bolts | {28} | 8 x 1.25 mm | | 00F00000057101KDAD02 | joint-bolt-up
 @rearBeam
 Beam to bracket bolts | {69} | 12 x 1.25 mm | With the weight of the car on the wheels. | 00B44100013601KBAD04
 Support bracket bolts | {29} | 10 x 1.25 mm | | 00B44100057298KBAD01
-Weight on the beam | {9.8} | 6 x 1.0 mm | | 00B44100022501KBAD01
+Weight on the beam | {9.8} | 6 x 1.0 mm | | 00B44100022501KBAD01 | beam-weight
 Hub bolts | No torque found: the manual covers rear drums | 10 x 1.25 mm | | | rear-hub
 @rearSpring
 Damper, top nut | {29} | 10 x 1.25 mm | Hold the shaft with a hex key. With the weight of the car on the wheel. | 00B44100019102KBAD08
@@ -263,7 +263,7 @@ Torx bolts | {9.8} | | Turn them in square, so that the heads sit flat. | 00H464
 @impactSensor
 Front sensors, Torx bolts | {9.8} | | New bolts. | 00H46400027195KBAD02
 Side sensors, Torx bolt | {9.8} | | New bolt. | 00H46400055411KBAD02
-@pretensioner,beltAdjuster
+@pretensioner,beltAdjuster,seatBelts
 Front belt, upper and lower anchor bolts | {32} | 7/16-20 UNF | | K0J26273400000KDAD01 | belt-front-upper,belt-front-lower
 Rear belt, upper and lower anchor bolts | {32} | 7/16-20 UNF | | K0J26273400000KDAD02 K0J26273400000KDAD03 | belt-rear-upper,belt-rear-lower
 @seats
@@ -296,13 +296,15 @@ Mounting bolts | {9.8} | | | 00J54300065001KBAD02
 @doorLatch
 Latch screws | {5} | 6 x 1.0 mm | | 00J16126720801KBAD07
 Striker screws | {18} | 8 x 1.25 mm | Honda 2008 US manual, same bolt. | US08 1923001 1930001
+@striker
+Striker screws | {18} | 8 x 1.25 mm | Honda 2008 US manual, same bolt. | US08 1923001 1930001 | striker-front,striker-rear
 @windowRegulator
 Regulator bolts | {8} | 6 x 1.0 mm | | 00J54400020371KBAD02 | front-window
 Front glass bolts | {9.8} | 6 x 1.0 mm | | 00J54400020371KBAD01 | glass-front
 Rear glass bolts | {9.8} | 6 x 1.0 mm | | 00J54400020371KBAD04 | glass-rear
 Rear regulator bolts | {8} | 6 x 1.0 mm | | 00J54400020371KBAD09 | rear-window
 Rear glass channel, bolts and nut | {8} | 6 x 1.0 mm | | 00J54400020371KBAD05 | channel-rear
-@doorFR,doorFL,doorRR,doorRL
+@doorFR,doorFL,doorRR,doorRL,doorHinges
 Hinge bolts | No torque found
 @bonnetCatch
 Catch bolts | {9.8} | 6 x 1.0 mm | | 00J18533231801KBAD01 | bonnet-lock

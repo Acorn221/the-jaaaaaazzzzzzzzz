@@ -25,7 +25,7 @@ export function weigh(dir) {
   const own = reached(dir), js = own.assets.filter(f => /\.(js|css)$/.test(f) && !/^build\.worker|\.map$/.test(f)).map(f => [f, gzipSync(readFileSync(join(dir, 'assets', f))).length])
   // what the car's outside needs: the code that the page itself names (index.html asks for the car's file as well), every file that code loads at once, and the worker
   const early = new Set(), add = f => { if (early.has(f) || !js.some(([n]) => n === f)) return; early.add(f); if (f.endsWith('.js')) for (const m of readFileSync(join(dir, 'assets', f), 'utf8').matchAll(/(?:from|import)\s*["']\.\/([^"']+)["']/g)) add(m[1]) }
-  const page = readFileSync(join(dir, 'index.html'), 'utf8'), still = (k, room) => { const f = new RegExp(`id="still-${k}"[^>]* data-${room}="/?([^"]+)"`).exec(page)?.[1]; return f ? statSync(join(dir, f)).size : 0 }
+  const page = readFileSync(join(dir, 'index.html'), 'utf8'), still = (k, room) => { const f = new RegExp(`id="still-${k}"[^>]* data-${room}="[^"]*?(assets/[^"]+)"`).exec(page)?.[1]; return f ? statSync(join(dir, f)).size : 0 }
   for (const [f] of js) if (page.includes(`/assets/${f}`) || f.startsWith('shape.worker')) add(f)
   if (![...early].some(f => f.endsWith('.js') && readFileSync(join(dir, 'assets', f), 'utf8').includes('WebGLRenderer'))) throw new Error(`${dir}: the car's code is not among the files that index.html names, so the first view cannot be weighed`)
   const main = js.filter(([f]) => early.has(f)).reduce((t, [, n]) => t + n, 0), code = js.reduce((t, [, n]) => t + n, 0)

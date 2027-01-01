@@ -25,7 +25,7 @@ The data itself is in `src/data/rebuild.ts`. This file lists the figures, where 
 | 8 | Torques for the clutch hydraulic damper, its bracket and the banjo bolt. | A leak in the clutch line. | Honda's 2008 workshop manual for the Jazz, clutch hydraulics for right-hand drive. The damper is not in the manual pages read. |
 | 9 | Torque of the release fork pivot bolt and of the 10 mm mount studs. | Little if they stay in place. | Honda's 2008 workshop manual for the Jazz, clutch and engine mount sections. |
 | 10 | Whether the final driven gear bolts, flywheel bolts, spring washers and snap rings may be used again. | A stretched bolt can work loose inside the gearbox. | Ask the Honda parts counter. New bolts are the safe choice. |
-| 11 | 2008 part numbers for the sealing washers, O-ring, E-ring, clips, pins and driveshaft rings. | A wrong washer leaks. | Honda's 2008 UK parts list, transmission case, clutch release, shift lever and driveshaft pages, by VIN. |
+| 11 | 2008 part numbers for the 18 mm sealing washer, O-ring, E-ring, clips and driveshaft rings. | A wrong washer leaks. | Honda's 2008 UK parts list, transmission case, clutch release, shift lever and driveshaft pages, by VIN. |
 | 12 | Lengths of the gearbox-to-engine bolts and the mount bolts. | A long bolt in a short hole breaks the casting. | Push each bolt through a card with a sketch of the holes as it comes out. |
 | 13 | Wear limits for the friction dampers, synchro springs, detent springs, select spring and the bearings, and the gap of the outer 5th synchro ring against the tapered cone ring. | Wear has to be judged by eye. | Compare with a new part. Honda asks only for a check of wear and operation. |
 
@@ -235,14 +235,14 @@ Honda gives no words for these. One agent read each drawing and a second one che
 | Shift shaft oil seal, 18 x 30 x 7 mm | 91215-PHR-003 | 1 | Honda says replace |  |
 | Select lever dust seal, 16 x 23 x 5 mm | 91209-PE9-005 | 1 | Honda says replace | The 2008 list gives two numbers, 91209-PE9-003 and -005. |
 | 22 mm locknut, countershaft, left-hand | 90201-PB6-020 | 1 | Honda says replace | The 2008 list gives this number from gearbox no. 4009203, and 90201-PB6-010 up to 4009202. |
-| 14 mm washer, drain plug | not read | 1 | Honda says replace | The 2008 UK number was not read. Ask for it by VIN. Number for the 2007 US 1.5, to ask about only: 94109-14000. |
-| 20 mm washer, filler plug | not read | 1 | Honda says replace | The 2008 UK number was not read. Ask for it by VIN. Number for the 2007 US 1.5, to ask about only: 94109-20000. |
-| 12 mm washers, set screws | not read | 2 | Honda says replace | The 2008 UK number was not read. Ask for it by VIN. Number for the 2007 US 1.5, to ask about only: 94109-12000. |
+| 14 mm washer, drain plug | 94109-14000 | 1 | Honda says replace | In the 2008 UK list as the washer of the engine oil drain plug, view 85270, no. 18. |
+| 20 mm washer, filler plug | 94109-20000 | 1 | Honda says replace | Honda's standard number for a 20 mm washer. The 2008 UK list prints the size, M-2. |
+| 12 mm washers, set screws | 94109-12000 | 2 | Honda says replace | Honda's standard number for a 12 mm washer. The 2008 UK list prints the size, M-2. |
 | 18 mm washer, reversing light switch | not read | 1 | Honda says replace | The 2008 UK number was not read. Ask for it by VIN. Number for the 2007 US 1.5, to ask about only: 90401-P8A-A00. |
 | O-ring, speed sensor | not read | 1 | Honda says replace | The 2008 UK number was not read. Ask for it by VIN. Number for the 2007 US 1.5, to ask about only: 78419-S2R-003. |
 | E-ring, speed sensor gear | not read | 1 | Honda says replace | The 2008 UK number was not read. Ask for it by VIN. Number for the 2007 US 1.5, to ask about only: 78417-S2R-003. |
-| Cotter pins, gear cables, 2.0 x 18 mm | not read | 2 | Honda says replace | The 2008 UK number was not read. Ask for it by VIN. |
-| Shift cable clips | not read | 2 | Honda says replace | The 2008 UK number was not read. Ask for it by VIN. |
+| Cotter pins, gear cables at the gearbox, 2.0 x 18 mm | 94201-20180 | 2 | Honda says replace | Number from the 2008 UK list, view 85256, no. 37. A third is at the gear lever. |
+| Shift cable clips, at the gearbox | not read | 2 | Honda says replace | A third is at the gear lever. The 2008 UK number was not read. Ask for it by VIN. |
 | Slave cylinder piston cup | not read | 1 | Honda says replace | Only if the cylinder is taken apart. The number was not read. |
 | O-ring, clutch line at the slave cylinder | not read | 1 | Honda says replace | Only if the line is opened. The number was not read. |
 | Roll pins, clutch line at the slave cylinder | not read | 2 | Honda says replace | Only if the line is opened. The number was not read. |

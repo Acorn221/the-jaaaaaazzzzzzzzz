@@ -62,7 +62,7 @@ export function Fixings() {
     if (!on) return []
     if (only) return FIXINGS.filter(f => only.includes(f.id))
     const ids = new Set(shown.split(',')), own = (f: Fixing) => TARGETS.get(f.holds)?.part ?? f.holds
-    return FIXINGS.filter(f => (part ? [f.holds, ...(f.also ?? [])].some(h => holdsFor(h, TARGETS.get(part)!)) : !hidden.includes(own(f)) && ids.has(own(f) in PARTS ? own(f) : 'body')))
+    return FIXINGS.filter(f => (part ? [f.holds, ...(f.also ?? [])].some(h => holdsFor(h, TARGETS.get(part)!)) : !hidden.includes(own(f)) && !hidden.includes(f.holds) && ids.has(own(f) in PARTS ? own(f) : 'body')))
   }, [on, part, hidden, shown, only])
   const mat = useMemo(material, []), pts = useRef<THREE.Points>(null!)
   const geo = useMemo(() => {

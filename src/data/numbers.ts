@@ -746,6 +746,34 @@ Front belt with reel, right | 81450SAAE11ZA | 1
 Front belt with reel, left | 81850SAAE11ZA | 1
 Buckle, right front | 81455SAAG11ZA | 1
 Buckle, left front | 81855SAAG21ZA | 1
+@seatBelts
+Front belt with reel, right | 81450SAAE11ZA | 1
+Front belt with reel, left | 81850SAAE11ZA | 1
+Buckle, right front | 81455SAAG11ZA | 1
+Buckle, left front | 81855SAAG21ZA | 1
+Rear belt, right | 82450SAAG01ZA | 1
+Rear belt, left | 82850SAAG01ZA | 1
+Rear belt, middle | 82480SAAG01ZA | 1
+Buckle, right rear | 82455SAA004ZA | 1
+Buckle, left rear | 82855SAAG01ZA | 1
+@doorHinges
+Front right, upper | 67410S3N003ZZ | 1
+Front right, lower | 67420S3N003ZZ | 1
+Front left, upper | 67450S3N003ZZ | 1
+Front left, lower | 67460S3N003ZZ | 1
+Rear right, upper | 67910S5A003ZZ | 1
+Rear right, lower | 67920S5A003ZZ | 1
+Rear left, upper | 67950S5A003ZZ | 1
+Rear left, lower | 67960S5A003ZZ | 1
+@checkStrap
+Front right | 72340SAAJ01 | 1
+Front left | 72380SAAJ01 | 1
+Rear right | 72840SAAJ01 | 1
+Rear left | 72880SAAJ01 | 1
+@striker
+Striker | 72135S5A003
+@acLabel
+Air conditioning caution label | 80050SP0000 | 1
 @beltAdjuster
 Height adjuster | 81460S4KA02ZD | 2
 Cover | 81461S4KA02ZD | 2
@@ -1269,7 +1297,7 @@ Breather tube | 21322PWL010 | 1 | | | eu
 @gbWasherArm,gbWasher8
 Conical spring washer, 8 mm | 90412679000 | 1 | | | eu
 @gbCotterPin
-Split pin, 2.0 x 18 mm | 9420120180 | 3 | | | n
+Split pin, 2.0 x 18 mm | 9420120180 | 3 | Two at the gearbox, one at the gear lever | | n
 @gbForkBoot
 Release fork boot | 22841PWL000 | 1 | | | eu
 @gbReleaseFork

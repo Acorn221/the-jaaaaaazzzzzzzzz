@@ -6,15 +6,15 @@ import { careOf, PRACTICE, TARGETS } from './targets'
 
 /** What can hurt someone, by kind, and the cards that must say so in the notice that shows without a tap. A card that goes missing here has lost its warning in a merge: put the warning back, do not shorten the list. */
 const GROUPS: [string, string, RegExp][] = [
-  ['airbag nearby', 'steering seats seatFootCovers dash glovebox gloveInner radio cluster cabinTrim beltAdjuster wiperLever lightLever hazardSwitch', /airbag.*negative battery lead off.*at least 3 minutes.*yellow/i],
-  ['airbag itself', 'airbag sideAirbag srsUnit pretensioner impactSensor', /never knock, unplug or test.*can go off/i],
-  ['air conditioning pressure', 'compressor radiator hvEvaporator hvValve hvAcPipes hvValveCover hvSensor hvCase hvMatrix hvEvapDuct acPipes acLow acHigh acSwitch acCondenser', /air conditioning.*under pressure.*never open its pipes/i],
+  ['airbag nearby', 'steering seats seatFootCovers dash glovebox gloveInner radio cluster cabinTrim beltAdjuster wiperLever lightLever hazardSwitch bPillarTrim frontSillTrim carpet', /airbag.*negative battery lead off.*at least 3 minutes.*yellow/i],
+  ['airbag itself', 'airbag sideAirbag srsUnit pretensioner impactSensor seatBelts', /never knock, unplug or test.*can go off/i],
+  ['air conditioning pressure', 'compressor radiator hvEvaporator hvValve hvAcPipes hvValveCover hvSensor hvCase hvMatrix hvEvapDuct acPipes acLow acHigh acSwitch acCondenser acLabel', /air conditioning.*under pressure.*never open its pipes/i],
   ['hot coolant', 'radiator radiatorCap coolantTank waterPump thermostat coolantSensor hvMatrix hvMatrixCover hvHoses hvCase', /never open the cooling system while (it|the engine) is hot/i],
   ['hot oil or exhaust', 'sump gbDrain gbFiller oilFilter oilSwitch egr exhaust exhaustManifold catalyst rearSilencer o2Front o2Rear', /hot/i],
   ['fans', 'radiator radiatorCap coolantTank belt alternator compressor acCondenser', /fans can start by themselves/i],
   ['brakes', 'brakeF brakeR brakePipes servo absUnit brakePipeNuts', /press the pedal until it is hard before you drive/i],
   ['spring force', 'strut', /never undo the nut.*without a spring compressor/i], ['spring force', 'rearSpring', /support the axle.*spring can come out/i],
-  ['fuel', 'tank injectors canister purgeValve fuelCap fuelFlap', /petrol.*catches fire easily.*no flames/i],
+  ['fuel', 'tank injectors canister purgeValve fuelCap fuelFlap fillerGuard fillerConduit', /petrol.*catches fire easily.*no flames/i],
   ['fuel pressure', 'injectors', /under pressure.*spray out/i], ['rolling away', 'handbrake', /block the wheels before/i], ['falling glass', 'windowRegulator', /glass drops.*trap fingers/i], ['falling lid', 'gasStruts bonnetStay', /falls without.*hold it first/i],
   ['battery', 'battery batteryTerminals batteryTray', /negative lead off first.*both posts.*no flames.*acid/i],
   ['live cable', 'starter alternator loom', /live even with the key out.*negative battery lead/i],

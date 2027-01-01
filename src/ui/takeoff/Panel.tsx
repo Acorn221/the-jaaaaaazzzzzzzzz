@@ -77,7 +77,7 @@ function Fixes({ stop, way }: { stop: Stop; way: 'off' | 'on' }) {
   const pinned = useFound(s => s.pinned)
   return <>
     {groups(stop).map(g => { const f = g[0], tool = toolOf(f); return <div key={f.id} className={'fixrow' + (pinned && g.includes(pinned) ? ' on' : '')}><Mark kind={f.kind} guess={f.evidence.level === 'estimated'} /><div><b>{label(g, stop)}</b>{f.evidence.level === 'estimated' && <small>Position estimated</small>}{tool && <small>{f.tool || f.kind === 'clip' || f.kind === 'screw' ? tool : `${tool}. Size not known.`}</small>}{way === 'off' ? howOf(g, stop) && <small className="how">{howOf(g, stop)}</small> : f.kind !== 'clip' && <small className="how">{torqueText(f) ? `Torque: ${torqueText(f)}` : 'No torque found.'}</small>}</div></div> })}
-    {stop.more?.map(m => <div key={m.what} className="fixrow"><Mark kind={m.kind} guess /><div><b>{count(m.n, m.kind)}{groups(stop).length ? ' more' : ''}</b> {m.what.replace(/^\w+ /, '')}<small>Not marked: the exact place is not known.{!m.pull && ` Look for ${m.n > 1 ? 'them' : 'it'} before you pull.`}</small></div></div>)}
+    {stop.more?.map(m => <div key={m.what} className="fixrow"><Mark kind={m.kind} guess /><div><b>{count(m.n, m.kind)}{groups(stop).length ? ' more' : ''}</b> {m.what.replace(/^\w+ /, '')}<small>Not marked: the exact place is not known.{!m.pull && way === 'off' && ` Look for ${m.n > 1 ? 'them' : 'it'} first.`}</small></div></div>)}
   </>
 }
 function Step() {
@@ -92,7 +92,7 @@ function Step() {
       {s.plugs && <div className="fixrow"><i className="plug" aria-hidden="true" /><div><b>{u.way === 'off' ? 'Unplug' : 'Plug in'}</b>{s.plugs.map(p => <small key={p}>{p}</small>)}</div></div>}
       {s.out && <button type="button" className="big wide" onClick={() => u.set({ again: u.again + 1 })}>Show the move again</button>}
       {done && <p className="was"><span>Done</span><button type="button" onClick={() => { const k = placeKey(u.id!, u.way), p = placeOf(get()); u.set({ places: { ...u.places, [k]: { ...p, done: p.done.filter(d => d !== s.key) } } }) }}>Undo</button></p>}
-      {u.way === 'off' && !!l[i - 1]?.off && <p className="note">Already off: {list([...new Set(now.off.map(o => (o.names ? 'the thin strip under the light' : o.of === 'batteryTray' ? 'the clamp' : o.of === 'intake' ? 'the engine cover' : TARGETS.get(o.of)!.name.toLowerCase().replace('lamp', 'light'))))])}.</p>}
+      {u.way === 'off' && !!l[i - 1]?.off && <p className="note">Already off: {list([...new Set(now.off.map(o => o.label ?? (o.names ? 'the thin strip under the light' : o.of === 'batteryTray' ? 'the clamp' : o.of === 'intake' ? 'the engine cover' : TARGETS.get(o.of)!.name.toLowerCase().replace('lamp', 'light'))))])}.</p>}
       <details><summary>How we know</summary><ul className="from">{s.sources.map(k => <li key={k}>{source(k)}</li>)}</ul></details>
     </>
   )

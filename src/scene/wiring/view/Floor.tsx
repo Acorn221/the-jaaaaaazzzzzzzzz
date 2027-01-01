@@ -9,6 +9,7 @@ const no = () => {}
 export function Floor() { const g = use(built('floorWires')); return <><mesh name="floor-wires" geometry={g.s} material={plastic} raycast={no} /><mesh name="floor-wires-metal" geometry={g.m} material={metal} raycast={no} /></> }
 export function Rear() { return <mesh name="rear-wires" geometry={use(built('rearWires')).s} material={plastic} raycast={no} /> }
 export function Tank() { return <mesh name="tank-wires" geometry={use(built('tankWires')).s} material={plastic} raycast={no} /> }
+export function RoofRun() { return <mesh name="roof-wires" geometry={use(built('roofWires')).s} material={plastic} raycast={no} /> }
 /** Turns with the lid. */
 export function Gate() {
   const g = use(built('gateWires')), turn = useRef<THREE.Group>(null!), [x, y, z] = AXIS.boot

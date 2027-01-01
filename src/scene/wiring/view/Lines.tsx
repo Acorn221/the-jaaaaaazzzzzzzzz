@@ -8,7 +8,7 @@ import { CARDS, type Level } from '../../../ui/wiring/cards'
 import { pickWire, useWiring } from '../../../ui/wiring/state'
 import { AXIS, LEAN, SWING } from '../../body/hinges'
 import { carRoot } from '../../find/live'
-import { Floor, Gate, Rear, Tank } from './Floor'
+import { Floor, Gate, Rear, RoofRun, Tank } from './Floor'
 import type { Line } from './lines'
 
 const COARSE = typeof matchMedia !== 'undefined' && matchMedia('(pointer: coarse)').matches
@@ -18,15 +18,15 @@ const LOOK: Record<Level, { ink: string; edge: string; wide: number; dash: numbe
   // the other way round, pale with a dark edge, so that an estimate cannot be taken for a dashed line of the kind above
   guess: { ink: '#e8eef8', edge: '#33496f', wide: 2, dash: 5, gap: 6 },
 }
-/** Runs in the tailgate and the front doors turn with them about their hinges, as in Body.tsx. */
-const LIDS = ['boot', 'FR', 'FL'] as const, HINGE = { lids: { value: LIDS.map(() => new THREE.Matrix4()) } }, lidOf = (l: Line) => (l.lid ? LIDS.indexOf(l.lid) + 1 : 0), part = new THREE.Matrix4()
+/** Runs in the tailgate and the doors turn with them about their hinges, as in Body.tsx. */
+const LIDS = ['boot', 'FR', 'FL', 'RR', 'RL'] as const, HINGE = { lids: { value: LIDS.map(() => new THREE.Matrix4()) } }, lidOf = (l: Line) => (l.lid ? LIDS.indexOf(l.lid) + 1 : 0), part = new THREE.Matrix4()
 function swing() {
   LIDS.forEach((k, i) => {
-    const m = HINGE.lids.value[i], s = k === 'FL' ? -1 : 1, [x, y, z] = k === 'boot' ? AXIS.boot : AXIS.front, lean = k === 'boot' ? 0 : s * LEAN.front
+    const m = HINGE.lids.value[i], s = k[1] === 'L' ? -1 : 1, h = k[0] === 'R' ? 'rear' : 'front', [x, y, z] = k === 'boot' ? AXIS.boot : AXIS[h], lean = k === 'boot' ? 0 : s * LEAN[h]
     m.makeTranslation(x, y, s * z).multiply(part.makeRotationX(-lean)).multiply(k === 'boot' ? part.makeRotationZ(SWING.boot) : part.makeRotationY(SWING[k])).multiply(part.makeRotationX(lean)).multiply(part.makeTranslation(-x, -y, -s * z))
   })
 }
-const TURNED = `attribute float lid; uniform mat4 lids[ 3 ]; vec3 turned( vec3 p ) { vec4 q = vec4( p, 1.0 ); return lid < 0.5 ? p : lid < 1.5 ? ( lids[ 0 ] * q ).xyz : lid < 2.5 ? ( lids[ 1 ] * q ).xyz : ( lids[ 2 ] * q ).xyz; }`
+const TURNED = `attribute float lid; uniform mat4 lids[ 5 ]; vec3 turned( vec3 p ) { vec4 q = vec4( p, 1.0 ); return lid < 0.5 ? p : lid < 1.5 ? ( lids[ 0 ] * q ).xyz : lid < 2.5 ? ( lids[ 1 ] * q ).xyz : lid < 3.5 ? ( lids[ 2 ] * q ).xyz : lid < 4.5 ? ( lids[ 3 ] * q ).xyz : ( lids[ 4 ] * q ).xyz; }`
 /** Lines well behind the point the camera turns round are faint, or the far end of the car shows through as a tangle. `x` to `y`: distance from the eye over which they fade. */
 const DEEP = { deep: { value: new THREE.Vector2(90, 99) } }, FAINT = 0.1, FADE = `uniform vec2 deep; varying float away; float seen( float hot ) { return hot > 0.5 ? 1.0 : mix( 1.0, ${FAINT.toFixed(2)}, smoothstep( deep.x, deep.y, away ) ); }`
 /** A ribbon that always faces the eye and keeps its width on screen, with a white edge so that it shows on dark and pale parts. */
@@ -113,7 +113,7 @@ export function Lines() {
   const only = (m: THREE.ShaderMaterial) => (_: unknown, __: unknown, c: THREE.Camera) => { const v = c === camera ? 1 : 0; if (m.uniforms.show.value !== v) { m.uniforms.show.value = v; m.uniformsNeedUpdate = true } }
   return (
     <group ref={group} matrixAutoUpdate={false} visible={whole}>
-      <Suspense fallback={null}><Floor /></Suspense><Suspense fallback={null}><Rear /></Suspense><Suspense fallback={null}><Gate /></Suspense><Suspense fallback={null}><Tank /></Suspense>
+      <Suspense fallback={null}><Floor /></Suspense><Suspense fallback={null}><Rear /></Suspense><Suspense fallback={null}><Gate /></Suspense><Suspense fallback={null}><Tank /></Suspense><Suspense fallback={null}><RoofRun /></Suspense>
       {LEVELS.map((l, i) => <mesh key={l} geometry={s.geo[l]} material={mats[l]} frustumCulled={false} renderOrder={23 - i} raycast={() => {}} onBeforeRender={only(mats[l])} />)}
       <points geometry={s.plugs} material={dot} frustumCulled={false} renderOrder={24} raycast={() => {}} onBeforeRender={only(dot)} />
     </group>

@@ -53,6 +53,11 @@ it('keeps doors open and parts off in both directions', () => {
   expect(stateAt('frontBumper', 'frontBumper/bonnet')).toEqual({ open: ['bonnet'], off: [], glove: 0 })
   expect(stateAt('pollenFilter', 'pollenFilter/tray-out').glove).toBe(2)
 })
+it('names what is off by what came off', () => {
+  const off = (at: string) => stateAt(at.split('/')[0], at).off.map(o => o.label ?? o.of)
+  expect(off('coils/rear')).toContain('front 4 coils'); expect(off('coils/rear')).not.toContain('coils')
+  expect(off('cowlCover/front')).toContain('rubber seal')
+})
 it('gives no steps for dangerous work', () => {
   const shut = new Set(NOT_HERE.flatMap(n => n.cards)); for (const p of TAKE) for (const s of p.steps) for (const o of s.off ?? []) expect(shut.has(o.of), o.of).toBe(false)
   for (const n of NOT_HERE) expect(n.cards.some(c => TARGETS.has(c)), n.id).toBe(true)
@@ -60,7 +65,7 @@ it('gives no steps for dangerous work', () => {
 it('starts every job with the key out, and work near an airbag with the battery off', () => {
   for (const [id] of all) expect(route(id, 'off')[0].key).toBe('ready/key')
   // the front sensors sit behind the bumper below the headlights, the side ones and the belt tensioners at the foot of the centre pillars
-  for (const [id] of all) { const k = route(id, 'off').map(s => s.key.split('/')[1]), near = !/^(rearBumper|tailLamp|battery)/.test(id); expect(k.includes('minus'), id).toBe(near || id === 'battery'); if (near) { const w = route(id, 'off').find(s => s.id === 'minus')!; expect(w.text).toMatch(/3 minutes/); expect(w.warnOff?.join()).toMatch(/yellow/); expect(k.indexOf('minus')).toBe(2) } }
+  for (const [id] of all) { const k = route(id, 'off').map(s => s.key.split('/')[1]), near = !/^(rearBumper|tailLamp|battery|coils|cowlCover|wiperMotor)/.test(id), wipers = /^(cowlCover|wiperMotor)$/.test(id); expect(k.includes('minus'), id).toBe(near || wipers || id === 'battery'); if (wipers) { expect(k.indexOf('minus')).toBeLessThan(k.indexOf('arms')); expect(route(id, 'off').find(s => s.id === 'minus')!.tipOff).toMatch(/our advice/); const on = route(id, 'on').map(s => s.id); expect(on.indexOf('park')).toBe(on.indexOf('arms') - 1); expect(route(id, 'off').find(s => s.id === 'arms')!.warnings?.join()).toMatch(/pocket/) }; if (near) { const w = route(id, 'off').find(s => s.id === 'minus')!; expect(w.text).toMatch(/3 minutes/); expect(w.warnOff?.join()).toMatch(/yellow/); expect(k.indexOf('minus')).toBe(2) } }
   for (const id of ['gloveInner', 'pollenFilter', 'doorTrim-R', 'mirror-L']) { const k = route(id, 'off').map(s => s.key); expect(k.slice(0, 3)).toEqual(['ready/key', 'lead/bonnet', 'lead/minus']); expect(route(id, 'on').map(s => s.key).slice(-3)).toEqual(['lead/minus', 'lead/bonnet', 'ready/key']) }
 })
 it('has the lights tried after they are plugged in and before the bumper covers them', () => {

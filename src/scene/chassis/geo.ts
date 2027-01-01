@@ -76,7 +76,7 @@ const BENDS = FLOOR.flatMap(([x, y], i) => {
 /** The same profile with its bends rounded. */
 const roundAt = (x: number) => { let y = floorAt(x); for (const { x: c, d, w } of BENDS) if (Math.abs(x - c) < w) y += (d * (w - Math.abs(x - c)) ** 2) / (4 * w); return y }
 /** Opening in the toe board for the steering shaft: half its size, and where the shaft crosses. From BOARD in rack/layout.ts; the grommet there covers it. */
-const SHAFT_HOLE = { z: 0.2534, half: 0.026, t: 0.1836 }
+const SHAFT_HOLE = { z: 0.2465, half: 0.026, t: 0.1836 }
 /** Linear table, x falling. */
 const table = (t: [number, number][]) => (x: number) => { if (x >= t[0][0]) return t[0][1]; for (let i = 1; i < t.length; i++) { const [a, u] = t[i - 1], [b, v] = t[i]; if (x >= b) return v + ((u - v) * (x - b)) / (a - b) } return t[t.length - 1][1] }
 /** Floor over the tank, metres above the base line. CHART: HUMP is the drawing's middle contour, SPINE its top one, read to about 5 mm. EST: which part of the width each belongs to. */
@@ -115,7 +115,9 @@ export const PRESS = {
   wellRibs: { at: [[-64, 0.016, 0.375], [-42, 0.016, 0.375], [38, 0.011, 0.335], [51, 0.011, 0.335], [63, 0.011, 0.335]] as V3[], h: 0.005 },
   /** wall beside the rear footwell, drawn in at the rear corner over the front end of the rear side rail. Inner edge by x: PHOTO (left side of a 2007 US car from below, about 15 mm); height CHART */
   side: { x: [-0.3, -0.6, -0.76], z: [0.647, 0.645, 0.594], y: CHART_BASE + 0.114 },
-  discs: [[0.242, 0.302, 0.085], [0.242, -0.338, 0.085], [0.192, 0, 0.082]] as V3[],
+  discs: [[0.242, 0.302, 0.085], [0.242, -0.338, 0.085]] as V3[], // the third circle in the chart is the opening over the fuel pump: pumpCover.ts
+  /** the carpet lies over that cover and the lead on it: x, z, radius where the rise starts to fall and where it ends, height (EST) */
+  overPump: [0.192, 0, 0.076, 0.086, 0.003],
 }
 const ease = (a: number, b: number, v: number) => { const t = Math.min(1, Math.max(0, (v - a) / (b - a))); return t * t * (3 - 2 * t) }
 const SIDE_W = 0.024
@@ -146,6 +148,7 @@ export function floorTop(x: number, z: number, steel = true) {
   }
   if (z > 0.4 && x < CHANNEL.x[0] && x > -0.79) { const e = CHANNEL.inner(x); y = Math.max(y, y + (CHANNEL.roof - y) * ease(e - CHANNEL.w, e, z) * ease(CHANNEL.x[0], CHANNEL.x[1], x)) }
   if (x < PRESS.side.x[0] && x > -0.79) { const e = sideEdge(x); y = Math.max(y, y + (PRESS.side.y - y) * ease(e - SIDE_W, e, Math.abs(z)) * ease(PRESS.side.x[0], PRESS.side.x[1], x)) }
+  if (!steel) { const [cx, cz, a, b, h] = PRESS.overPump, d = Math.hypot(x - cx, z - cz); if (d < b) y += h * (1 - ease(a, b, d)) }
   if (!steel && x < -0.634 && x > -0.81) y = Math.max(y, y + (0.395 - ((-0.68 - Math.min(x, -0.68)) * -0.05) - y) * ease(-0.634, -0.68, x)) // the carpet stands clear of the steel at the heel step (PHOTO, Honda's side view with the cushions up: top edge at x -0.68, 0.02 either way)
   if (steel) {
     for (const [cx, cz, r, h] of PRESS.dishes) { const d = Math.hypot(x - cx, z - cz); if (d < r + 0.02) y += (h - y) * (1 - ease(r, r + 0.02, d)) }

@@ -1,8 +1,10 @@
 /* Takes the still pictures that index.html shows until the car is up, from a running page. `npm run release` does this for every
    release and puts them into that release only, never into the source, so that they cannot show an old car.
    playwright-core is not a dependency of this project: set PLAYWRIGHT to the path of its index.mjs. */
-import { readFileSync } from 'node:fs'
-import { dirname, join } from 'node:path'
+import { createHash } from 'node:crypto'
+import { existsSync, readFileSync, statSync, writeFileSync } from 'node:fs'
+import { createServer } from 'node:http'
+import { dirname, join, sep } from 'node:path'
 import { fileURLToPath } from 'node:url'
 
 const src = join(dirname(fileURLToPath(import.meta.url)), '..'), fit = readFileSync(join(src, 'scene/find/fit.ts'), 'utf8')
@@ -14,7 +16,7 @@ if (![...at, ...look, fov].every(Number.isFinite)) throw new Error('stills.mjs c
 const KINDS = { wide: 1200, side: 1000, tall: 3000 }, LOOKS = { '': 'high', '-phone': 'phone' }
 export async function shoot(address) {
   let lib; try { lib = await import(process.env.PLAYWRIGHT ?? 'playwright-core') } catch { throw new Error('The still pictures need playwright-core. Set PLAYWRIGHT to the path of its index.mjs.') }
-  const b = await (lib.chromium ?? lib.default.chromium).launch({ timeout: 250000, executablePath: process.env.CHROME ?? process.env.HOME + '/.cache/ms-playwright/chromium_headless_shell-1255/chrome-headless-shell-linux64/chrome-headless-shell', args: ['--use-angle=gl-egl', '--ignore-gpu-blocklist'] })
+  const b = await (lib.chromium ?? lib.default.chromium).launch({ timeout: 250000, executablePath: process.env.CHROME ?? process.env.HOME + '/.cache/ms-playwright/chromium_headless_shell-1255/chrome-headless-shell-linux64/chrome-headless-shell', args: process.env.CHROME_ARGS?.split(' ') ?? ['--use-angle=gl-egl', '--ignore-gpu-blocklist'] })
   const out = {}
   try {
     for (const [name, high] of Object.entries(KINDS)) for (const [room, quality] of Object.entries(LOOKS)) {
@@ -31,4 +33,23 @@ export async function shoot(address) {
     }
   } finally { await b.close() }
   return out
+}
+/** Takes the pictures of the build in `dir` and names them in its index.html. `base` is the folder the page will be served from. */
+export async function put(dir, base = '/') {
+  const file = join(dir, 'index.html'), blank = readFileSync(file, 'utf8'), place = k => `id="still-${k}" `
+  if (!Object.keys(KINDS).every(k => blank.includes(place(k)))) throw new Error('index.html has changed: stills.mjs no longer finds the places of the still pictures.')
+  // a small server of its own, on any free port of this machine only: vite allows one preview per project, and that is the one people use
+  const TYPES = { html: 'text/html', js: 'text/javascript', css: 'text/css', webp: 'image/webp' }
+  const own = createServer((q, a) => {
+    const p = new URL(q.url, 'http://x').pathname, f = join(dir, p === base ? 'index.html' : p.startsWith(base) ? p.slice(base.length) : 'none')
+    if (!f.startsWith(dir + sep) || !existsSync(f) || !statSync(f).isFile()) { a.writeHead(404).end(); return }
+    a.writeHead(200, { 'content-type': TYPES[f.split('.').pop()] ?? 'application/octet-stream' }).end(readFileSync(f))
+  })
+  try {
+    await new Promise((ok, no) => { own.once('error', no); own.listen(0, '127.0.0.1', ok) })
+    const pictures = await shoot(`http://127.0.0.1:${own.address().port}${base}`); let page = blank
+    for (const [k, d] of Object.entries(pictures)) { const f = `assets/${k}-${createHash('sha256').update(d).digest('hex').slice(0, 8)}.webp`, p = place(k.replace('-phone', '')); writeFileSync(join(dir, f), d); page = page.replace(p, `${p}${k.endsWith('-phone') ? 'data-phone' : 'data-all'}="${base}${f}" `) }
+    writeFileSync(file, page)
+  } catch (e) { console.log(`Built without the still picture: ${String(e.message).split('\n')[0]}`) }
+  own.closeAllConnections(); own.close()
 }

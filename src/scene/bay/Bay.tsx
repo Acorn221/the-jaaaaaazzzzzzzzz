@@ -15,7 +15,7 @@ import { BRAKE_NUTS, brakeFlange, clutch, MASTER, SLAVE_PORT, studNut } from './
 import { decal, lock, lockCable, railFittings } from './front'
 import { Tap } from '../find/Tap'
 import { Nose } from './Nose'
-import { bulkhead, cowl, insulation, mountPocket, wingBolts, wingEdge, wingSkin, wingTops, wingWelds } from './panels'
+import { bulkhead, cowl, hingeShelf, insulation, mountPocket, wingBolts, wingEdge, wingSkin, wingTops, wingWelds } from './panels'
 import { blades, FAN_X, FANS, RAD, radiator, TUBES } from './radiator'
 import { frontRails } from '../frame/rail'
 import { DAMPER } from '../gearbox/extras'
@@ -62,7 +62,7 @@ export function build() {
   const [sx, sy, sz] = B.servo, [rx, ry, rz] = B.brakeRes, [cx, cy, cz] = B.clutchRes, [wx, wy, wz] = B.washerCap, [qx, qy, qz] = B.radCap, [mx, my, mz] = B.resonator, R = B.radiatorX
   const dish = (r: number, h: number, n: number) => merge([latheY([[0.0001, h], [r * 0.86, h], [r * 0.95, h * 0.94], [r, h * 0.78], [r, 0], [r * 0.9, 0]]), ...Array.from({ length: n }, (_, i) => rbox(0.003, h * 0.85, 0.004, 0.001, 1).translate(r, h * 0.45, 0).rotateY((i / n) * 2 * PI))])
   return {
-    wings: merge([wingTops(), frontRails(1.59), wingEdge(), wingWelds()]), wingSkin: wingSkin(), wingBolts: wingBolts(),
+    wings: merge([wingTops(), frontRails(1.59), wingEdge(), wingWelds(), hingeShelf(1), hingeShelf(-1)]), wingSkin: wingSkin(), wingBolts: wingBolts(),
     plate: decal(0.066, 0.186, 1.75, 1.7165), acLabel: decal(-0.142, -0.08, 1.745, 1.72), ...rails(), ...latch(), ...cable(), ...clutch(PIPE, HOSE, LAST),
     pocket: mountPocket(), cowl: cowl(), seal: merge(pipeGrommets()), bulkhead: bulkhead(), felt: insulation(),
     // battery

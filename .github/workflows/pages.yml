@@ -1,0 +1,65 @@
+name: Test and publish
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: pages-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    strategy:
+      fail-fast: false
+      matrix:
+        part: [1, 2, 3, 4]
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with: { node-version: 26, cache: npm }
+      - run: npm ci --no-audit --no-fund
+      - run: npx vitest run --shard=${{ matrix.part }}/4
+
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with: { node-version: 26, cache: npm }
+      - run: npm ci --no-audit --no-fund
+      - run: npx tsc --noEmit
+      # the ready-made shapes: only those whose source changed are built again
+      - uses: actions/cache@v6
+        with:
+          path: node_modules/.cache/shapes
+          key: shapes-${{ hashFiles('src/**') }}
+          restore-keys: shapes-
+      # only for the pictures shown while the car loads; the page works without them
+      - run: npm install --no-save --no-audit --no-fund --ignore-scripts playwright-core
+      - run: npm run pages -- "/${{ github.event.repository.name }}/"
+        env:
+          CHROME: /usr/bin/google-chrome
+          CHROME_ARGS: --use-angle=swiftshader --enable-unsafe-swiftshader --ignore-gpu-blocklist
+      - uses: actions/upload-pages-artifact@v5
+        if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+        with: { path: dist/pages }
+
+  publish:
+    needs: [test, build]
+    if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+    runs-on: ubuntu-latest
+    permissions: { pages: write, id-token: write }
+    environment:
+      name: github-pages
+      url: ${{ steps.go.outputs.page_url }}
+    steps:
+      - id: go
+        uses: actions/deploy-pages@v5

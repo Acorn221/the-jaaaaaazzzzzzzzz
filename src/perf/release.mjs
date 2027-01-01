@@ -2,12 +2,10 @@
    The old version stays up until the new one is complete and within budget. Every version keeps its own folder in dist; nothing is deleted. The dev server on 5199 is not touched. */
 import { execFileSync, spawn } from 'node:child_process'
 import { cpSync, existsSync, mkdirSync, openSync, readdirSync, readFileSync, renameSync, statSync, symlinkSync, writeFileSync } from 'node:fs'
-import { createServer } from 'node:http'
-import { dirname, join, sep } from 'node:path'
+import { dirname, join } from 'node:path'
 import { fileURLToPath } from 'node:url'
-import { createHash } from 'node:crypto'
 import { over, weigh } from './bake/budget.mjs'
-import { shoot } from './stills.mjs'
+import { put } from './stills.mjs'
 
 const PORT = +(process.env.PORT ?? 5200), DAY = 864e5
 const root = join(dirname(fileURLToPath(import.meta.url)), '../..'), dist = join(root, 'dist'), name = `v-${new Date().toISOString().slice(0, 19).replace(/\D/g, '')}`, next = join(dist, name), site = join(dist, 'site')
@@ -21,23 +19,7 @@ if (there !== null && !there.includes('Honda Jazz')) { console.error(`Port ${POR
 run('tsc', '--noEmit')
 run('vite', 'build', '--config', 'vite.build.config.ts', '--outDir', `dist/${name}`, '--logLevel', 'error')
 // The still pictures are taken from this very build, so that they never show an old car. Without a browser on this machine the page goes up without them.
-{ const file = join(next, 'index.html'), blank = readFileSync(file, 'utf8'), place = k => `id="still-${k}" `
-  if (!['wide', 'side', 'tall'].every(k => blank.includes(place(k)))) { console.error('index.html has changed: release.mjs no longer finds the places of the still pictures.'); process.exit(1) }
-  // a small server of its own, on any free port of this machine only: vite allows one preview per project, and that is the one people use
-  const TYPES = { html: 'text/html', js: 'text/javascript', css: 'text/css', webp: 'image/webp' }
-  const own = createServer((q, a) => {
-    const p = new URL(q.url, 'http://x').pathname, f = join(next, p === '/' ? 'index.html' : p)
-    if (!f.startsWith(next + sep) || !existsSync(f) || !statSync(f).isFile()) { a.writeHead(404).end(); return }
-    a.writeHead(200, { 'content-type': TYPES[f.split('.').pop()] ?? 'application/octet-stream' }).end(readFileSync(f))
-  })
-  try {
-    await new Promise((ok, no) => { own.once('error', no); own.listen(0, '127.0.0.1', ok) })
-    const pictures = await shoot(`http://127.0.0.1:${own.address().port}/`); let page = blank
-    for (const [k, d] of Object.entries(pictures)) { const f = `assets/${k}-${createHash('sha256').update(d).digest('hex').slice(0, 8)}.webp`, p = place(k.replace('-phone', '')); writeFileSync(join(next, f), d); page = page.replace(p, `${p}${k.endsWith('-phone') ? 'data-phone' : 'data-all'}="/${f}" `) }
-    writeFileSync(file, page)
-  } catch (e) { console.log(`Built without the still picture: ${String(e.message).split('\n')[0]}`) }
-  own.closeAllConnections(); own.close()
-}
+await put(next)
 const w = weigh(next), bad = over(w)
 for (const [k, v] of Object.entries(w)) console.log(`${k}: ${Math.round(v)}`)
 if (bad.length) { console.error(`Over budget, so the old version stays up:\n${bad.join('\n')}`); process.exit(1) }

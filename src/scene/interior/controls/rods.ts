@@ -25,7 +25,7 @@ export const PAD_Y = 0.455, BRAKE_Y = 0.445
  * Lower joint of the steering column, car axes, EST: beyond the pads, close to the toe board, so that the shaft crosses the pedal arms high up and a
  * 100 mm wide shoe has room on either pad (clear.test.ts). The pinion in chassis/rack/layout.ts points at it.
  */
-export const JOINT_LOW: V3 = [1.0146, 0.4964, 0.2902]
+export const JOINT_LOW: V3 = [1.0146, 0.4964, 0.2802]
 /** Lower end of the steering column, 0.36 down from the wheel (EST) */
 export const COLUMN_END = 0.36, SHAFT_TOP: V3 = [WHEEL.at[0] + COLUMN_END * Math.cos(WHEEL.tilt), WHEEL.at[1] - COLUMN_END * Math.sin(WHEEL.tilt), WHEEL.z]
 /** Clutch pad's face: 150 mm high with a stroke of 130 to 140 mm (MANUAL, right-hand drive); its level is EST, see Controls.tsx */

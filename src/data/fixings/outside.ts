@@ -59,7 +59,7 @@ export const OUTSIDE: Fixing[] = [
   ...set('nut', 'Front wiper arm, nut', 'wiperMotor', { also: ['wipers'], torque: '18 N·m', how: 'Prise the cap off the foot of the arm. Mark where the blade lies on the glass first, then rock the arm loose.', level: 'derived', note: 'Honda workshop manual (2002 to 2005).' }, [
     ['wiper-nut-driver', [1.178, 1.0083, 0.5928], [0.2615, 0.9518, 0.1602]], ['wiper-nut-passenger', [1.2844, 1.0276, 0.1105], [0.243, 0.9696, 0.0287]]]),
   ...set('bolt', 'Front wiper linkage, bolt', 'wiperMotor', { torque: '9.8 N·m', how: 'Take off both arms and the cover below the windscreen first.', level: 'derived', note: 'Honda workshop manual (2002 to 2005).' }, [
-    ['wiper-frame-1', [1.1583, 0.973, 0.6196], [0, 1, 0]], ['wiper-frame-2', [1.2597, 0.9842, 0.066], [0, 1, 0]]]),
+    ['wiper-frame-1', [1.183, 0.9195, 0.578], [0, 1, 0]], ['wiper-frame-2', [1.2597, 0.9842, 0.066], [0, 1, 0]]]),
   ...set('screw', 'Front wiper motor, screw', 'wiperMotor', { how: 'Take the whole linkage out first. Mark the angle of the crank before undoing its nut.', level: 'estimated', note: 'Honda workshop manual (2002 to 2005). Position estimated.' }, [
     ['wiper-motor-1', [1.226, 0.9685, 0.396], [0, 1, 0]], ['wiper-motor-2', [1.226, 0.9685, 0.422], [0, 1, 0]]]),
   ...set('nut', 'Rear lamp, nut below the lamp', 'tailLamps', { how: 'The rear bumper has to be off to reach these.', level: 'estimated', note: 'Honda workshop manual (2002 to 2005) draws 2 nuts and a screw at a small bracket under each lamp.' }, [
