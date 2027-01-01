@@ -202,6 +202,8 @@ select.btn{appearance:auto;padding:0 8px}
 .fix.guess path,.fix.guess circle{fill:#fff;stroke-dasharray:3 1.8;stroke-width:1.6}
 .fix.guess .in{stroke:#1b2f66;stroke-dasharray:none}
 .fix.guess .hole{stroke:#1b2f66;stroke-width:1.4;stroke-dasharray:none}
+.slice{width:min(420px,100%);display:grid;gap:10px}
+.slice .head{margin:0}
 .legend{width:min(420px,100%);max-height:38vh}
 .legend .head{margin-bottom:6px}
 .kinds{display:flex;flex-wrap:wrap;gap:4px 16px;margin-bottom:8px}
@@ -240,7 +242,8 @@ select.btn{appearance:auto;padding:0 8px}
   .top .btn{padding:0 7px}.top .seg button{padding:0 6px}
   .top .pick{width:78px;padding:0 2px}
   .part .act{margin:8px 0 0}.part.more .act{margin:0 0 12px}
-  .legend{width:100%}
+  .legend,.slice{width:100%}
+  .hud:has(.part.more) .slice,.hud:has(.options) .slice{display:none}
   .legend.own p{display:none}.legend.one p{display:flex}
   .hud:has(.part.more) .legend.own{display:none}
 }

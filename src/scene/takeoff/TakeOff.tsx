@@ -62,7 +62,7 @@ export function TakeOff() {
   // take over the view, and give everything back at the end
   useEffect(() => {
     const { body, casing, explode, fixings, view, solo, open, hidden } = useUI.getState(), glove = useGlove.getState().step
-    const mine = () => useUI.getState().set({ body: 'solid', casing: 'solid', explode: 0, fixings: false, view: 'car', selected: null, focus: null, solo: 'auto', specs: false, before: null, hidden: [], open: shut })
+    const mine = () => useUI.getState().set({ slice: null, body: 'solid', casing: 'solid', explode: 0, fixings: false, view: 'car', selected: null, focus: null, solo: 'auto', specs: false, before: null, hidden: [], open: shut })
     mine(); useWiring.setState({ on: false, picked: null }); let left = false
     const stop = useUI.subscribe((u, was) => {
       if (u.viewTick !== was.viewTick || u.mode !== was.mode || u.shot !== was.shot) { left = true; closeTake(); return }

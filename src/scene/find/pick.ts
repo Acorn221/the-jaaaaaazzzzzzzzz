@@ -3,6 +3,7 @@ import { useUI } from '../../store'
 import { useActs } from '../../ui/find/acts'
 import { SPOTS } from '../../ui/find/spots'
 import { TARGETS } from '../../ui/find/targets'
+import { cutAway } from '../slice/plane'
 import { boxOf, find, panelOf, partOf, seen } from './live'
 
 /** Which of these finder entries a click on this mesh means, or null. */
@@ -32,12 +33,12 @@ export function clickCar(e: { delta: number; object: Object3D; point: Vector3; s
   if (id || ![(e.object as Mesh).material].flat().some(m => m.transparent)) e.stopPropagation()
 }
 /** Three's ray also hits what is not shown, or is faded because it stands in front of a part. A click passes through both. What is marked `felt` is meant to be hit without being shown: the larger targets round the knobs. */
-export const drawn = (hits: Intersection[], faded: (m: Mesh['material']) => boolean = () => false) => hits.filter(h => !faded((h.object as Mesh).material) && seen(h.object.userData.felt ? h.object.parent : h.object))
+export const drawn = (hits: Intersection[], faded: (m: Mesh['material']) => boolean = () => false) => hits.filter(h => !cutAway(h.point) && !faded((h.object as Mesh).material) && seen(h.object.userData.felt ? h.object.parent : h.object))
 /** The nearest thing a ray meets that is drawn and solid, in a <Part> or not. Glass and what is faded out of the way are looked through. */
 export function surface(root: Object3D, ray: Raycaster): Intersection | null {
   const hits: Intersection[] = [], solid = (m: Mesh) => [m.material].flat().some(q => q.visible && q.colorWrite && !q.transparent)
   const walk = (o: Object3D) => { if (!o.visible) return; if ((o as Mesh).isMesh && o.layers.test(ray.layers) && solid(o as Mesh)) o.raycast(ray, hits); o.children.forEach(walk) }
-  walk(root); let best: Intersection | null = null; for (const h of hits) if (!best || h.distance < best.distance) best = h
+  walk(root); let best: Intersection | null = null; for (const h of hits) if ((!best || h.distance < best.distance) && !cutAway(h.point)) best = h
   return best
 }
 /** What the ray of a click meets for the handler above: only meshes outside every <Part>, since the parts test their own. Without this each mesh would be tested twice. The `false` tells three not to go on to the children. */

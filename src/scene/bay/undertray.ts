@@ -108,6 +108,13 @@ export type HeadKind = 'clip' | 'screw'
 export const clipHead = () => merge([cyl(0.0092, 0.0018, 28, 0.0098).translate(0, -0.0009, 0), cyl(0.0052, 0.0012, 20, 0.0056).translate(0, -0.0022, 0), rbox(0.0062, 0.0006, 0.0011, 0.0002, 1).translate(0, -0.0029, 0)])
 /** Cross-head screw with its fixed washer, facing -y. */
 export const screwHead = () => merge([cyl(0.008, 0.0012, 28).translate(0, -0.0006, 0), cyl(0.0048, 0.0026, 24, 0.0054).translate(0, -0.0024, 0), rbox(0.0058, 0.0006, 0.0011, 0.0002, 1).translate(0, -0.0038, 0), rbox(0.0011, 0.0006, 0.0058, 0.0002, 1).translate(0, -0.0038, 0)])
+/** Pan head of a self-tapping screw on its washer, facing -y, with a real cross cut into it: for screws looked at from close by. */
+export const crossHead = () => {
+  const w = 0.00075, l = 0.0029, hole = new THREE.Path([[w, l], [w, w], [l, w], [l, -w], [w, -w], [w, -l], [-w, -l], [-w, -w], [-l, -w], [-l, w], [-w, w], [-w, l]].map(([x, y]) => new THREE.Vector2(x, y)))
+  const s = new THREE.Shape(); s.absarc(0, 0, 0.0046, 0, Math.PI * 2); s.holes.push(hole)
+  const pan = new THREE.ExtrudeGeometry(s, { depth: 0.0016, bevelEnabled: true, bevelThickness: 0.0007, bevelSize: 0.0006, bevelSegments: 2, curveSegments: 10 })
+  return merge([cyl(0.008, 0.0012, 28).translate(0, -0.0006, 0), pan.rotateX(Math.PI / 2).translate(0, -0.0012, 0)])
+}
 /** Where each head sits, car axes. The tab clips and screws go up through the bumper's lip, so they sit under it. */
 export const HEADS: { id: string; kind: HeadKind; at: V3 }[] = [-1, 1].flatMap(s => {
   const n = s < 0 ? 'L' : 'R', on = ([x, z]: P2, y: number): V3 => [x, y, s * z]
@@ -120,6 +127,6 @@ export const HEADS: { id: string; kind: HeadKind; at: V3 }[] = [-1, 1].flatMap(s
 /** All heads of one kind as one mesh. */
 export const heads = (kind: HeadKind) => { const g = kind === 'clip' ? clipHead() : screwHead(); return merge(HEADS.filter(h => h.kind === kind).map(h => g.clone().translate(...h.at))) }
 /** A screw or clip head at each place, turned so that it faces `out`. */
-export const headsAt = (list: { at: V3; out: V3 }[], kind: HeadKind = 'screw') => { const g = kind === 'clip' ? clipHead() : screwHead(), q = new THREE.Quaternion(), d = new THREE.Vector3(0, -1, 0); return merge(list.map(f => g.clone().applyQuaternion(q.setFromUnitVectors(d, new THREE.Vector3(...f.out))).translate(...f.at))) }
+export const headsAt = (list: { at: V3; out: V3 }[], kind: HeadKind | 'cross' = 'screw') => { const g = kind === 'clip' ? clipHead() : kind === 'cross' ? crossHead() : screwHead(), q = new THREE.Quaternion(), d = new THREE.Vector3(0, -1, 0); return merge(list.map(f => g.clone().applyQuaternion(q.setFromUnitVectors(d, new THREE.Vector3(...f.out))).translate(...f.at))) }
 /** MANUAL: the small tabs under the rear bumper that its two lower clips go through. Size EST. */
 export const rearTabs = (list: { at: V3 }[]) => merge(list.map(({ at: [x, y, z] }) => rbox(0.036, 0.003, 0.034, 0.001).translate(x, y + 0.0016, z)))

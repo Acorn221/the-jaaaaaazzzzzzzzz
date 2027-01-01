@@ -30,3 +30,12 @@ describe('clips, screws and bolts', () => {
   })
   it('a torque always names where it came from', () => { for (const f of FIXINGS) if (f.torque) expect(/manual|Honda/.test(f.evidence.note), f.id).toBe(true) })
 })
+
+it('the bumper screws sit inside the wheel arches, never on the paint', () => {
+  const own = FIXINGS.filter(f => /^(rear-arch-screw|rear-side-screw|bumper-arch)-/.test(f.id)); expect(own.length).toBe(10)
+  for (const f of own) {
+    const hub = f.at[0] > 0 ? 1.215 : -1.235, in_ = [hub - f.at[0], 0.285 - f.at[1]], n = Math.hypot(...in_)
+    expect((f.out[0] * in_[0] + f.out[1] * in_[1]) / n, f.id).toBeGreaterThan(0.85) // they face the wheel
+    expect(Math.abs(f.out[2]), f.id).toBeLessThan(0.3)
+  }
+})

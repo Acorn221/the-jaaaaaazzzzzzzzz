@@ -20,6 +20,7 @@ A model of the first-generation Jazz, inside and out, for finding parts and seei
 - **Zoom:** scroll or pinch, towards what you point at.
 - **Move sideways:** drag with the right button, or hold Shift, or use two fingers.
 - **Underneath:** pick it under "Look round", or drag down to the floor and then drag again.
+- **Slice:** More > "Slice through the car" cuts it lengthways, across or level. Move the slider to go through it.
 
 ## Before you pick up a spanner
 

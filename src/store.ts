@@ -5,7 +5,10 @@ export type Opening = 'FL' | 'FR' | 'RL' | 'RR' | 'bonnet' | 'boot' | 'flap'
 export type Solo = 'auto' | 'ghost' | 'only'
 /** What to go back to after being taken to a part. */
 export interface Before { cam: number[]; off: [number, number]; ui: Pick<UI, 'body' | 'casing' | 'explode' | 'open' | 'view'> }
+/** A flat cut through the car: across it (x), along it (z) or level (y), at so many metres in car axes. `side` is the half that stays. */
+export interface Slice { axis: 'x' | 'y' | 'z'; at: number; side: 1 | -1 }
 export interface UI {
+  slice: Slice | null
   mode: 'workshop' | 'drive'
   body: 'solid' | 'xray' | 'frame' | 'off'
   casing: 'solid' | 'cutaway' | 'glass' | 'off'
@@ -39,7 +42,7 @@ const LOOK: Record<View, Partial<UI>> = {
   rear: { body: 'solid', explode: 0, open: { ...shut, boot: true } },
 }
 export const useUI = create<UI>(set => ({
-  mode: 'workshop', body: 'solid', casing: 'solid', explode: 0, slow: 0.05, open: shut,
+  slice: null, mode: 'workshop', body: 'solid', casing: 'solid', explode: 0, slow: 0.05, open: shut,
   lights: false, indicator: 0, hazard: false, fog: false, wipers: false, selected: null, focus: null, solo: 'auto', hidden: [], fixings: false, shot: 0, before: null, view: 'car', viewTick: 0,
   auto: true, sound: false, specs: false, hand: false,
   set: p => set(p),

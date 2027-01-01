@@ -5,7 +5,7 @@ import type { UI } from '../store'
 export const INSIDE = new Set<string>(['piston', 'valveIn', 'valveEx', 'rocker', 'mainshaft'])
 
 /** Nothing picked, ghosted or hidden by hand: any of those can open a view of what lies behind. */
-const untouched = (u: UI) => u.selected === null && !(u as { hidden?: string[] }).hidden?.length
+const untouched = (u: UI) => u.selected === null && !u.slice && !(u as { hidden?: string[] }).hidden?.length
 /** True when the closed casings hide everything in INSIDE: nothing cut, glazed, removed, pulled apart or picked. */
 export const sealed = (u: UI) => u.casing === 'solid' && u.explode === 0 && untouched(u)
 

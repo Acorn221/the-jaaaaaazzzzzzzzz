@@ -15,6 +15,8 @@ type G = THREE.BufferGeometry
 export const FOLD = { x: -1.0, y: DIM.floorY - 0.003 }, LIFT = 0.64
 /** Upper end of the cord, measured from the fold: back, down, across */
 export const CORD: V3 = [-0.735, -0.016, -0.125]
+/** Turn of the cord against the lid, which is open by the share k. Lifted, it hangs straight down. Shut, there are 3 cm between lid and steel: it lies folded forward under the lid. */
+export const cordTurn = (k: number) => k * LIFT + 1.5 * Math.max(0, 1 - k / 0.35)
 /** Rear edge: how far back from the fold the lid may reach at each distance from the middle, so that it rises past the load lip, the tailgate's seal and the side trims.
     CALCULATED from this model's own trims, swept through every angle, less 4 mm; only the parts under the lip are cut back, where nobody sees it. */
 const REACH: V2[] = [[0, 0.754], [0.12, 0.75], [0.2, 0.747], [0.26, 0.742], [0.3, 0.735], [0.32, 0.73], [0.34, 0.721], [0.36, 0.703], [0.38, 0.694], [0.42, 0.688], [0.46, 0.684], [0.48, 0.678], [0.5, 0.666], [0.5145, 0.654]]

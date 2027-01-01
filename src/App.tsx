@@ -12,6 +12,7 @@ import { Effects } from './scene/fx/Effects'
 import { useSharp } from './scene/fx/quality'
 import './perf/join'
 import { Perf } from './perf/Perf'
+import { SliceScene } from './scene/slice/Entry'
 import type { BuilderName } from './perf/build'
 import { Stage } from './perf/stage'
 import { Beams } from './scene/body/lamps/Beams'
@@ -73,7 +74,7 @@ export default function App() {
   return (
     <>
       <Canvas shadows="percentage" dpr={dpr} gl={{ toneMapping: THREE.NeutralToneMapping }} camera={{ position: [3.9, 1.5, 2.9], fov: 32, near: 0.03, far: 400 }} onCreated={({ gl }) => { setCanvas(gl.domElement); gl.localClippingEnabled = true; gl.debug.checkShaderErrors = import.meta.env.DEV }} onPointerMissed={() => useUI.getState().set({ selected: null })}>
-        <Simulation /><World key={back} /><Car /><CameraRig /><Effects /><Perf /><Dev />
+        <Simulation /><World key={back} /><Car /><CameraRig /><Effects /><SliceScene /><Perf /><Dev />
       </Canvas>
       <LostGraphics canvas={canvas} onBack={() => setBack(n => n + 1)} />
     </>

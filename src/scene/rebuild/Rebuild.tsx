@@ -90,7 +90,7 @@ export function Rebuild() {
   useEffect(() => {
     const u = useUI.getState(), { body, casing, explode, hand, fixings, view, solo, open } = u, cam = rig.snapshot(), gear = vehicle.gear
     vehicle.shift(0)
-    u.set({ body: 'off', casing: 'solid', explode: HELD_OPEN, hand: true, fixings: false, view: 'gearbox', selected: null, focus: null, solo: 'auto', specs: false, before: null, hidden: [] })
+    u.set({ slice: null, body: 'off', casing: 'solid', explode: HELD_OPEN, hand: true, fixings: false, view: 'gearbox', selected: null, focus: null, solo: 'auto', specs: false, before: null, hidden: [] })
     useRebuild.setState({ open: true, picked: null })
     const lots = (window as any).__batches, usual = !!lots?.full, fine = (on: boolean) => { if (lots) lots.full = on }; fine(true) // small teeth and grooves matter here, on phones too
     let moved = false // someone asked for another view meanwhile: leave what they asked for alone

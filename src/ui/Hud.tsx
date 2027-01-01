@@ -12,6 +12,7 @@ import { showMe } from './find/actions'
 import { Find, openFind } from './find/Find'
 import { Legend } from './find/Legend'
 import { startLinks } from './find/link'
+import { SlicePanel, startSlice } from './Slice'
 import { openRebuild, RebuildPanel } from './rebuild/Entry'
 import { openTake, TakePanel } from './takeoff/Entry'
 import { WiringCard, WiringKey } from './wiring/Entry'
@@ -153,6 +154,7 @@ function Options() {
         <h3>See inside</h3>
         <Choice<UI['body']> label="Body" value={u.body} options={[['solid', 'Solid'], ['xray', 'X-ray'], ['frame', 'Frame'], ['off', 'Off']]} onChange={body => u.set({ body })} />
         <Choice<UI['casing']> label="Engine casings" value={u.casing} options={[['solid', 'Solid'], ['cutaway', 'Cut'], ['glass', 'Glass'], ['off', 'Off']]} onChange={casing => u.set({ casing })} />
+        <Toggle on={!!u.slice} onClick={() => { if (u.slice) u.set({ slice: null }); else { startSlice(); if (narrow()) close() } }}>Slice through the car</Toggle>
         <label className="field">
           <span className="name">Pull apart <output>{Math.round(u.explode * 100)}%</output></span>
           <input type="range" min={0} max={1} step={0.01} value={u.explode} onChange={e => u.set({ explode: +e.target.value })} />
@@ -342,5 +344,5 @@ function Help() {
 export function Hud() {
   useEffect(() => startLinks(), [])
   const drive = useUI(s => s.mode === 'drive')
-  return <div className={'hud' + (drive ? ' driving' : '')}><Top /><Options /><Card /><WiringCard /><WrongPage /><Specs /><Help /><div className="foot"><Trail /><Legend /><WiringKey /><TouchPads /><Dock /></div><RebuildPanel /><TakePanel /></div>
+  return <div className={'hud' + (drive ? ' driving' : '')}><Top /><Options /><Card /><WiringCard /><WrongPage /><Specs /><Help /><div className="foot"><SlicePanel /><Trail /><Legend /><WiringKey /><TouchPads /><Dock /></div><RebuildPanel /><TakePanel /></div>
 }

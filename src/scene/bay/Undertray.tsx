@@ -27,8 +27,9 @@ function LinerHeads() {
   const g = useMemo(() => { const own = FIXINGS.filter(f => f.holds === 'innerFender'); return { clips: headsAt(own.filter(f => f.kind === 'clip'), 'clip'), screws: headsAt(own.filter(f => f.kind === 'screw')) } }, [])
   return <Part id="innerFender"><mesh geometry={g.clips} material={M.blackPart} /><mesh geometry={g.screws} material={M.steelDark} /></Part>
 }
-/** PHOTO of a UK facelift car (critic-cabin/dl2/6.jpg): two screw heads on the edge of the rear arch, in the bumper. MANUAL: a third above them, one at the end of the side seam and two clips underneath. They go when the painted shell goes. */
+/** PHOTO of a UK facelift car (critic-cabin/dl2/6.jpg): two screw heads in the rear arch's edge. MANUAL: they go in from inside the arch, with a third above them and a long one
+ * upwards at the end of the side seam; one upwards in each front arch; two clips under the back edge. They go when the painted shell goes. */
 function RearBumperHeads() {
-  const body = useUI(s => s.body), g = useMemo(() => { const own = FIXINGS.filter(f => f.holds === 'rearBumper'), clips = own.filter(f => f.kind === 'clip'); return { screws: headsAt(own.filter(f => f.kind === 'screw')), clips: headsAt(clips, 'clip'), tabs: rearTabs(clips) } }, [])
+  const body = useUI(s => s.body), g = useMemo(() => { const own = FIXINGS.filter(f => f.holds === 'rearBumper'), clips = own.filter(f => f.kind === 'clip'); return { screws: headsAt([...own.filter(f => f.kind === 'screw'), ...FIXINGS.filter(f => f.id.startsWith('bumper-arch-'))], 'cross'), clips: headsAt(clips, 'clip'), tabs: rearTabs(clips) } }, [])
   return body === 'off' || body === 'frame' || body === 'xray' ? null : <Part id="body"><mesh geometry={g.screws} material={M.steelDark} /><mesh geometry={g.clips} material={M.blackPart} /><mesh geometry={g.tabs} material={M.dark} /></Part>
 }

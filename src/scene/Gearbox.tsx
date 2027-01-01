@@ -54,7 +54,7 @@ function Internals() {
   const r = (k: string) => (o: G | null) => { refs[k] = o }
   const rev = useRef({ off: 0, slide: 0, gate: 0 })
   useFrame((_, dt) => {
-    const ui = useUI.getState(), show = ui.casing !== 'solid' || ui.explode > 0 || pull.e > 0 || (ui.selected !== null && INNER.has(ui.selected))
+    const ui = useUI.getState(), show = ui.casing !== 'solid' || !!ui.slice || ui.explode > 0 || pull.e > 0 || (ui.selected !== null && INNER.has(ui.selected))
     for (const o of inner.current) if (o) o.visible = show
     const v = vehicle, R = refs as Record<string, G>, k = 1 - Math.exp(-dt * 16), gearNo = v.gear, S = rev.current
     // ---- clutch ----
