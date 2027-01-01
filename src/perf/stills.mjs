@@ -1,11 +1,13 @@
 /* Takes the still pictures that index.html shows until the car is up, from a running page. `npm run release` does this for every
-   release and puts them into that release only, never into the source, so that they cannot show an old car.
+   release and puts them into that release only. GitHub has no graphics card to take them with, so `npm run stills` keeps a set in
+   src/perf/stills for it, with a mark of the car it shows: after a change to the car that set is left out until it is taken again.
    playwright-core is not a dependency of this project: set PLAYWRIGHT to the path of its index.mjs. */
 import { createHash } from 'node:crypto'
-import { existsSync, readFileSync, statSync, writeFileSync } from 'node:fs'
+import { existsSync, mkdirSync, readdirSync, readFileSync, statSync, writeFileSync } from 'node:fs'
 import { createServer } from 'node:http'
 import { dirname, join, sep } from 'node:path'
 import { fileURLToPath } from 'node:url'
+import { first } from './bake/budget.mjs'
 
 const src = join(dirname(fileURLToPath(import.meta.url)), '..'), fit = readFileSync(join(src, 'scene/find/fit.ts'), 'utf8')
 const shot = /const CAR: \{.*?\} = (\{.*\})/.exec(fit)[1] // the numbers, not the types before them
@@ -34,8 +36,21 @@ export async function shoot(address) {
   } finally { await b.close() }
   return out
 }
+const KEPT = join(src, 'perf/stills'), names = Object.keys(KINDS).flatMap(k => Object.keys(LOOKS).map(l => k + l))
+/** What the pictures show: the shapes of the first view, the camera, the light and the materials. */
+function mark(dir) {
+  const h = createHash('sha256'), now = first(), fx = join(src, 'scene/fx')
+  for (const f of readdirSync(join(dir, 'shapes')).sort()) if (now.includes(f.split('.')[0])) h.update(f)
+  for (const f of [join(src, 'scene/find/fit.ts'), ...readdirSync(fx).filter(f => !f.includes('.test.')).sort().map(f => join(fx, f))]) if (statSync(f).isFile()) h.update(readFileSync(f))
+  return h.digest('hex').slice(0, 16)
+}
+/** The kept set, if it shows the car of this build. */
+function kept(dir) {
+  const file = join(KEPT, 'mark.txt'); if (!existsSync(file) || readFileSync(file, 'utf8').trim() !== mark(dir)) throw new Error('the kept pictures show an older car. Run `npm run stills` on a computer with a graphics card.')
+  return Object.fromEntries(names.map(n => [n, readFileSync(join(KEPT, `${n}.webp`))]))
+}
 /** Takes the pictures of the build in `dir` and names them in its index.html. `base` is the folder the page will be served from. */
-export async function put(dir, base = '/') {
+export async function put(dir, base = '/', how = 'take') {
   const file = join(dir, 'index.html'), blank = readFileSync(file, 'utf8'), place = k => `id="still-${k}" `
   if (!Object.keys(KINDS).every(k => blank.includes(place(k)))) throw new Error('index.html has changed: stills.mjs no longer finds the places of the still pictures.')
   // a small server of its own, on any free port of this machine only: vite allows one preview per project, and that is the one people use
@@ -47,7 +62,8 @@ export async function put(dir, base = '/') {
   })
   try {
     await new Promise((ok, no) => { own.once('error', no); own.listen(0, '127.0.0.1', ok) })
-    const pictures = await shoot(`http://127.0.0.1:${own.address().port}${base}`); let page = blank
+    const pictures = how === 'kept' ? kept(dir) : await shoot(`http://127.0.0.1:${own.address().port}${base}`); let page = blank
+    if (how === 'keep') { mkdirSync(KEPT, { recursive: true }); for (const n of names) writeFileSync(join(KEPT, `${n}.webp`), pictures[n]); writeFileSync(join(KEPT, 'mark.txt'), mark(dir) + '\n') }
     for (const [k, d] of Object.entries(pictures)) { const f = `assets/${k}-${createHash('sha256').update(d).digest('hex').slice(0, 8)}.webp`, p = place(k.replace('-phone', '')); writeFileSync(join(dir, f), d); page = page.replace(p, `${p}${k.endsWith('-phone') ? 'data-phone' : 'data-all'}="${base}${f}" `) }
     writeFileSync(file, page)
   } catch (e) { console.log(`Built without the still picture: ${String(e.message).split('\n')[0]}`) }

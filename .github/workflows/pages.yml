@@ -42,12 +42,7 @@ jobs:
           path: node_modules/.cache/shapes
           key: shapes-${{ hashFiles('src/**') }}
           restore-keys: shapes-
-      # only for the pictures shown while the car loads; the page works without them
-      - run: npm install --no-save --no-audit --no-fund --ignore-scripts playwright-core
       - run: npm run pages -- "/${{ github.event.repository.name }}/"
-        env:
-          CHROME: /usr/bin/google-chrome
-          CHROME_ARGS: --use-angle=swiftshader --enable-unsafe-swiftshader --ignore-gpu-blocklist
       - uses: actions/upload-pages-artifact@v5
         if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
         with: { path: dist/pages }
