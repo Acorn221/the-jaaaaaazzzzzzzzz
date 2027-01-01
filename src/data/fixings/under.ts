@@ -28,7 +28,7 @@ export const UNDER: Fixing[] = [
     ['arm-front-R', [1.254, 0.203, 0.373], [1, 0, 0]], ['arm-front-L', [1.254, 0.203, -0.373], [1, 0, 0]]]),
   ...set('nut', 'Lower ball joint, castle nut', 'lowerArm', { torque: '49 to 59 N·m (12 x 1.25 mm)', how: 'Take the clip out first. Fit a new clip.', level: 'derived', note: 'Honda workshop manual (2002 to 2005).' }, [
     ['ball-joint-R', [1.2199, 0.2256, 0.665], [0, 1, 0]], ['ball-joint-L', [1.2199, 0.2256, -0.665], [0, 1, 0]]]),
-  ...set('bolt', 'Anti-roll bar clamp, bolt', 'subframe', { torque: '22 N·m (8 x 1.25 mm)', level: 'derived', note: 'Honda workshop manual (2002 to 2005).' }, [
+  ...set('bolt', 'Anti-roll bar clamp, bolt', 'subframe', { level: 'derived', note: 'Honda workshop manual (2002 to 2005).' }, [
     ['bar-clamp-1-R', [0.972, 0.248, 0.298], [0, 1, 0]], ['bar-clamp-1-L', [0.972, 0.248, -0.298], [0, 1, 0]], ['bar-clamp-2-R', [1.02, 0.248, 0.298], [0, 1, 0]], ['bar-clamp-2-L', [1.02, 0.248, -0.298], [0, 1, 0]]]),
   ...set('bolt', 'Front subframe, front bolt to the body', 'subframe', { torque: '93 N·m (14 x 1.5 mm)', how: 'Holds up the suspension. Support the subframe first, and fit a new bolt.', level: 'derived', note: 'Honda workshop manual (2002 to 2005).' }, [
     ['subframe-front-R', [1.166, 0.2758, 0.4565], [0, -1, 0]], ['subframe-front-L', [1.166, 0.2758, -0.4565], [0, -1, 0]]]),

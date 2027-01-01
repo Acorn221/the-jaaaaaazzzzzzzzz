@@ -21,9 +21,9 @@ Figures were read by eye from the drawings. For every row from US08, N·m agrees
 | Fastener | Figures | Result |
 |---|---|---|
 | Rear mount, long bolt | 59 (SAA2E gearbox page), 69 (SAA2E rack page), **69** (US08 557001 and 557002) | **69.** Bolt 90164-SAA-000, 12x100, is the same number in the UK and US 2008 lists. The mount itself differs. The manual-gearbox drawing prints the thread as 10 x 1.25; the automatic one prints 12 x 1.25, which fits the bolt. |
-| Top gearbox mount, two nuts and short bolt | 39, 49 | **Open.** US08 gives 59, but for a different mount held by three bolts, so it settles nothing. |
+| Top gearbox mount, two nuts and short bolt | 39, 49 | **Open**, but see section 6: 49 for the same nuts. US08 gives 59, but for a different mount held by three bolts, so it settles nothing. |
 | Steering rack bracket, long bolts | 39, 49 | **Open.** No third source. US rack bolts have other numbers. Steering: do not choose one. |
-| A/C compressor bolts | 22, 24 | **Open.** The bolt is the same in both lists (90023-PWA-000), but no US08 page with its torque was found. |
+| A/C compressor bolts | 22, 24 | **Open.** The bolt is the same in both lists (90023-PWA-000), and the 2008 manual prints both figures too (section 6). |
 
 ## 2. Rows, level A (13), plus one from SAA2E
 
@@ -140,7 +140,66 @@ US08 agrees with the existing figures for: alternator 44/24/8, starter 44/64/9, 
 
 - The tailgate striker uses the door striker's bolt (90120-SV4-000), but no page gives its torque there, so 18 is not carried over.
 
-## 6. US08 page addresses
+**Settled later from the 2008 manual (section 6)**: purge valve, oil pump, door hinges, door mirror, tailgate striker, radiator and fan, seat belt height adjuster. Still nothing for this car: throttle body, release fork bolt, and everything on the rear disc brake.
+
+## 6. Honda 2008 US manual, picture by picture (1 January 2027)
+
+The whole manual was gone through for chassis, brakes, steering, body, seats, belts, airbags, wipers, cooling, fuel, exhaust, air conditioning, heater, mounts, starter, alternator and clutch. A seven-digit number is the picture number without its leading G0. Figures were read by eye from the drawings.
+
+### Same part or bolt number in the UK and US 2008 lists: entered as they stand
+
+| What | N·m | Picture | Shared number |
+|---|---|---|---|
+| Oil pump bolts, strainer bolts and nuts | 9.8 | 5454369 | pump 15100-PWA-003 |
+| Oil pump cover screws; relief valve plug | 6; 39 | 5454364 | same pump |
+| EGR passage nuts | 24 | 5454404 | passage 18711-PWA-000 |
+| Coolant sensor | 12 | 5454650 | 37870-PLC-004 |
+| Oil pressure switch | 18 | 5454356 | 37240-PHM-003 |
+| Reserve tank bolt | 12 | 5454405 5454414 | tank and bolt |
+| Condenser bracket bolts; pipe bolt and nut | 9.8 | 5456520; 5456519 | condenser and brackets |
+| Expansion valve flange bolts | 3.7 | 5456502 | 90110-SAA-003 |
+| Exhaust heat shields | 9.8 | 5454384 5454835 | bolts |
+| Driver's airbag bolts, new | 9.8 | 5457076 | 90134-S6A-A80 |
+| Door hinge bolts and nuts | 29 | 5456146 5456147 | 90101-SZ3-000, 90102-S3N-003, 90361-SR3-000 |
+| Check strap to the body | 29 | 5456113 5456140 | straps, 90141-S04-000 |
+| Rear door latch screws | 5 | 5456126 | 93600-06028-0A |
+| Subframe weight | 22 | 5456424 | weight 50401-SAA-000 and bolt |
+| Belt height adjuster; reel upper screw | 22; 3.4 | 5456799 5456807; 5456798 5456825 | adjuster; 90101-S84-A00 |
+| Rear seat foot guide | 22 | 5456333 | guide 82117-SAA-003 |
+| Handbrake cable guide | 22 | 5456043 | guide 47572-SAA-000, bolt 93402-08020-08 |
+| Track rod locknut | 44 | 5455872 5455848 | 94030-12280 |
+| Rack guide locknut | 44 | 5455751 | screw 53414-S04-003, nut 53458-S50-003 |
+
+Setting the rack guide after a strip-down: 25, slacken, 3.9, then back 7 degrees (give or take 3), and lock the nut.
+
+### Entered as estimated: the part or the fixing differs, or was not matched
+
+Purge valve 6 (5454903), cam and crank sensors 12 (5454655, 5454656), knock sensor 31 (5454658), engine computer 9.8 (5454663), radiator brackets 12 (5454409), fan frame 7 and blade nut 5.4 (5454414), tank pump ring 93 (5454813), filler pipe cover 22 (5456423), floor beam 22 (5456422), outer door handle 9.8 (5456100 5456122), door mirror 9.8 (5456152), inside mirror 4 (5456156), sunvisor 3.4 (5456233), aerial 2.9 (5456791), gear cable bracket 9.8 (5454953), belt buckles 32 (5456811 5456834), backrest lock 22 (5456342).
+
+### Disagreements: the European figure was kept
+
+| Row | Ours | 2008 US manual | Comment |
+|---|---|---|---|
+| Anti-roll bar clamps | 22 | 34 (5455902) | **Clamp 51308-SAA-000 and bolt 95701-08018-08 are the same.** The card shows both. |
+| Rear mount long bolt | 59 or 69 | 69 (5454150 5454980) | Same bolt. |
+| Top gearbox mount nuts | 39 or 49 | 49 (5454122 5454977) | Same nut 90371-S50-000, another bracket. These are the manual-gearbox drawings; the 59 in section 1 is not. |
+| A/C compressor bolts | 22 or 24 | 22 (5456507 5456462) and 24 (5454135) | Same bolt; the US manual has the same split. |
+| Handbrake cable bolts | 9.8, 6 mm | 22, 8 mm (5456043) | The UK view 85189 lists no 6 mm bolt at all. The old row is doubtful. |
+| Inner track rod | 74 | 93 (5455852 5455848) | Rack ends differ. |
+| Caliper bolts | 22 | 23 (5456001) | Same part number, ours kept. |
+| Front bleed screw | 8 | 9 (5456001) | Same part number, ours kept. |
+| Crank pulley | 54 + 90° | 37 + 90° | Another engine. |
+| Rear beam pivot bolts | 69 | 93 | 14 mm bolts there, 12 mm here. |
+| Compressor clutch nut | 17.6 | 25.5 | |
+
+### Left out
+
+- Throttle body: 22 in two drawings and 24 in another, with 8x60 bolts against our 6x50.
+- Pressure sensor on the manifold: 3.5 in one drawing, 6 in another.
+- ABS unit to its bracket, 9: other bolts.
+- Accelerator pedal nuts, 13: another mounting.
+
+## 7. US08 page addresses
 
 All start with `https://workshop-manuals.com/honda/fit/l4-1.5l/`.
 

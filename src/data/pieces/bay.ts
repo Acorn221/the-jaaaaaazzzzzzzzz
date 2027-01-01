@@ -18,15 +18,7 @@ const injectors = PER.map(([a, b]): Box => [1.492, 0.621, a - 0.002, 1.545, 0.68
 const injectorRings = PER.flatMap(([a, b]): Box[] => [[1.516, 0.671, a, 1.536, 0.686, b], [1.493, 0.625, a, 1.513, 0.639, b]])
 
 // fans: the air conditioning fan is on the driver's side, the radiator's own on the passenger's side; z and middle of each
-const FY = 0.448, FAN = { rad: -0.164, ac: 0.156 }
-const disc = (x0: number, x1: number, z: number, r: number): Box[] => Array.from({ length: 22 }, (_, i) => { const d = (2 * r) / 22, y = -r + i * d, w = Math.sqrt(Math.max(0, r * r - Math.min(Math.abs(y), Math.abs(y + d)) ** 2)); return [x0, FY + y, z - w, x1, FY + y + d, z + w] })
-const blades = (z: number, r: number): Box[] => {
-  const e = 0.18, m = 0.04, top = FY + 0.153
-  return [
-    [1.655, FY + m, z - e, 1.6868, top, z + e], [1.655, FY - e, z - e, 1.6868, FY - m, z + e], [1.655, FY - m, z + m, 1.6868, FY + m, z + e], [1.655, FY - m, z - e, 1.6868, FY + m, z - m],
-    [1.685, FY - 0.048, z - 0.048, 1.717, FY + 0.048, z + 0.048], ...disc(1.6868, 1.7088, z, r), [1.7078, FY - 0.1565, z - 0.1565, 1.7285, FY + 0.1565, z + 0.1565],
-  ]
-}
+const FAN = { rad: -0.164, ac: 0.156 }
 const shroud = (z: number): Box[] => [[1.685, 0.269, z - 0.1595, 1.729, 0.627, z + 0.1595]]
 const upperHose: Box[] = [[1.577, 0.601, -0.361, 1.719, 0.652, -0.252], [1.420, 0.582, -0.360, 1.591, 0.643, -0.068]]
 
@@ -94,10 +86,10 @@ export const BAY: Pieces = {
     '17105PWA007': { says: 'Between the intake manifold and the cylinder head', at: 'intake' },
     '17121PWA000': { cut: [[1.361, 0.728, -0.085, 1.557, 0.873, 0.269]] },
     '17115PWA000': { says: 'Under the engine cover, where it is held', at: [[1.390, 0.855, 0.222, 1.417, 0.875, 0.248], [1.386, 0.862, -0.048, 1.411, 0.883, -0.022]] },
-    '17130PWA003': { says: 'In the breather line between the engine and the intake manifold', at: 'intake' },
-    '11855P72000': { says: 'Round the PCV valve', at: 'intake' },
-    '17131PWA000': { says: 'On the PCV valve', at: 'intake' },
-    '17133PWAG00': { says: 'On the PCV valve', at: 'intake' },
+    '17130PWA003': { names: ['pcv-valve'] },
+    '11855P72000': { names: ['pcv-grommet'] },
+    '17131PWA000': { names: ['pcv-hose'], guess: true },
+    '17133PWAG00': { names: ['pcv-hose'], guess: true },
     '17135PWEG10': { says: 'Between the valve cover and the intake', at: breather, guess: true },
     '17153PWEG00': { cut: breather, guess: true },
     '17132PWA000': { says: 'Under the intake manifold, holding it to the engine', at: 'intake' },
@@ -239,16 +231,16 @@ export const BAY: Pieces = {
   }),
   radiator: only('radiator', {
     '19010PWAE01': { cut: [[1.7125, 0.236, -0.362, 1.758, 0.655, 0.339]] },
-    '19011PH2004': { says: 'Low on the radiator', at: 'radiator' },
-    '19012PD2004': { says: 'Round the drain tap, low on the radiator', at: 'radiator' },
+    '19011PH2004': { names: ['radiator-drain'], guess: true },
+    '19012PD2004': { says: 'Round the drain tap, low at the back of the radiator', at: [[1.685, 0.249, -0.268, 1.725, 0.278, -0.238]] },
     '19501PWAJ00': { cut: upperHose },
     '19502PWAJ00': { cut: [[1.603, 0.259, 0.147, 1.719, 0.350, 0.248], [1.495, 0.319, 0.117, 1.635, 0.418, 0.264]] },
-    '19020PMET01': { cut: blades(FAN.rad, 0.1525) },
+    '19020PMET01': { names: ['radiator-fan'] },
     '19030PWAJ51': { cut: [[1.66, 0.41, -0.208, 1.69, 0.487, -0.12]] },
-    '19015PWAJ51': { cut: shroud(FAN.rad) },
-    '38611PWAJ01': { cut: blades(FAN.ac, 0.1435) },
+    '19015PWAJ51': { cut: shroud(FAN.rad), names: ['fan-shroud'] },
+    '38611PWAJ01': { names: ['condenser-fan'] },
     '38616PWAJ01': { cut: [[1.66, 0.41, 0.112, 1.69, 0.487, 0.196]] },
-    '38615PWAJ01': { cut: shroud(FAN.ac) },
+    '38615PWAJ01': { cut: shroud(FAN.ac), names: ['fan-shroud'] },
     '80110SAA013': { card: 'acCondenser' },
     '80101SFE003': { says: 'Inside the tube at the left end of the condenser', at: 'acCondenser' },
     '74149SAAJ00': { says: 'On the condenser', at: 'acCondenser' },

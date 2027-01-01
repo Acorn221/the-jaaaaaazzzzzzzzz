@@ -130,8 +130,8 @@ export function Bay() {
       <Part id="airbox" explode={[0.2, 0.5, -0.3]}><mesh geometry={g.resonator} material={M.airbox} castShadow receiveShadow /><mesh geometry={g.snorkel} material={M.trim} castShadow receiveShadow /></Part>
       <Part id="radiator" explode={[0.25, 0, 0]} label={[BAY.radiatorX, 0.72, 0]}>
         <mesh geometry={g.core} material={M.aluDark} /><Fins /><mesh geometry={g.sides} material={M.alu} /><mesh geometry={g.tanks} material={M.blackPart} castShadow />
-        <mesh geometry={g.shroud} material={M.blackPart} castShadow /><mesh geometry={g.motors} material={M.trim} /><mesh geometry={g.fanBolts} material={M.steel} /><mesh geometry={g.clips} material={M.steel} />
-        <mesh ref={fan} geometry={g.fan} material={M.trim} position={[FAN_X, RAD.y, FANS[0].z]} /><mesh ref={fan2} geometry={g.fan2} material={M.trim} position={[FAN_X, RAD.y, FANS[1].z]} />
+        <mesh name="fan-shroud" geometry={g.shroud} material={M.blackPart} castShadow /><mesh geometry={g.motors} material={M.trim} /><mesh geometry={g.fanBolts} material={M.steel} /><mesh geometry={g.clips} material={M.steel} /><mesh name="radiator-drain" geometry={g.drain} material={M.blackPart} />
+        <mesh name="radiator-fan" ref={fan} geometry={g.fan} material={M.trim} position={[FAN_X, RAD.y, FANS[0].z]} /><mesh name="condenser-fan" ref={fan2} geometry={g.fan2} material={M.trim} position={[FAN_X, RAD.y, FANS[1].z]} />
         <mesh geometry={g.hoses} material={M.hose} castShadow /><mesh name="radiator-cap" geometry={g.radCap} material={M.steel} castShadow /><mesh name="radiator-cap" geometry={g.radLabel} material={L.rad} />
         <mesh geometry={g.reserve} material={bay.milky} /><mesh geometry={g.reserveCap} material={bay.milky} /><mesh geometry={g.reserveScrew} material={M.steel} />
       </Part>

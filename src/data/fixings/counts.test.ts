@@ -10,7 +10,7 @@ it('what is counted is on the card that names it', () => {
   for (const c of COUNTS) if (c.ids) for (const f of FIXINGS.filter(f => c.ids!.test(f.id))) expect([f.holds, ...(f.also ?? [])].some(h => c.holds.includes(h)), `${f.id} on ${c.holds[0]}`).toBe(true)
 })
 it('names what is missing', () => {
-  expect(unmarked(id => id === 'gateTrim')).toEqual(['6 clips round the panel', '2 clips beside the pull pocket, with a centre pin to push in first'])
+  expect(unmarked(id => id === 'gateTrim')).toEqual([])
   expect(unmarked(id => id === 'cluster')).toEqual([]); expect(unmarked(id => id === 'bootFloor')).toEqual([])
 })
 it('leaves the number of marks to the card, so that no text goes out of date', () => {

@@ -15,6 +15,8 @@ export const SOURCES: Sources = {
   door: man('Front Door Panel Removal/Installation'),
   mirror: { name: 'Owners on two forums', page: 'fitfreak.net 53436, clubjazz.org 13950', car: 'US cars with the same body, and a UK 2009 Jazz, the next model' },
   mirrorList: { name: 'US Honda parts list, 2008', car: 'US car with the same body' },
+  usBumper: { name: 'Honda 2008 US manual', page: 'picture 6359', car: 'US car with the same body' }, usCowl: { name: 'Honda 2008 US manual', page: 'pictures 6392 and 6393', car: 'US car with the same body' },
+  usDoor: { name: 'Honda 2008 US manual', page: 'pictures 6090 to 6093', car: 'US car with the same body' }, usMirror: { name: 'Honda 2008 US manual', page: 'pictures 6151 and 6152', car: 'US car with the same body' },
   srs: man('Front Passenger\'s Airbag Replacement'),
   owner: { name: 'A UK owner\'s count, and photos of two cars', car: 'One of them a 2006 1.4; the clips underneath were measured from a photo of a 2007 US car' },
   handbook: { name: 'Honda\'s 2008 US handbook, bulb pages', car: 'US car with the same body' },
@@ -41,13 +43,13 @@ const frontBumper: TakePart = {
     MINUS_WAIT,
     { id: 'top', text: 'Take out the 4 clips along the top edge of the bumper.', fit: 'Put the 4 clips back along the top edge.', fix: ['bumper-top-1-L', 'bumper-top-2-L', 'bumper-top-2-R', 'bumper-top-1-R'], where: 'Spread evenly between the headlights.', from: [0.75, 1, 0.1], level: 'derived', sources: ['bumperF', 'owner'] },
     ...SIDES.map(([s, side, who]): TakeStep => ({ id: 'arch-' + s, text: `In the ${side} wheel arch (${who} side), undo the screw where the bumper meets the wing.`, fit: `Fit the screw in the ${side} wheel arch, where the bumper meets the wing.`, fix: ['bumper-arch-' + s], quiet: true, tipOff: s === 'R' ? 'If you need more room, turn the front wheels to one side before you take the key out. The steering locks without the key.' : undefined, from: [-0.55, -0.35, s === 'R' ? 1 : -1], look: s === 'R' ? [1, 0.15, 0.6, 2, 1, 0.85] : [1, 0.15, -0.85, 2, 1, -0.6], level: 'derived', sources: ['bumperF'] })),
-    { id: 'under', text: 'Reach in under the front edge. Undo 2 screws and take out 6 clips.', fit: 'Fit the 2 screws and 6 clips under the front edge.', fix: [...both(['tray-screw', 'tray-tab', 'tray-corner'], 'R'), ...both(['tray-screw', 'tray-tab', 'tray-corner'], 'L')], where: 'Screws: one on each side, half way to the wheel. Clips: one on each side near the middle, one at each corner in front of the wheel.', more: [{ n: 2, kind: 'clip', what: 'clips under the front edge' }], from: [0.8, -1, 0.15], level: 'derived', sources: ['bumperF', 'owner'], warnings: ['Reach in with your arm only. Keep your head and body out from under the car.'] },
+    { id: 'under', text: 'Reach in under the front edge. Undo 2 screws and take out 4 clips.', fit: 'Fit the 2 screws and 4 clips under the front edge.', fix: [...both(['tray-screw', 'tray-tab', 'tray-corner'], 'R'), ...both(['tray-screw', 'tray-tab', 'tray-corner'], 'L')], where: 'Screws: one on each side, half way to the wheel. Clips: one on each side near the middle, one at each corner in front of the wheel.', tip: 'One UK owner counted 6 clips. If the bumper still holds, look for 2 more along the front edge.', from: [0.8, -1, 0.15], level: 'derived', sources: ['bumperF', 'usBumper', 'owner'], warnings: ['Reach in with your arm only. Keep your head and body out from under the car.'] },
     { id: 'off', text: 'With one person at each end, pull the ends outwards off their hooks. Then draw the bumper forwards.', fit: 'With one person at each end, hang the bumper on its hooks at both sides, then press it home.', off: [{ of: 'frontBumper', not: ['headlamps'] }], out: [1, 0, 0], plugs: ['Front fog lights, left and right, if the car has them'], hands: 2, from: [0.8, 0.35, 1], look: [1.35, 0.2, -0.85, 2.2, 0.9, 0.85], level: 'sourced', sources: ['bumperF'], warnOff: ['If it has front fog lights, unplug both before you carry the bumper away.'] },
   ],
-  keep: ['The 10 clips. Honda says to replace any that are damaged', 'The 4 screws, in two kinds: 2 from the wheel arches, 2 from underneath'],
+  keep: ['The 8 clips. Honda says to replace any that are damaged', 'The 4 screws, in two kinds: 2 from the wheel arches, 2 from underneath'],
   buy: ['The grille comes with it. Check that it is there.', 'Look at the hooks along both ends and the holes for the clips: they are what holds it.'],
   check: ['The bumper sits on its hooks at both sides.', 'Fog lights, if fitted, are plugged in and work.'],
-  unknown: ['Where 2 of the 6 clips underneath are.', 'Whether the bumper of a car from before the 2004 facelift fits. Compare the part numbers.'],
+  unknown: ['Whether the bumper of a car from before the 2004 facelift fits. Compare the part numbers.'],
 }
 const headlamp = SIDES.map(([s, side, who]): TakePart => {
   const m = s === 'R' ? 1 : -1, at = (a: [number, number, number, number, number, number]): [number, number, number, number, number, number] => (s === 'R' ? a : [a[0], a[1], -a[5], a[3], a[4], -a[2]])
@@ -144,11 +146,11 @@ const cowlCover: TakePart = {
     { id: 'arms', text: 'Mark where each blade lies on the glass. Then undo the nut under the cap of each wiper arm, and rock both arms loose.', fit: 'Fit both arms to your marks on the glass and tighten their nuts.', fix: ['wiper-nut-driver', 'wiper-nut-passenger'], where: 'At the foot of each arm.', quiet: true, off: [{ of: 'wipers', not: ['cowlCover', 'wiperMotor'] }], out: [0, 1, 0], tools: ['Masking tape'], from: FRONT, look: WIPERS, level: 'sourced', sources: ['wiper'], warnings: ['The wipers can start by themselves with the key on, above all if their stalk was left on. Switch the stalk off, take the key out and keep it in your pocket.', 'Do not lever against the glass.'], tipOff: 'If the wipers stopped half way, that is not their parked place.' },
     { id: 'park', only: 'on', text: '', fit: 'Fit the negative battery lead for the moment. Switch the wipers on, then off, so that they park. Then take the key out and the lead off again.', from: FRONT, look: WIPERS, level: 'sourced', sources: ['wiper', 'practice'], warnings: ['Keep your hands away from the wiper posts while they turn.'] },
     { id: 'seal', text: 'Pull the rubber seal off along the rear edge of the bonnet opening.', fit: 'Put new sealant in the groove of the rubber seal from end to end, then press the seal in.', off: [{ of: 'bonnetSeal', label: 'rubber seal' }], out: [1, 1, 0], from: FRONT, look: WIPERS, level: 'sourced', sources: ['cowl'] },
-    { id: 'front', text: 'Take out the clips along the front edge of the cover.', fit: 'Fit the clips along the front edge.', fix: ['cowl-front-1', 'cowl-front-2'], where: 'One on each side of the middle.', quiet: true, more: [{ n: 1, kind: 'clip', what: 'clip at the driver\'s end' }], from: FRONT, look: WIPERS, level: 'sourced', sources: ['cowl'] },
-    { id: 'off', text: 'Pull the cover up, the passenger\'s half first, until its clips let go. Pull the washer hose off before you lift it away.', fit: 'Join the washer hose, then press the cover down on its clips, the driver\'s half first.', fix: ['cowl-rear-1', 'cowl-rear-2', 'cowl-rear-3', 'cowl-rear-4', 'cowl-rear-5', 'cowl-end-1', 'cowl-end-2'], where: 'Along the rear edge, and one at each end.', quiet: true, more: [{ n: 2, kind: 'clip', what: 'clips along the rear edge', pull: true }], plugs: ['Washer hose'], off: [{ of: 'cowlCover', not: ['wiperMotor'] }], out: [1, 0.6, 0], from: FRONT, look: WIPERS, level: 'sourced', sources: ['cowl'] },
+    { id: 'front', text: 'Take out the 3 clips along the front edge of the cover.', fit: 'Fit the 3 clips along the front edge.', fix: ['cowl-front-1', 'cowl-front-2', 'cowl-front-3'], where: 'One on each side of the middle, one at the driver\'s end (position estimated).', quiet: true, from: FRONT, look: WIPERS, level: 'sourced', sources: ['cowl', 'usCowl'] },
+    { id: 'off', text: 'Pull the cover up, the passenger\'s half first, until its clips let go. Pull the washer hose off before you lift it away.', fit: 'Join the washer hose, then press the cover down on its clips, the driver\'s half first.', fix: ['cowl-rear-1', 'cowl-rear-2', 'cowl-rear-3', 'cowl-rear-4', 'cowl-rear-5', 'cowl-end-1', 'cowl-end-2'], where: 'Along the rear edge, and one at each end.', quiet: true, plugs: ['Washer hose'], off: [{ of: 'cowlCover', not: ['wiperMotor'] }], out: [1, 0.6, 0], from: FRONT, look: WIPERS, level: 'sourced', sources: ['cowl'] },
   ],
   keep: ['The 2 nuts and caps of the wiper arms', 'The clips. Honda says to replace any that are damaged'], buy: ['It is in two halves, and the one of a left-hand-drive car is different. Take both halves.'], check: ['The blades park where they did, and do not touch each other on wet glass.', 'The washers work.'],
-  unknown: ['Where 2 of the 7 clips along the rear edge are, and the head size of the wiper arm nuts.'], flat: 'The wipers cannot be parked, so mark where the blades lie.',
+  unknown: ['The head size of the wiper arm nuts.'], flat: 'The wipers cannot be parked, so mark where the blades lie.',
 }
 const wiperMotor: TakePart = {
   id: 'wiperMotor', name: 'Front wiper motor', card: 'wiperMotor', num: ['Motor', 'Link frame'], first: ['cowlCover'], holds: ['wiperMotor'], leave: { 'wiper-nut-driver': 'undone with the cover', 'wiper-nut-passenger': 'undone with the cover' },
@@ -178,29 +180,34 @@ const doorTrim = SIDES.map(([s, side, who]): TakePart => {
     steps: [
       { id: 'handle', text: 'Open the door. Undo the screw in the inner handle, pull the handle forwards and half out, and unhook its rod.', fit: 'Hook the rod to the inner handle, push the handle in and fit its screw.', open: [ride], ride, fix: ['door-front-handle-' + s], quiet: true, plugs: ['Rod of the inner handle'], from, look: grip, fov: 45, level: 'sourced', sources: ['door'] },
       { id: 'cover', text: 'Prise the cover off the grip. Start at its lower front edge and work backwards.', fit: 'Press the cover back onto the grip.', ride, tools: ['Flat screwdriver, its tip wrapped in tape'], plugs: ['Window switch. The driver\'s side can have two plugs'], from, look: grip, fov: 45, level: 'sourced', sources: ['door'] },
-      { id: 'grip', text: 'Undo the 2 screws that were under the cover.', fit: 'Fit the 2 screws of the grip.', ride, fix: both(['door-front-grip-1', 'door-front-grip-2'], s), where: 'One at the front end, one in the pull handle further back.', quiet: true, from, look: grip, fov: 45, level: 'derived', sources: ['door'], tip: '2 or 3 screws: check before you pull.' },
+      { id: 'grip', text: 'Undo the 3 screws that were under the cover.', fit: 'Fit the 3 screws of the grip.', ride, fix: both(['door-front-grip-1', 'door-front-grip-3', 'door-front-grip-2'], s), where: 'Two near the window switch, one in the pull handle further back (position estimated).', quiet: true, from, look: grip, fov: 45, level: 'derived', sources: ['door', 'usDoor'] },
       { id: 'clips', text: 'Free the 7 clips round the edge with a trim tool, close to each clip.', fit: 'Press in the 7 clips round the edge.', ride, fix: both([1, 2, 3, 4, 5, 6, 7].map(i => `door-front-clip-${i}`), s), where: 'Down the rear edge, along the bottom and up the front edge.', quiet: true, from, look: all, fov: 45, level: 'derived', sources: ['door'] },
       { id: 'off', text: 'Lift the trim straight up off the window seal, then away from the door. Free the lock knob on the way.', fit: 'Hang the trim over the window seal from above, with the lock knob through its hole.', ride, off: [{ of: 'doorTrim', panel: ride }], out: [0, 0.45, -m], from, look: box([-0.16, 0.34, 0.5, 0.78, 1.3, 0.76]), fov: 45, level: 'sourced', sources: ['door'], tip: 'Bend it as little as you can: it creases and cracks.' },
     ],
-    keep: ['3 screws and 7 clips. Honda says to replace any clips that are damaged'], buy: [`Left and right differ. This is the ${side} one, on the ${who} side.`, 'Look at the clips along the edge and at the colour.'],
-    check: ['The handle opens the door, and the lock knob moves.', 'The window switches work.', 'The plastic sheet behind it is stuck down all round, or water gets in.'], unknown: ['Whether the grip has 2 or 3 screws.'],
+    keep: ['4 screws and 7 clips. Honda says to replace any clips that are damaged'], buy: [`Left and right differ. This is the ${side} one, on the ${who} side.`, 'Look at the clips along the edge and at the colour.'],
+    check: ['The handle opens the door, and the lock knob moves.', 'The window switches work.', 'The plastic sheet behind it is stuck down all round, or water gets in.'], unknown: [],
   }
 })
 const mirror = SIDES.map(([s, side, who]): TakePart => {
   const m = s === 'R' ? 1 : -1, ride = s === 'R' ? 'FR' as const : 'FL' as const, box = (a: [number, number, number, number, number, number]): [number, number, number, number, number, number] => (s === 'R' ? a : [a[0], a[1], -a[5], a[3], a[4], -a[2]])
   const inside: V3 = [-0.3, 0.2, -m], spot = box([0.45, 0.8, 0.62, 0.75, 1.1, 0.8])
   return {
-    id: 'mirror-' + s, name: `Door mirror, ${side} (${who} side)`, card: 'mirrors', pair: 'Door mirror', side, first: ['doorTrim-' + s], holds: ['mirrors'],
+    id: 'mirror-' + s, name: `Door mirror, ${side} (${who} side)`, card: 'mirrors', pair: 'Door mirror', side, first: ['glassUp', 'doorTrim-' + s], holds: ['mirrors'],
     steps: [
       { id: 'sheet', text: 'Peel the front part of the plastic sheet off the door.', fit: 'Press the plastic sheet back down all round.', ride, from: inside, look: spot, fov: 45, level: 'estimated', sources: ['mirror'], tip: 'Its glue is sticky. Keep it off the glass and the seats.' },
       { id: 'plug', text: 'Unplug the mirror lead inside the door. Tie a string to it before you pull it out.', fit: 'Draw the lead in with the string, well away from the window glass, and plug it in.', ride, plugs: ['Mirror lead'], tools: ['String'], from: inside, look: spot, fov: 45, level: 'estimated', sources: ['mirror'] },
-      { id: 'nuts', text: 'Hold the mirror from outside. Undo its 3 nuts from inside the door.', fit: 'Hold the mirror in place and fit its 3 nuts.', ride, fix: both(['mirror-nut-1', 'mirror-nut-2', 'mirror-nut-3'], s), quiet: true, tools: ['10 mm socket', 'Magnet on a stick, for nuts that drop into the door'], from: inside, look: spot, fov: 45, level: 'estimated', sources: ['mirror', 'mirrorList'], tip: 'The front nut is behind a round black plug. The other two are reached through holes in the door.' },
-      { id: 'off', text: 'Lift the mirror away from the door, with its lead.', fit: 'Pass the lead through the door and set the mirror in place.', ride, off: [{ of: 'mirrors', panel: ride, whole: 'mirror' }], out: [0, 0, m], from: [0.6, 0.35, m], look: box([0.4, 0.75, 0.62, 0.8, 1.15, 1.15]), fov: 45, level: 'estimated', sources: ['mirror'] },
+      { id: 'nuts', text: 'Hold the mirror from outside. Undo its 3 nuts from inside the door.', fit: 'Hold the mirror in place and fit its 3 nuts.', ride, fix: both(['mirror-nut-1', 'mirror-nut-2', 'mirror-nut-3'], s), quiet: true, tools: ['10 mm socket', 'Magnet on a stick, for nuts that drop into the door'], from: inside, look: spot, fov: 45, level: 'estimated', sources: ['usMirror', 'mirror', 'mirrorList'], tip: 'The front nut is behind a round black plug. The other two are reached through holes in the door.' },
+      { id: 'off', text: 'Still holding the mirror, free the clip that keeps it on the door. Then lift it away with its lead.', fit: 'Pass the lead through the door and press the mirror on until its clip holds.', ride, off: [{ of: 'mirrors', panel: ride, whole: 'mirror' }], out: [0, 0, m], from: [0.6, 0.35, m], look: box([0.4, 0.75, 0.62, 0.8, 1.15, 1.15]), fov: 45, level: 'estimated', sources: ['usMirror', 'mirror'] },
     ],
     keep: ['The 3 nuts and the round plug'], buy: [`Left and right differ. This is the ${side} mirror, on the ${who} side.`, 'Compare the plug and count its wires: some mirrors are heated or fold by motor.', 'Check that the glass is whole.'],
     check: ['The mirror glass moves up, down and to both sides.', 'The window goes all the way up and down without touching the lead.'], unknown: ['Whether mirrors from before the 2004 facelift fit.'],
   }
 })
+/** Before the battery lead comes off: without it the windows stay where they are. */
+const glassUp: TakePart = {
+  id: 'glassUp', name: 'Windows closed', nameOn: 'Windows', why: 'they do not move once the battery lead is off', card: 'battery', helper: true, first: [], holds: [], keep: [], buy: [], check: [], unknown: [],
+  steps: [{ id: 'up', text: 'Close both front windows fully.', fit: 'Try both front windows.', from: [0.4, 0.35, 0.95], look: [-0.4, 0.8, -0.8, 0.9, 1.4, 0.8], level: 'sourced', sources: ['usMirror'], tipOff: 'With a flat battery, leave them where they are.' }],
+}
 /** Before every job. */
 const ready: TakePart = {
   id: 'ready', name: 'Before you start', nameOn: 'At the end', card: 'battery', helper: true, first: [], holds: [], keep: [], buy: [], check: [], unknown: [],
@@ -215,7 +222,7 @@ export const TAKE: TakePart[] = [...headlamp, frontBumper, ...tailLamp, rearBump
 /** Written, but not shown yet: on their way out they still touch something. Move each to TAKE, and its card to list.ts, once the check in scene/takeoff finds nothing. */
 export const LATER: TakePart[] = []
 /** Work that comes first, and is not in the list of parts */
-export const HELPERS: TakePart[] = [ready, lead]
+export const HELPERS: TakePart[] = [glassUp, ready, lead]
 
 /** Work this mode gives no steps for, and why. `cards`: finder entries whose card and search result say so. */
 export const NOT_HERE: { id: string; name: string; cards: string[]; why: string; means: string }[] = [

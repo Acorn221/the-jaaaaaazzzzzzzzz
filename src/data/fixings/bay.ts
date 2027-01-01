@@ -30,7 +30,7 @@ export const BAY: Fixing[] = [
     ['fan-1', [1.7, 0.614, -0.292], [-1, 0, 0]], ['fan-2', [1.7, 0.614, -0.036], [-1, 0, 0]], ['fan-3', [1.7, 0.614, 0.028], [-1, 0, 0]], ['fan-4', [1.7, 0.614, 0.284], [-1, 0, 0]]]),
   ...set('bolt', 'Radiator fan frame, foot (doubtful)', 'radiator', { how: 'The fans can start on their own. Take the negative battery lead off first. There may be nothing to undo here.', level: 'estimated', note: 'An owner of an American car writes that the foot only stands on a peg, so this bolt may not be there.' }, [
     ['fan-5', [1.7, 0.282, -0.292], [-1, 0, 0]], ['fan-6', [1.7, 0.282, -0.036], [-1, 0, 0]], ['fan-7', [1.7, 0.282, 0.028], [-1, 0, 0]], ['fan-8', [1.7, 0.282, 0.284], [-1, 0, 0]]]),
-  ...set('bolt', 'Coolant reserve tank, bolt', 'radiator', { also: ['coolantTank'], level: 'estimated', note: 'No torque found.' }, [
+  ...set('bolt', 'Coolant reserve tank, bolt', 'radiator', { also: ['coolantTank'], torque: '12 N·m (6 x 1.0 mm)', level: 'estimated', note: 'Position estimated. Torque: Honda 2008 US manual, same tank and bolt.' }, [
     ['reserve-bolt', [1.628, 0.486, -0.4085], [0, 0, 1]]]),
   ...set('bolt', 'Bonnet hinge, bolt on the body', 'bonnet', { torque: '9.8 N·m (6 x 1.0 mm)', how: 'Honda takes the scuttle covers off first. Leave these in if you only want the bonnet off.', level: 'estimated', note: 'Honda workshop manual (2002 to 2005): 2 on each hinge, and the torque. Place of the front one: photos of three cars.' }, [
     ['hinge-bonnet-1-R', [1.1949, 0.9091, 0.628], [0.2149, 0.9766, 0]], ['hinge-bonnet-1-L', [1.1949, 0.9091, -0.628], [0.2149, 0.9766, 0]], ['hinge-bonnet-2-R', [1.1469, 0.9196, 0.6], [0.2149, 0.9766, 0]], ['hinge-bonnet-2-L', [1.1469, 0.9196, -0.6], [0.2149, 0.9766, 0]]]),

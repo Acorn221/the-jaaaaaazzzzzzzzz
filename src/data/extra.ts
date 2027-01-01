@@ -69,7 +69,7 @@ export const ALSO_FITS = `
 /** Fixing (id in fixings.ts without number and side), several between commas | spanner or socket, as said: 10 mm | source | e, shown as "usually 10 mm": worked out from the thread, or told by an owner. A wrong socket does not fit, so these may stand on brakes and steering too */
 export const TOOL_SIZES = `
 tray-screw | Phillips no. 3 or 10 mm socket | HM 9.8 N·m 6x1.0; UKP 85349 lists only this M6 bolt-washer and 90149SAA003 | e
-tray-tab | clip remover | UKP 85349, 85260; count HM: 6 on the car, 2 marked | e
+tray-tab | clip remover | UKP 85349, 85260; US08: 4 under the front edge, 2 here and 2 tray-corner | e
 tray-corner | clip remover | UKP 85349; could also be 91501S04003 (8 mm hole): measure | e
 bumper-top | clip remover | UKP 85349 "clip, bumper face", US quantity 6+2; clips under the bonnet edge: FF 50230 (US GD) | e
 bumper-arch | Phillips no. 2 | UKP 84943 (fender view); a screw in each arch: FF 50230 (US GD); Phillips: FF 77262 (US 2007). 9390345480 (5x20, view 85349) fits the same size | e
@@ -90,9 +90,9 @@ lamp-side | Phillips no. 2 | UKP 85384 "tapping, special"; plastic grommet 90682
 tail-nut | 8 mm socket, long | already entered; UKP 85167, US quantity 6 | e
 rear-arch-screw,rear-side-screw | Phillips no. 2 | US bumper view x8 = 8 marks; UK bumper view gives 9390345480 (5x20) and 9390325320 (5x16) instead | e
 rear-under | clip remover | UKP 85349 | e
-cowl-rear | clip remover | UKP 85225 "cowl top", US 4; 5 marked | e
+cowl-rear | clip remover | UKP 85225 "cowl top", US parts list 4; US08: 5, and 2 cowl-end = 5 marks | e
 cowl-end | clip remover | UKP 85225 "cowl top", US 2 | e
-cowl-front | clip remover | UKP 85225 "front cowl", US 3; 2 marked | e
+cowl-front | clip remover | UKP 85225 "front cowl", US 3 = 3 marks | e
 wiper-nut-driver,wiper-nut-passenger | 14 mm socket | UKP 85175. 76521SAA004 (also 10 mm) is taken for the motor crank | e
 wiper-frame | 10 mm socket | UKP 85175, US 2; HM draws 3, 2 marked. The third may be 76506SAA004 (6x14) | e
 wiper-motor | 10 mm socket or Phillips no. 3 | UKP 85175, US 2 | e
@@ -134,7 +134,7 @@ exhaust-joint | 13 mm socket | already entered; AII 37490 (US Fit 2008)
 exhaust-front | 13 mm socket | UKP 85243, US 4 for both joints | e
 exhaust-mid | 14 mm deep socket | UKP 85243, US 3 = 3 marks; take 17 too | e
 door-front-clip,door-rear-clip | forked trim tool | already entered; US 14 + 14 = 28 marks
-door-front-grip,door-front-handle,door-rear-grip,door-rear-handle | Phillips no. 2 | UKP 85396, 84924; US 6 front and 4 rear, 12 marked: 2 at the rear too many, or another screw. Phillips: Crutchfield (US Fit 2007/08) | e
+door-front-grip,door-front-handle,door-rear-grip,door-rear-handle | Phillips no. 2 | UKP 85396, 84924; US 6 front and 4 rear; US08: 3 behind each front grip. 14 marked: the 4 of the inner handles may be another screw. Phillips: Crutchfield (US Fit 2007/08) | e
 front-window | 10 mm socket | UKP 85226, US 8 + 6 = 14 marks; which is which: not told | e
 rear-window | 10 mm socket | UKP 84950, US 14 = 14 marks | e
 front-latch,rear-latch | Phillips no. 3, firm push | UKP 85227, 85228; US 6 + 6 = 12 marks | e
@@ -152,8 +152,8 @@ heater-cover-clip | trim tool | kind of clip | e
 fuse-cover | fingers | 2 marked | e
 console-rear | Phillips no. 2 | already entered; UKP 85277 | e
 console-front | trim tool | already entered; UKP 85277 | e
-handle-front,handle-rear | Phillips no. 2 | US 90132SCC000 (5x25) x8 = 8 marks; no UK roof view | e
-visor | Phillips no. 2 | US 90136S30003 (5x18) x4 = 4 marks | e
+handle-front,handle-rear | small socket or Phillips screwdriver | US08 5456236; US 90132SCC000 (5x25) x8 = 8 marks; no UK roof view | e
+visor | Torx T25 bit | US08 5456233; US 90136S30003 (5x18) x4 = 4 marks | e
 ceiling-lamp | Phillips no. 2 | UKP 84879, US 2 = 2 marks | e
 map-lamp | Phillips no. 2 or 3 | UKP 84879, US 1 | e
 mirror-foot | Phillips no. 2 | US 93600050200A (5x20) x3 = 3 marks | e
@@ -210,7 +210,7 @@ gate-latch | 10 mm socket | UKP 85229 "tailgate lock", US 3 = 3 marks. Could be 
 gate-strut,strut-body | 10 mm socket | UKP 85229, US 8; 6 marked | e
 gate-hinge | 12 mm socket | bolts on the tailgate side. The 4 nuts on the body side (probably 9407108080, UKP 85229, US 4) are not marked: HM drawing 00J18573900000MBAD01, reached from below the roof lining | e
 gate-stop | 10 mm socket | UKP 85229, US 2 = 2 marks; 10 mm: owners of US Fits | e
-gate-clip | forked trim tool | US lining view x16; 4 marked | e
+gate-clip | forked trim tool | US lining view x16, with the boot trim; HM and US08: 10 = 10 marks | e
 glove-clip | trim tool | UKP 85395 | e
 radio-screw | Phillips no. 2 | UKP 85336; Phillips: Metra
 cluster-screw | Phillips no. 2 | UKP 85409, US 2; AII 37590 (US Fit 2007): 2 on the meter, 4 on the trim
@@ -230,6 +230,9 @@ joint-bolt-upper,joint-bolt-lower | 12 mm socket | usual for the thread | e
 export const US_DIFFERS = `
 engineMount | Honda's 2008 US car: rear mount to the subframe 58 to 59 N·m, mount at the timing chain end 59 N·m for the bolts and 54 N·m for the nuts, with different mounts. | US08 557001
 catalyst | Honda's 2008 US car: 33 N·m for the rear nuts, with a different catalyst. | US08 661001
+gbRollerBolt | Honda's 2008 US car: 12 N·m, a different figure for a bolt of the same size. | US08 5455011
+pulley | Honda's 2008 US car: 37 N·m for the crankshaft pulley bolt, then a further 90°, with a different engine. | US08 page 10307
+rack | Honda's 2008 US car: 93 N·m for the inner track rods, with different track rods. | US08 5455852 5455848
 egr | Honda's 2008 US car: 24 N·m for the bolts, with a different valve. | US08 1017001
 `
 /** @card, then: first number | thickness of the first, mm | step, mm | how many. The first five digits go up by one for each. From Honda's 2002 to 2005 manual; the same tables are in rebuild.ts (a test compares). The differential's numbers end in A000 as that manual prints them; other lists have A00. */

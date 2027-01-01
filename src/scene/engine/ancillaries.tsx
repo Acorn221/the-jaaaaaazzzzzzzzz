@@ -15,12 +15,15 @@ import { PZ, ring5, SGN } from './ancillaryShapes'
 import { BELT } from './dims'
 import { fillerMat, orange, shieldMat, stainless } from './hot'
 
+/** Yellow plastic of the PCV valve [photo]. */
+const pcvMat = new THREE.MeshStandardMaterial({ color: '#c9a02c', roughness: 0.55 })
+
 const ghost = new THREE.MeshStandardMaterial({ color: '#7c93aa', transparent: true, opacity: 0.1, depthWrite: false, roughness: 0.5 })
 const runnerMat = new THREE.MeshStandardMaterial({ color: '#171617', roughness: 0.27, metalness: 0 })
 /** Parts on the front of the engine turn to ghosts in the cutaway so they do not hide it. */
-function A({ g, m, front = false }: { g: THREE.BufferGeometry; m: THREE.Material; front?: boolean }) {
+function A({ g, m, front = false, name }: { g: THREE.BufferGeometry; m: THREE.Material; front?: boolean; name?: string }) {
   const cut = useUI(s => s.casing === 'cutaway' && s.explode < 0.02) && front
-  return <mesh geometry={g} material={cut ? ghost : m} castShadow={!cut} receiveShadow={!cut} raycast={cut ? NONE : THREE.Mesh.prototype.raycast} />
+  return <mesh name={name} geometry={g} material={cut ? ghost : m} castShadow={!cut} receiveShadow={!cut} raycast={cut ? NONE : THREE.Mesh.prototype.raycast} />
 }
 const NONE = () => null
 
@@ -45,7 +48,7 @@ export function Ancillaries() {
   const solid = useUI(s => s.casing !== 'cutaway' || s.explode > 0.02)
   return (
     <>
-      <Part id="intake" explode={[0.42, 0.42, 0]} label={[0.16, 0.36, 0]}><A front g={g.manifold} m={runnerMat} /><A front g={g.fillers} m={fillerMat} /><A front g={g.breather} m={M.rubber} /></Part>
+      <Part id="intake" explode={[0.42, 0.42, 0]} label={[0.16, 0.36, 0]}><A front g={g.manifold} m={runnerMat} /><A front g={g.fillers} m={fillerMat} /><A front g={g.breather} m={M.rubber} /><A front name="pcv-grommet" g={g.pcvGrommet} m={M.rubber} /><A front name="pcv-hose" g={g.pcvHose} m={M.rubber} /><A front name="pcv-valve" g={g.pcvValve} m={pcvMat} /></Part>
       <Part id="intake" explode={[0.42, 0.56, 0]}><A front g={g.cover} m={cm} /><A front g={g.coverCaps} m={M.steel} />
         {solid && <><mesh geometry={g.badge} material={bd} /><mesh geometry={g.label} material={lm} /></>}
       </Part>

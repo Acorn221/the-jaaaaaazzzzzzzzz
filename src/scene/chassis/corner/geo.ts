@@ -94,6 +94,17 @@ function disc(R: number, t: number, z: number, vented: boolean, k = 1) {
 }
 const flatScrews = [1, -1].map(s => merge([lathe([[0, 0], [0.0055, 0], [0.0035, -0.003]], 16).rotateX(PI / 2).translate(0.046 * s, 0.012 * s, FACE + 0.0003), ...[0, 1].map(k => rbox(0.0065, 0.0012, 0.0012, 0.0002, 1).rotateZ((k * PI) / 2).translate(0.046 * s, 0.012 * s, FACE + 0.0004))]))
 
+/**
+ * Splash guard: a pressed sheet round the axle that stops short of the caliper on both sides. `p` is its section, closed, as [radius, z]; `mid` the caliper's direction
+ * from the axle, `half` how far the sheet keeps from it, both as angles in wheel axes (x forward, y up).
+ */
+const guard = (p: P2[], mid: number, half: number, seg: number) => {
+  const s = new THREE.Shape(p.map(q => new THREE.Vector2(...q))), a = mid + half, b = mid - half + 2 * PI
+  // sheet, and its two cut edges; lathe() starts at -y, its points turn into x, -z
+  const edge = (t: number, back: boolean) => { const g = new THREE.ShapeGeometry(s); g.deleteAttribute('uv'); const i = g.index!; if (back) for (let k = 0; k < i.count; k += 3) { const v = i.getX(k); i.setX(k, i.getX(k + 1)); i.setX(k + 1, v) } return g.rotateX(PI / 2).rotateZ(t) }
+  const sheet = lathe(p, seg, 0, b - a).rotateX(PI / 2).rotateZ(a + PI / 2)
+  return [sheet, edge(a, false), edge(b, true)]
+}
 /** Pad outline in caliper axes: x along the disc, y outwards. */
 const padShape = (w: number, y0: number, y1: number, ear: number): [number, number][] => [[-w * 0.82, y0], [w * 0.82, y0], [w, y0 + 0.012], [w + ear, y0 + 0.014], [w + ear, y1 - 0.016], [w, y1 - 0.014], [w * 0.86, y1 - 0.004], [0, y1], [-w * 0.86, y1 - 0.004], [-w, y1 - 0.014], [-w - ear, y1 - 0.016], [-w - ear, y0 + 0.014], [-w, y0 + 0.012]]
 
@@ -116,7 +127,10 @@ export function buildFront() {
     sweep([[-0.056, 0.001, -0.026], [-0.08, -0.003, -0.034], [-0.108, -0.007, -0.055], [tie[0], tie[1] - 0.022, tie[2]]], t => [0.019 - 0.001 * t, 0.026 - 0.01 * t], 16, 0.0065), cyl(0.0125, 0.014, 24).translate(tie[0], tie[1] - 0.022, tie[2]), calEars,
   ])
   const bearing = merge([latheZ([[0.0205, -0.0665], [0.025, -0.0665], [0.0255, -0.064], [0.033, -0.064], [0.0335, -0.067], [0.0365, -0.067]], 40), latheZ([[0.0365, -0.029], [0.0335, -0.029], [0.033, -0.031], [0.0255, -0.031], [0.0205, -0.0295]], 40), new THREE.TorusGeometry(0.0352, 0.0012, 6, 40, PI * 1.86).translate(0, 0, -0.0285)]).translate(0, 0, 0.0585) /* 40 mm wide, LISTING: SKF VKBA 6825 */
-  const shield = merge([lathe([[0.0585, -0.0345], [0.064, -0.034], [0.07, -0.0295], [0.121, -0.0285], [0.128, -0.0305], [0.1285, -0.035], [0.1275, -0.035], [0.1265, -0.0313], [0.12, -0.0297], [0.071, -0.0307], [0.0645, -0.0352], [0.0585, -0.0357], [0.0585, -0.0345]], 60, 0, PI * 1.42).rotateX(PI / 2).rotateZ(1.03), latheZ([[0.0585, -0.0345], [0.066, -0.0338]], 48), ...[0.4, 2.5, 4.6].map(a => cyl(0.0042, 0.004, 14).rotateX(PI / 2).translate(0.0622, 0, -0.0325).rotateZ(a))]).translate(0, 0, OUT_F)
+  // DRAWING (our manual's knuckle page 36401, Honda 2008 US manual G05455887, 893, 897): a whole flange round the bearing with three 5 mm screws, one of them on top, and a sheet
+  // with a turned-in rim round the rest, open towards the caliper: about 80 degrees wide, measured on the slanted picture
+  const shield = merge([...guard([[0.0585, -0.0345], [0.064, -0.034], [0.07, -0.0295], [0.121, -0.0285], [0.128, -0.0305], [0.1285, -0.035], [0.1275, -0.035], [0.1265, -0.0313], [0.12, -0.0297], [0.071, -0.0307], [0.0645, -0.0352], [0.0585, -0.0357]], PI / 2 + TURN, 0.72, 60),
+    latheZ([[0.0585, -0.0357], [0.0665, -0.0353], [0.0665, -0.0341], [0.0585, -0.0345], [0.0585, -0.0357]], 48), ...[PI / 2, PI / 2 + 2.09, PI / 2 - 2.09].map(a => cyl(0.0042, 0.004, 14).rotateX(PI / 2).translate(0.0622, 0, -0.0325).rotateZ(a))]).translate(0, 0, OUT_F)
   const strutBolts = merge([...[0.1, 0.148].flatMap(y => [place(bolt(0.006), [-0.0195, y, -0.0725], [-1, 0, 0]), place(bolt(0.006, 0, 0.006), [0.0195, y, -0.0725], [1, 0, 0])])]) // two 12 x 1.25 mm (MANUAL)
   // ball joint stud, castle nut and clip
   const castle = (r: number) => merge([cyl(r * 1.95, r * 0.5, 24).translate(0, r * 0.25, 0), cyl(r * 1.65, r * 1.1, 6).translate(0, r, 0), ...[0, 1, 2, 3, 4, 5].map(i => new THREE.BoxGeometry(r * 0.5, r * 0.7, r * 0.5).translate(r * 1.12, r * 1.9, 0).rotateY((i / 6) * 2 * PI)), cyl(r, r * 2.6, 14).translate(0, r * 1.3, 0), cyl(r * 0.14, r * 3.8, 6).rotateZ(PI / 2).translate(0, r * 1.95, 0), new THREE.TorusGeometry(r * 1.55, r * 0.14, 5, 20, PI).rotateX(PI / 2).translate(0, r * 1.95, 0)])
@@ -298,15 +312,19 @@ export function buildRear() {
   const spindle = merge([bevelled([[-0.05, 0.046], [-0.052, -0.02], [-0.03, -0.05], [0.03, -0.05], [0.046, -0.03], [0.044, 0.042], [0.0, 0.05]], 0.01, 0.002).translate(0, 0, -0.07), latheZ([[0.034, -0.06], [0.034, -0.054], [0.0205, -0.05], [0.0165, -0.045], [0.0145, 0.02], [0, 0.02]], 36)])
   const hub = merge([latheZ([[0.0175, -0.046], [0.0355, -0.046], [0.0365, -0.043], [0.0365, 0.0], [0.034, 0.026], [0.04, 0.034], [0.064, 0.038], [0.066, 0.04], [0.066, FACE - 0.0065], [0.028, FACE - 0.0062], [0.028, FACE + 0.008], [0.024, FACE + 0.009]], 52), ...studs(0.038)])
   const cap = latheZ([[0, 0.0625], [0.012, 0.0622], [0.021, 0.059], [0.024, 0.053], [0.0252, 0.052], [0.0252, 0.05]], 36).translate(0, 0, FACE - 0.045)
-  const shield = merge([lathe([[0.036, -0.056], [0.06, -0.055], [0.074, -0.024 + OUT_R], [0.112, -0.021 + OUT_R], [0.1185, -0.0225 + OUT_R], [0.119, -0.027 + OUT_R], [0.118, -0.027 + OUT_R], [0.1172, -0.0235 + OUT_R], [0.112, -0.0222 + OUT_R], [0.0732, -0.0252 + OUT_R], [0.0592, -0.0562], [0.036, -0.0572], [0.036, -0.056]], 56, 0, PI * 1.5).rotateX(PI / 2).rotateZ(3.55), latheZ([[0.036, -0.056], [0.06, -0.055]], 40)])
+  // EST, all of it: the disc car's guard is in none of our drawings. Like the front one it leaves the caliper free, whose carrier is drawn below
+  const TURN = 1.62
+  const shield = merge([...guard([[0.036, -0.056], [0.06, -0.055], [0.074, -0.024 + OUT_R], [0.112, -0.021 + OUT_R], [0.1185, -0.0225 + OUT_R], [0.119, -0.027 + OUT_R], [0.118, -0.027 + OUT_R], [0.1172, -0.0235 + OUT_R], [0.112, -0.0222 + OUT_R], [0.0732, -0.0252 + OUT_R], [0.0592, -0.0562], [0.036, -0.0572]], PI / 2 + TURN, 0.82, 56), latheZ([[0.036, -0.0572], [0.06, -0.0562], [0.06, -0.055], [0.036, -0.056], [0.036, -0.0572]], 40)])
 
   // ----- rear caliper (EST; behind the axle) -----
-  const TURN = 1.62, spin = (g: G) => g.rotateZ(TURN).translate(0, 0, OUT_R), zi = D0R - CAR.rearDiscT / 2, zo = D0R + CAR.rearDiscT / 2, lin = 0.0085, bi = zi - lin - 0.005, bo = zo + lin + 0.005
+  const spin = (g: G) => g.rotateZ(TURN).translate(0, 0, OUT_R), zi = D0R - CAR.rearDiscT / 2, zo = D0R + CAR.rearDiscT / 2, lin = 0.0085, bi = zi - lin - 0.005, bo = zo + lin + 0.005
   const carrier = spin(merge([bevelled([[-0.052, 0.062], [0.052, 0.062], [0.057, 0.1], [0.056, 0.13], [0.041, 0.132], [0.04, 0.096], [-0.04, 0.096], [-0.041, 0.132], [-0.056, 0.13], [-0.057, 0.1]], 0.01, 0.002).translate(0, 0, bi - 0.013), ...[-1, 1].flatMap(s => [rbox(0.014, 0.018, bo - bi + 0.02, 0.0035).translate(s * 0.0495, 0.1295, (bi + bo) / 2 - 0.002), rbox(0.014, 0.042, 0.009, 0.003).translate(s * 0.0495, 0.113, bo), cyl(0.0078, 0.03, 20).rotateX(PI / 2).translate(s * 0.05, 0.117, bi - 0.022)]), rbox(0.092, 0.01, 0.008, 0.0025).translate(0, 0.0925, bo + 0.001)]))
   const body = spin(soft(merge([(() => { const g = bevelled([[-0.036, -0.036], [0.036, -0.036], [0.038, 0.02], [-0.038, 0.02]], 0.009, 0.0022).rotateX(PI / 2).translate(0, 0.146, 0), p = g.attributes.position; for (let i = 0; i < p.count; i++) p.setY(i, p.getY(i) - 2.6 * p.getX(i) ** 2); g.computeVertexNormals(); return g })(),
     lathe([[0, 0], [0.018, 0], [0.022, 0.005], [0.0235, 0.012], [0.0235, 0.041], [0.0205, 0.042]], 40).rotateX(PI / 2).translate(0, 0.104, bi - 0.0445), bevelled([[-0.034, 0.108], [0.034, 0.108], [0.034, 0.138], [-0.034, 0.138]], 0.02, 0.003).translate(0, 0, bi - 0.022), bevelled([[-0.034, 0.088], [0.034, 0.088], [0.036, 0.142], [-0.036, 0.142]], 0.009, 0.0025).translate(0, 0, bo + 0.0006), ...[-1, 1].map(s => rbox(0.026, 0.016, 0.008, 0.003).translate(s * 0.045, 0.117, bi - 0.047)), cyl(0.012, 0.016, 24).rotateX(PI / 2).translate(0, 0.104, bi - 0.051), rbox(0.012, 0.03, 0.02, 0.003).translate(-0.027, 0.118, bi - 0.045)])))
   const pins = spin(merge([-1, 1].map(s => place(bolt(0.004, 0.03), [s * 0.05, 0.117, bi - 0.0515], [0, 0, -1])))), pinBoots = spin(merge([-1, 1].map(s => place(bellows(0.007, 0.0064, 0.01, 2, 0.0015, 18), [s * 0.05, 0.117, bi - 0.036], [0, 0, -1]))))
   const pad = (d: number) => ({ lin: spin(bevelled(padShape(0.035, 0.083, 0.117, 0), lin, 0.001).translate(0, 0, d > 0 ? zo : zi - lin)), back: spin(bevelled(padShape(0.037, 0.082, 0.1185, 0.004), 0.005, 0.0006).translate(0, 0, d > 0 ? zo + lin : bi)) })
+  // bleed screw and its cap: the UK parts list has one of each a side (43352-SM4-951, 43353-SD5-003). Place EST: near the highest point of the bore, where air gathers, beside the lever
+  const bleed = spin(merge([cyl(0.0048, 0.009, 6).translate(0, 0.0045, 0), cyl(0.0032, 0.014, 12).translate(0, 0.0155, 0)]).rotateX(-PI / 2).translate(0.021, 0.1295, bi - 0.0195)), bleedCap = spin(cyl(0.005, 0.01, 16).rotateX(-PI / 2).translate(0.021, 0.1295, bi - 0.038))
   // handbrake lever, turning on the back of the caliper; local origin on its shaft
   const LEVER: V3 = [0, 0.104, bi - 0.062 + OUT_R], lever = merge([bevelled([[-0.011, -0.012], [0.01, -0.012], [0.012, 0.008], [0.048, 0.018], [0.05, 0.028], [0.04, 0.03], [-0.006, 0.013]], 0.005, 0.001).translate(0, 0, -0.0025), place(bolt(0.004), [0, 0, -0.0035], [0, 0, -1])])
   const leverSpring = spin(spring(0.0135, 0.0013, 3.5, 0.011, 0, 6).rotateX(PI / 2).translate(0, 0.104, bi - 0.0595))
@@ -341,7 +359,7 @@ export function buildRear() {
   // DRAWING 22501: the weight hangs between two hooks inside the channel; two 6 mm studs go down through its floor, nuts underneath. EST: sizes, and its place 120 mm left of the middle
   const WX = -0.074, WY = SEC.floor + SEC.t, massDamper = rbox(0.05, 0.034, 0.118, 0.005).translate(WX + 0.0085, WY + 0.026, 0)
   const massBracket = merge([-1, 1].flatMap(s => [rbox(0.032, 0.046, 0.003, 0.001, 1).translate(WX, WY + 0.023, s * 0.063), rbox(0.032, 0.003, 0.02, 0.001, 1).translate(WX, WY + 0.0445, s * 0.0545), rbox(0.032, 0.003, 0.03, 0.001, 1).translate(WX, WY + 0.0017, s * 0.078), place(bolt(0.003, 0.014), [WX - 0.004, WY + 0.0032, s * 0.081]), place(bolt(0.003), [WX - 0.004, WY - 0.0032, s * 0.081], [0, -1, 0])]))
-  return { pipe, lineHose, lineFit, union, bracketBolts, arm, armBushRubber, armBushSteel, bracket, hubBolts, damperBolt, spindle, hub, cap, shield, ...disc(CAR.rearDiscD / 2, CAR.rearDiscT, DR, false, 0.92), screws: merge(flatScrews.map(g => g.clone())), carrier, body, pins, pinBoots, inner: pad(-1), outer: pad(1), lever: merge([lever, leverPin]), leverSpring, cableEnd, cableFerrule, cableEye, cableBoot, EYE, LEVER, CABLE, TURN, damperBody, damperEye, damperRod, cover, damperCushion, damperNut, coil, cushLow, cushTop, beam, massDamper, massBracket, DL, SH }
+  return { pipe, lineHose, lineFit, union, bracketBolts, arm, armBushRubber, armBushSteel, bracket, hubBolts, damperBolt, spindle, hub, cap, shield, ...disc(CAR.rearDiscD / 2, CAR.rearDiscT, DR, false, 0.92), screws: merge(flatScrews.map(g => g.clone())), carrier, body, bleed, bleedCap, pins, pinBoots, inner: pad(-1), outer: pad(1), lever: merge([lever, leverPin]), leverSpring, cableEnd, cableFerrule, cableEye, cableBoot, EYE, LEVER, CABLE, TURN, damperBody, damperEye, damperRod, cover, damperCushion, damperNut, coil, cushLow, cushTop, beam, massDamper, massBracket, DL, SH }
 }
 
 /**

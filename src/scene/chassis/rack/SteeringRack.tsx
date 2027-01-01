@@ -37,7 +37,7 @@ export function SteeringRack() {
       <Part id="rack" explode={[-0.05, -0.08, 0]} label={[AXIS.x, AXIS.y + 0.065, -0.05]}>
         <mesh geometry={g.casting} material={M.alu} castShadow receiveShadow /><mesh geometry={g.pipe} material={M.blackPart} castShadow receiveShadow />
         <mesh geometry={g.screws} material={M.steel} /><mesh geometry={g.bolts} material={M.steel} /><mesh geometry={g.cushionA} material={M.rubber} /><mesh geometry={g.cushionB} material={M.rubber} />
-        <mesh geometry={g.strap} material={M.steelDark} castShadow /><mesh geometry={g.stiffeners} material={M.steelDark} castShadow /><mesh ref={bar} geometry={g.bar} material={M.steel} />
+        <mesh geometry={g.strap} material={M.steelDark} castShadow /><mesh name="rack-stays" geometry={g.stiffeners} material={M.steelDark} castShadow /><mesh ref={bar} geometry={g.bar} material={M.steel} />
         <mesh geometry={g.grommet} material={bootRubber} />
         {SIDES.map((s, i) => <mesh key={s} ref={(m: THREE.Mesh) => { boots.current[i] = m }} geometry={folds[i]} material={bootRubber} matrixAutoUpdate={false} userData={SOLO} castShadow />)}
         {SIDES.map(s => <mesh key={s} geometry={g.clips} material={M.steel} scale={[1, 1, s]} />)}

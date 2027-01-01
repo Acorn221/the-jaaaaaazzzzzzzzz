@@ -25,7 +25,7 @@ export const OUTSIDE: Fixing[] = [
   ...set('clip', 'Cover below the windscreen, end clip', 'cowlCover', { how: 'Lift the cover straight up.', level: 'estimated', note: 'Honda workshop manual (2002 to 2005). Position estimated.' }, [
     ['cowl-end-1', [1.12, 0.997, 0.56], [0, 1, 0]], ['cowl-end-2', [1.13, 0.9988, -0.53], [0, 1, 0]]]),
   ...set('clip', 'Cover below the windscreen, front clip', 'cowlCover', { how: 'Pull the trim straight off next to the clip, with a trim tool behind it.', level: 'estimated', note: 'Honda workshop manual (2002 to 2005). Position estimated.' }, [
-    ['cowl-front-1', [1.285, 1.011, 0.21], [0, 1, 0]], ['cowl-front-2', [1.27, 1.0125, -0.27], [0, 1, 0]]]),
+    ['cowl-front-1', [1.285, 1.011, 0.21], [0, 1, 0]], ['cowl-front-2', [1.27, 1.0125, -0.27], [0, 1, 0]], ['cowl-front-3', [1.2, 0.9985, 0.55], [0, 1, 0]]]),
   ...set('bolt', 'Headlamp, bolt at the middle arm', 'headlamps', { how: 'The front bumper comes off first: its card lists all its clips and screws, the ones underneath too. Unplug the lamp, then take out its 3 bolts and 1 screw.', level: 'derived', note: 'Honda workshop manual (2002 to 2005), UK parts list and photos. No torque found.' }, [
     ['lamp-bracket-R', [1.615, 0.7695, 0.4965], [0, 1, 0]], ['lamp-bracket-L', [1.615, 0.7695, -0.4965], [0, 1, 0]]]),
   ...set('bolt', 'Headlamp, bolt at the rear top corner', 'headlamps', { how: 'The front bumper comes off first: its card lists all its clips and screws, the ones underneath too. Unplug the lamp, then take out its 3 bolts and 1 screw.', level: 'estimated', note: 'Honda workshop manual (2002 to 2005) and UK parts list. Position estimated. No torque found.' }, [

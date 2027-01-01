@@ -43,8 +43,8 @@ it('undoes every mark that holds a part, once', () => {
 /* The totals are the sources' own: Honda's manual, a UK owner for the clips under the front bumper. When a new mark arrives, name it in its step and lower `more`. */
 it('counts as many fixings as the sources do, marked or not', () => {
   expect(Object.fromEntries(tally(route('gloveInner', 'off')))).toEqual({ nut: 1, clip: 6 }); expect(Object.fromEntries(tally(route('battery', 'off')))).toEqual({ nut: 4 })
-  expect(Object.fromEntries(tally(route('frontBumper', 'off')))).toEqual({ nut: 1, clip: 10, screw: 4 })
-  expect(Object.fromEntries(tally(route('headlamp-R', 'off')))).toEqual({ nut: 1, clip: 10, screw: 5, bolt: 4 })
+  expect(Object.fromEntries(tally(route('frontBumper', 'off')))).toEqual({ nut: 1, clip: 8, screw: 4 })
+  expect(Object.fromEntries(tally(route('headlamp-R', 'off')))).toEqual({ nut: 1, clip: 8, screw: 5, bolt: 4 })
   expect(Object.fromEntries(tally(route('rearBumper', 'off')))).toEqual({ bolt: 2, screw: 8, clip: 2 })
   expect(Object.fromEntries(tally(route('tailLamp-L', 'off')))).toEqual({ bolt: 2, screw: 9, clip: 2, nut: 5 })
 })
@@ -63,10 +63,12 @@ it('gives no steps for dangerous work', () => {
   for (const n of NOT_HERE) expect(n.cards.some(c => TARGETS.has(c)), n.id).toBe(true)
 })
 it('starts every job with the key out, and work near an airbag with the battery off', () => {
-  for (const [id] of all) expect(route(id, 'off')[0].key).toBe('ready/key')
+  // only the mirrors have one step before it: the windows need the key to close
+  const shut = (id: string) => (id.startsWith('mirror-') ? 1 : 0), keys = (id: string) => route(id, 'off').map(s => s.key)
+  for (const [id] of all) { expect(keys(id)[shut(id)]).toBe('ready/key'); expect(keys(id).includes('glassUp/up'), id).toBe(shut(id) === 1); if (shut(id)) expect(keys(id)[0]).toBe('glassUp/up') }
   // the front sensors sit behind the bumper below the headlights, the side ones and the belt tensioners at the foot of the centre pillars
-  for (const [id] of all) { const k = route(id, 'off').map(s => s.key.split('/')[1]), near = !/^(rearBumper|tailLamp|battery|coils|cowlCover|wiperMotor)/.test(id), wipers = /^(cowlCover|wiperMotor)$/.test(id); expect(k.includes('minus'), id).toBe(near || wipers || id === 'battery'); if (wipers) { expect(k.indexOf('minus')).toBeLessThan(k.indexOf('arms')); expect(route(id, 'off').find(s => s.id === 'minus')!.tipOff).toMatch(/our advice/); const on = route(id, 'on').map(s => s.id); expect(on.indexOf('park')).toBe(on.indexOf('arms') - 1); expect(route(id, 'off').find(s => s.id === 'arms')!.warnings?.join()).toMatch(/pocket/) }; if (near) { const w = route(id, 'off').find(s => s.id === 'minus')!; expect(w.text).toMatch(/3 minutes/); expect(w.warnOff?.join()).toMatch(/yellow/); expect(k.indexOf('minus')).toBe(2) } }
-  for (const id of ['gloveInner', 'pollenFilter', 'doorTrim-R', 'mirror-L']) { const k = route(id, 'off').map(s => s.key); expect(k.slice(0, 3)).toEqual(['ready/key', 'lead/bonnet', 'lead/minus']); expect(route(id, 'on').map(s => s.key).slice(-3)).toEqual(['lead/minus', 'lead/bonnet', 'ready/key']) }
+  for (const [id] of all) { const k = route(id, 'off').map(s => s.key.split('/')[1]), near = !/^(rearBumper|tailLamp|battery|coils|cowlCover|wiperMotor)/.test(id), wipers = /^(cowlCover|wiperMotor)$/.test(id); expect(k.includes('minus'), id).toBe(near || wipers || id === 'battery'); if (wipers) { expect(k.indexOf('minus')).toBeLessThan(k.indexOf('arms')); expect(route(id, 'off').find(s => s.id === 'minus')!.tipOff).toMatch(/our advice/); const on = route(id, 'on').map(s => s.id); expect(on.indexOf('park')).toBe(on.indexOf('arms') - 1); expect(route(id, 'off').find(s => s.id === 'arms')!.warnings?.join()).toMatch(/pocket/) }; if (near) { const w = route(id, 'off').find(s => s.id === 'minus')!; expect(w.text).toMatch(/3 minutes/); expect(w.warnOff?.join()).toMatch(/yellow/); expect(k.indexOf('minus')).toBe(2 + shut(id)) } }
+  for (const id of ['gloveInner', 'pollenFilter', 'doorTrim-R', 'mirror-L']) { const k = route(id, 'off').map(s => s.key); expect(k.slice(shut(id), 3 + shut(id))).toEqual(['ready/key', 'lead/bonnet', 'lead/minus']); expect(route(id, 'on').map(s => s.key).filter(x => x !== 'glassUp/up').slice(-3)).toEqual(['lead/minus', 'lead/bonnet', 'ready/key']) }
 })
 it('has the lights tried after they are plugged in and before the bumper covers them', () => {
   for (const [id, bumper] of [['headlamp-R', 'frontBumper'], ['headlamp-L', 'frontBumper'], ['tailLamp-R', 'rearBumper'], ['tailLamp-L', 'rearBumper']]) {

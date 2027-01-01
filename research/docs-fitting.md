@@ -130,3 +130,13 @@ Sources: https://sdda.semadata.org/Standard/Blue%20Ox/BX2252.pdf (2007-08 Fit, U
 - Fitting guides for the RHD dash.
 - Blocked, links only: etrailer.com, manualslib.fr, autodoc.co.uk, arnoldclarkautoparts.com, frsport.com, crutchfield.com, manuals.online, the Falabella copy of a Thule manual (https://www.falabella.com.co/static/manuales/011015/32301063_Manual.pdf, contents unknown), and a Hasport manual (https://manualzilla.com/doc/6022216/1---hasport).
 - Boot liners, dog guards, blinds, covers and glass got only light searching.
+
+## Honda 2008 Fit (US) workshop manual, read online 2027-01-01
+https://lemon-manuals.la/Honda/2008/Fit%20Base%2C%20Standard/ : a third-party copy. Facts only; no page or drawing goes in the repo. Read single pages, slowly; the zip is closed to bots (robots.txt).
+US car: 1.5 VTEC, left-hand drive, **drum brakes at the rear**, so nothing for our rear discs.
+- Front caliper: pin A is the lower one, pin B the upper (text). Used in data/pieces/under.ts.
+- Door hinges, all bolts and nuts: 29 N·m, 8 x 1.25 mm (drawings 5456146, 5456147). Used; the bolts have the same numbers as ours.
+- Same as ours: bracket 108, hose bolt 34, disc screws 9.8, driveshaft nut 181, damper bolt 54 and top nut 29, striker 18, pipe unions 15.
+- Differs, ours kept (European manual): caliper bolts 23 (ours 22), front bleed screw 9 (ours 8), beam bolts 93 with 14 mm thread (ours 69, 12 mm).
+- Brake pipe drawing 5456030 shows the runs, but not the letters C to X of the parts list.
+- Also there, not read: wiring diagrams, connector views, ground points, trim removal, fuel, cooling. Civic Hybrid 2003-05 (1.3, two plugs per cylinder) is under /Honda/2005/.

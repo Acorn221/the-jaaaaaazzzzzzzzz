@@ -36,7 +36,7 @@ test('numbers and torques for fixings name real ones', () => {
   expect([...fixingNumbers.keys(), ...[...torques.values()].flat().flatMap(t => t.fixings)].filter(k => !known.has(k))).toEqual([])
 })
 test('every torque has a page, and a row without a figure says why', () => {
-  for (const [id, rows] of torques) for (const t of rows) if (t.figure) expect(t.page, `${id} ${t.what}`).toMatch(/^(US AII \d+|US08( \d+)+|[0-9A-Z]{17,20}( [0-9A-Z]{17,20})?)$/); else if (t.value.includes('{')) { expect(t.value, id).toMatch(/^Two figures: \{\d+\} or \{\d+\}\. Check your manual\.$/); expect(t.page, id).toMatch(/^[0-9A-Z]{17,20} [0-9A-Z]{17,20}$/) } else expect(t.value, `${id} ${t.what}`).toMatch(/^No torque found/)
+  for (const [id, rows] of torques) for (const t of rows) if (t.figure) expect(t.page, `${id} ${t.what}`).toMatch(/^(US AII \d+|US08( \d+)+|[0-9A-Z]{17,20}( [0-9A-Z]{17,20})?)$/); else if (t.value.includes('{')) { expect(t.value, id).toMatch(/^Two figures: \{\d+\} or \{\d+\}\. Check your manual\.$/); expect(t.page, id).toMatch(/^[0-9A-Z]{17,20} ([0-9A-Z]{17,20}|US08 \d{7})$/) } else expect(t.value, `${id} ${t.what}`).toMatch(/^No torque found/)
   for (const [id, rows] of torques) for (const t of rows) expect(t.value.replace(/\{\d+(\.\d+)?(-\d+)?\}/g, ''), id).not.toMatch(/[{}]|N·m/)
 })
 const figure = (s: string) => s.match(/\{([\d.-]+)\}/)?.[1]

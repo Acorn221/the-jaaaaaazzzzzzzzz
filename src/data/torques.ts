@@ -1,12 +1,12 @@
 /**
  * Torques by card. Every figure was read on the page named in the last-but-one place, from a third-party copy of Honda's workshop manual
  * for 2002 to 2005 cars; the full page name is SAA2E + that key. No page of that manual is dated 2008.
- * US08 and picture numbers: Honda's 2008 manual for the US car (Fit, 1.5), where the bolt has the same number as on this car. Nothing here is a typical or worked-out value.
+ * US08 and picture numbers: Honda's 2008 manual for the US car (Fit, 1.5), where the bolt or the part has the same number as on this car. Seven digits are the number of its picture, G0 before them. Nothing here is a typical or worked-out value.
  *
  * @card,card
  * what | value | thread | how to tighten | page | fixing (its id without number and side) | same bolt in rebuild.ts FASTENERS | tool | e: read for a part that differs from this car's, shown as "Estimated"
  *
- * A bolt for which two pages of the manual differ has both figures in one sentence, and both pages. rebuild.ts says the same.
+ * A bolt for which two pages of the manual differ (or the European and the US one, for the same bolt) has both figures in one sentence, and both pages. rebuild.ts says the same.
  * {29} is 29 N·m, {49-59} a range; the lbf·ft are worked out on screen. A value that starts with a word is not an answer: it says why there is none.
  * Bolts that have a mark on the car keep their figure in fixings.ts, gearbox bolts in rebuild.ts: torques.test.ts fails when one differs from here.
  */
@@ -43,11 +43,12 @@ Fuel rail nuts | {12} | | New O-rings, with clean engine oil. | 95A20326927801KB
 @throttle
 Throttle body nuts and bolts | No torque found
 @purgeValve
-Purge valve screws | No torque found
+Purge valve screws | {6} | | | US08 5454903 | | | | e
 @airbox
 Air cleaner bolt | {12} | | | M3A20336312601KBAD01
 @egr
 EGR valve bolts | {21} | | New gasket. Given for another version of this valve. | 07A20323525401KBAD01 | egr-bolt-front,egr-bolt-rear
+EGR passage nuts | {24} | 8 x 1.25 mm | New gasket. Honda 2008 US manual, same passage. | US08 5454404
 @o2Front
 Sensor | {44} | | | 07A20326931311KBAD01
 @o2Rear
@@ -66,7 +67,7 @@ Cable nut | {9} | 8 x 1.25 mm | | 07A46500056901KBAD01 | starter-cable
 @acPipes
 Hose bolts at the compressor | {9.8} | 6 x 1.0 mm | New O-rings, with refrigerant oil. | 07G10110100000KBAD01
 @compressor
-Mounting bolts | Two figures: {22} or {24}. Check your manual. | 8 x 1.25 mm | | 07G10110100000KBAD02 95A18223800000KCAD09
+Mounting bolts | Two figures: {22} or {24}. Check your manual. | 8 x 1.25 mm | Honda gives both again in its 2008 US manual, for the same bolt. | 07G10110100000KBAD02 95A18223800000KCAD09
 Pipe bolts | {9.8} | 6 x 1.0 mm | New O-rings, with refrigerant oil. | 07G10110100000KBAD01
 Clutch centre bolt | {17.6} | | | 00G10110112011LAAD01
 @engineMount
@@ -78,11 +79,14 @@ Front stopper, nut on the long bolt | {54} | 12 x 1.25 mm | New nut. Honda 2008 
 Front stopper bolts | {39} | 10 x 1.25 mm | | 01E34150100000KCAD04 | mount-front-body,mount-front-gear | frontMount
 Rear mount bracket to the gearbox | {44} | 10 x 1.25 mm | | 01E34150100000KCAD06 | mount-rear-gear | rearBracket
 Rear mount to the subframe | {44} | 10 x 1.25 mm | | 01E34150100000KCAD08 | mount-rear | rearMountSubframe
-Rear mount, long bolt through it | Two figures: {59} or {69}. Check your manual. | 12 x 1.25 mm | | 01E34150100000KCAD06 K0F18100057111KCAD05 | mount-rear-long | rearMount
+Rear mount, long bolt through it | Two figures: {59} or {69}. Check your manual. | 12 x 1.25 mm | Honda's 2008 US manual gives {69} and a new bolt, for the same bolt. | 01E34150100000KCAD06 K0F18100057111KCAD05 | mount-rear-long | rearMount
 Gearbox end, long bolt through the rubber | {44} | 10 x 1.25 mm | | 01E34150100000KCAD14 | mount-top-long | topMountThrough
-Gearbox end, two nuts and the short bolt | Two figures: {39} or {49}. Check your manual. | 10 x 1.25 mm | | 01E34150100000KCAD14 95A18223800000KCAD06 | gearbox-mount,mount-top-short | topMountNut
+Gearbox end, two nuts and the short bolt | Two figures: {39} or {49}. Check your manual. | 10 x 1.25 mm | Honda's 2008 US manual gives {49} and new nuts, for the same nuts. | 01E34150100000KCAD14 95A18223800000KCAD06 | gearbox-mount,mount-top-short | topMountNut
 @oilPump
-Bolts and nuts | No torque found
+Pump to the block, bolts | {9.8} | 6 x 1.0 mm | Honda 2008 US manual, same pump. New O-ring. | US08 5454369
+Strainer, bolts and nuts | {9.8} | 6 x 1.0 mm | Honda 2008 US manual, same pump. New gasket. | US08 5454369
+Pump cover screws | {6} | 6 mm | Honda 2008 US manual, same pump. | US08 5454364
+Plug over the relief valve | {39} | | Honda 2008 US manual, same plug. | US08 5454364
 @exhaustManifold
 Manifold to the cylinder head, bolts and nuts | {44} | 10 x 1.25 mm | New bolts, nuts and gasket. | US08 660001 | | | | e
 Bracket bolts | {24} | 8 x 1.25 mm | | US08 660001 | | | | e
@@ -102,10 +106,11 @@ Tensioner arm pivot bolt | {22} | 8 x 1.25 mm | | US08 586002 | | | | e
 Chain guide bolts | {12} | 6 x 1.0 mm | | US08 586002 | | | | e
 Tensioner bolt | {12} | 6 x 1.0 mm | | US08 586003 | | | | e
 @catalyst
-Sprung bolts at the front | {22} | 8 x 1.25 mm | New gasket. Check your manual. | 95A18223800000KCAD08 | exhaust-front
+Sprung bolts at the front | {22} | 8 x 1.25 mm | New gasket and bolts. A little at a time, from side to side. Check your manual. | 95A18223800000KCAD08 | exhaust-front
 Nuts at the rear | {31} | 10 x 1.25 mm | New self-locking nuts and a new gasket. Check your manual. | 95A18223800000KCAD08 | exhaust-mid
 @exhaust,rearSilencer
-Rear joint, sprung bolts | {22} | 8 x 1.25 mm | From Honda's fitting sheet for the US car. | US AII 37490 | exhaust-joint
+Rear joint, sprung bolts | {22} | 8 x 1.25 mm | New gasket and bolts. A little at a time, from side to side. From Honda's fitting sheet for the US car. | US AII 37490 | exhaust-joint
+Heat shield bolts and nuts | {9.8} | 6 x 1.0 mm | Honda 2008 US manual, same bolts. | US08 5454384 5454835
 @battery,batteryTray
 Battery base bolts | {22} | 8 x 1.25 mm | | 01E34150100000KCAD20 | | batteryTray
 @flywheel
@@ -157,7 +162,7 @@ Cover bolts | {12} | 6 x 1.0 mm | | 01E34150100000KCAD05 | | lowerPlate
 @gbHanger
 Hanger bolts | {27} | 8 x 1.25 mm | | 91E34150700000MBAT00 | gearbox-hanger | joint
 @gbMountStud
-Nuts on the studs | Two figures: {39} or {49}. Check your manual. | 10 x 1.25 mm | | 01E34150100000KCAD14 95A18223800000KCAD06 | gearbox-mount | topMountNut
+Nuts on the studs | Two figures: {39} or {49}. Check your manual. | 10 x 1.25 mm | Honda's 2008 US manual gives {49} and new nuts, for the same nuts. | 01E34150100000KCAD14 95A18223800000KCAD06 | gearbox-mount | topMountNut
 @gbReleaseForkBolt,gbReleaseFork
 Release fork bolt | No torque found
 @gbFluidBolt,gbFluidDamper,gbFluidBracket
@@ -177,9 +182,10 @@ Clutch master cylinder nuts | {13} | 8 x 1.25 mm | New O-ring. | 01E34116317031L
 @lever
 Lever housing bolts | {22} | 8 x 1.25 mm | | 01E34150339122KBAD01 | lever-bolt | leverHousing
 Gear knob | {8} | | | 01E34150339122KBAD01
+Cable bracket under the lever, nuts | {9.8} | 6 x 1.0 mm | | US08 5454953 | | | | e
 @driveshaft,gbOuterJoint
 Driveshaft nut | {181} | 22 x 1.5 mm | New nut, a little engine oil on its seat. Then stake its shoulder against the shaft. | 00B20200036401KBAD01 | spindle-nut | spindle
-Lower ball joint nut | {49-59} | 12 x 1.25 mm | To the lower figure, then only on to the next pin hole. Never loosen it to line up. New lock pin. | 00E16226600000KCAD01 | ball-joint | lowerArm
+Lower ball joint nut | {49-59} | 12 x 1.25 mm | To the lower figure, then only on to the next pin hole. Never loosen it to line up. New nut and lock pin. | 00E16226600000KCAD01 | ball-joint | lowerArm
 @brakeF
 Caliper bolts | {22} | 8 x 1.0 mm | | 00D14300014711LAAD01 | caliper-bolt
 Caliper bracket bolts | {108} | 12 x 1.25 mm | | 00D14300014711LAAD01 | bracket-bolt
@@ -189,8 +195,9 @@ Disc screws | {9.8} | 6 x 1.0 mm | | 00B20200036401KBAD05 | disc-screw
 Splash guard screws | {6} | 5 mm | | 00B20200036401KBAD01
 Driveshaft nut | {181} | 22 x 1.5 mm | Only to take the hub off. New nut, a little engine oil on its seat. Then stake its shoulder against the shaft. | 00B20200036401KBAD01 | spindle-nut | spindle
 @brakeR
-Caliper, bracket and hub bolts | No torque found: the manual covers rear drums
-Bleed screw and hose bolt | No torque found: the manual covers rear drums
+Caliper bolts | No torque found: the manual covers rear drums | 8 x 1.0 mm | They have the same number as the front caliper bolts, which take {22}.
+Bracket and hub bolts | No torque found: the manual covers rear drums
+Bleed screw and hose bolt | No torque found: the manual covers rear drums | | They have the same numbers as at the front, where the bleed screw takes {8} and the hose bolt {34}.
 @brakePipes
 Pipe unions | {15} | | | 00D14300014751MAAD01
 Front hose to caliper | {34} | | Two new sealing washers. | 00D14300014751KBAD05 | hose-banjo
@@ -210,19 +217,20 @@ Sensor bolt | {9.8} | 6 mm | | 06D10600065301KBAD01
 Sensor bolt | {9.8} | 6 mm | | 06D10600065301KBAD02
 @handbrake
 Lever bolts | {22} | 8 x 1.25 mm | Given for cars with rear drums. | 00D00060845111KBAD01 | hand-bolt-rear
-Cable clamp bolts | {9.8} | 6 x 1.0 mm | Given for cars with rear drums. | 00D00060845111KBAD01
+Cable clamp nuts | {22} | 8 x 1.25 mm | Given for cars with rear drums. | US08 5456043
+Cable guide bolt | {22} | 8 x 1.25 mm | Honda 2008 US manual, same guide and bolt. | US08 5456043 | hand-guide-bolt
 @strut
 Top nut | {44} | | With the weight of the car on the wheel. | 00B20200019101KBAD03 | strut-top
 Damper to hub nuts | {69} | 12 x 1.25 mm | With the weight of the car on the wheel. | 00B20200019101KBAD02 | strut-nut
 Damper shaft nut, strut taken apart | {34} | 12 x 1.25 mm | Hold the shaft with a hex key. The spring must be held by a compressor. | 00B20200019101KBAD09
 @lowerArm
-Front bolt | {69} | 12 x 1.25 mm | With the weight of the car on the wheel. | 00B20200037701KBAD02 | arm-front
+Front bolt | {69} | 12 x 1.25 mm | New bolt. With the weight of the car on the wheel. | 00B20200037701KBAD02 | arm-front
 Rear bolt, also holds the subframe | {93} | 14 x 1.5 mm | New bolt. | 00B20200037701KBAD02 | subframe-rear | subframe
-Ball joint nut | {49-59} | 12 x 1.25 mm | To the lower figure, then only on to the next pin hole. Never loosen it to line up. New lock pin. | 00B20200037701KBAD01 | ball-joint | lowerArm
+Ball joint nut | {49-59} | 12 x 1.25 mm | To the lower figure, then only on to the next pin hole. Never loosen it to line up. New nut and lock pin. | 00B20200037701KBAD01 | ball-joint | lowerArm
 @subframe
 Subframe bolts | {93} | 14 x 1.5 mm | New bolts. | 90J20170700000KBAD01 | subframe-front | subframe
-Anti-roll bar clamps | {22} | 8 x 1.25 mm | | 00B20200056851KBAD01 | bar-clamp
-Anti-roll bar link, upper nut | {29} | 10 x 1.25 mm | Hold the pin with a hex key. | 00B20200056861KBAD03 | | stabilizer
+Anti-roll bar clamps | Two figures: {22} or {34}. Check your manual. | 8 x 1.25 mm | Honda's European manual gives {22} and its 2008 US manual {34}, for the same bolts and clamps. If yours does not say, ask a Honda dealer. | 00B20200056851KBAD01 US08 5455902 | bar-clamp
+Anti-roll bar link, upper nut | {29} | 10 x 1.25 mm | New nut. Hold the pin with a hex key. | 00B20200056861KBAD03 | | stabilizer
 Anti-roll bar link, lower nut | {38} | 10 x 1.25 mm | New nut. Hold the pin with a hex key. Tighten it again after 5 minutes of driving. | 00B20200056861KBAD03
 @rack
 Track rod end nut | {43} | 10 x 1.25 mm | New split pin. | K0F18100057111KCAD09 | | trackRod
@@ -230,13 +238,15 @@ Inner track rod to the rack | {74} | | New lock washer, then stake it. | 21F1810
 Rack clamp bolts | {44} | 10 x 1.25 mm | | 01E34150100000KCAD10 | | steeringClamp
 Rack bracket, short bolts | {49} | 10 x 1.25 mm | | 01E34150100000KCAD09 | | steeringShort
 Rack bracket, long bolts | Two figures: {39} or {49}. Check your manual. | 10 x 1.25 mm | | 01E34150100000KCAD09 K0F18100057111KCAD03 | | steeringLong
+Track rod locknut | {44} | 12 x 1.25 mm | Hold the track rod end. Have the tracking checked. Honda 2008 US manual, same nut. | US08 5455872 5455848
+Rack guide locknut | {44} | | Hold the screw still: it sets the play of the rack. Honda 2008 US manual, same nut and screw. | US08 5455751
 @eps
 Motor bolts | {20} | 8 x 1.25 mm | One after the other, a little at a time. New O-ring. | 00F18100025145KBAD01
 Column joint bolts | {28} | 8 x 1.25 mm | | 00F00000057101KDAD02 | joint-bolt-upper,joint-bolt-lower
 Column to the body, bolts | {22} | 8 x 1.25 mm | | 00F00000057101KDAD01 | column-bolt
 Column to the body, nuts | {13} | 8 x 1.25 mm | | 00F00000057101KDAD01 | column-nut
 @steering
-Centre bolt | {39} | |  | K0F00000057161KCAD03 | wheel-bolt
+Centre bolt | {39} | | New bolt. | K0F00000057161KCAD03 | wheel-bolt
 Column joint bolts | {28} | 8 x 1.25 mm | | 00F00000057101KDAD02 | joint-bolt-upper,joint-bolt-lower
 @rearBeam
 Beam to bracket bolts | {69} | 12 x 1.25 mm | With the weight of the car on the wheels. | 00B44100013601KBAD04
@@ -249,12 +259,13 @@ Damper, lower bolt | {54} | 10 x 1.25 mm | With the weight of the car on the whe
 @tank
 Strap bolts | {38} | | | 07A20326428501KBAD01 | tank-strap
 Guard bolts | {21} | | | 07A20326428501KBAD01
+Locking ring of the pump unit | {93} | | New ring and seal. Honda uses a special tool. | US08 5454813 | | | | e
 @hvBlower
 Mounting bolts and nut | {9.8} | 6 x 1.0 mm | | 00G24113600000KDAD01 | hv-blower
 @hvCase
 Mounting bolts and nut | {9.8} | 6 x 1.0 mm | | A0G24100031461KBAD02 | hv-mount
 @airbag
-Driver's airbag, bolts | No torque found
+Driver's airbag, Torx bolts | {9.8} | | New bolts. Honda 2008 US manual, same bolt. | US08 5457076
 Passenger's airbag, nuts | {9.8} | |  | 00H46400012803KBAD03 | airbag-nut
 @sideAirbag
 Mounting nuts | {6.3} | | New nuts. | 00H46400055381KBAD03
@@ -266,6 +277,9 @@ Side sensors, Torx bolt | {9.8} | | New bolt. | 00H46400055411KBAD02
 @pretensioner,beltAdjuster,seatBelts
 Front belt, upper and lower anchor bolts | {32} | 7/16-20 UNF | | K0J26273400000KDAD01 | belt-front-upper,belt-front-lower
 Rear belt, upper and lower anchor bolts | {32} | 7/16-20 UNF | | K0J26273400000KDAD02 K0J26273400000KDAD03 | belt-rear-upper,belt-rear-lower
+Buckle bolts | {32} | 7/16-20 UNF | | US08 5456811 5456834 | | | | e
+Height adjuster bolts | {22} | 8 x 1.25 mm | Honda 2008 US manual, same adjuster. | US08 5456799 5456807
+Belt reel, upper screw | {3.4} | 6 x 1.0 mm | Honda 2008 US manual, same screw. | US08 5456798 5456825
 @seats
 Seat to floor bolts | {34} | 10 x 1.25 mm | | 00J46127053901KDAD03 | seat-front-inner,seat-front-outer,seat-rear-inner,seat-rear-outer
 Backrest bolts | {47} | 10 x 1.25 mm | | 00J46127053901MFAD01
@@ -274,6 +288,8 @@ Seat to floor bolts | {34} | 10 x 1.25 mm | | 00J46166453902KDAD02 | rear-seat
 Backrest bolts, 10 mm | {47} | 10 x 1.25 mm | | 00J46166453902MFAD01
 Backrest bolts, 8 mm | {22} | 8 x 1.25 mm | | 00J46166453902MFAD01
 Backrest striker bolts | {22} | 8 x 1.25 mm | | 00J46166454031KBAD01 | seatback-catch
+Foot guide bolts | {22} | 8 x 1.25 mm | Honda 2008 US manual, same bolt. | US08 5456333 | foot-guide-bolt-right,foot-guide-bolt-left
+Backrest lock bolts | {22} | 8 x 1.25 mm | | US08 5456342 | | | | e
 @dash
 Beam behind the dash, bolts | {22} | 8 x 1.25 mm | | K0J26220200000KDAD16 | dash-end
 Dash panel bolts and nuts | {9.8} | 6 x 1.0 mm | | K0J26220200000KDAD01
@@ -296,6 +312,7 @@ Mounting bolts | {9.8} | | | 00J54300065001KBAD02
 @doorLatch
 Latch screws | {5} | 6 x 1.0 mm | | 00J16126720801KBAD07
 Striker screws | {18} | 8 x 1.25 mm | Honda 2008 US manual, same bolt. | US08 1923001 1930001
+Rear door latch screws | {5} | 6 x 1.0 mm | Honda 2008 US manual, same screw. | US08 5456126 | rear-latch
 @striker
 Striker screws | {18} | 8 x 1.25 mm | Honda 2008 US manual, same bolt. | US08 1923001 1930001 | striker-front,striker-rear
 @windowRegulator
@@ -305,7 +322,7 @@ Rear glass bolts | {9.8} | 6 x 1.0 mm | | 00J54400020371KBAD04 | glass-rear
 Rear regulator bolts | {8} | 6 x 1.0 mm | | 00J54400020371KBAD09 | rear-window
 Rear glass channel, bolts and nut | {8} | 6 x 1.0 mm | | 00J54400020371KBAD05 | channel-rear
 @doorFR,doorFL,doorRR,doorRL,doorHinges
-Hinge bolts | No torque found
+Hinge bolts and nuts | {29} | 8 x 1.25 mm | New bolts. Honda 2008 US manual, same bolts and nuts. | US08 5456146 5456147 | hinge-door-front,hinge-door-rear,hinge-body-front
 @bonnetCatch
 Catch bolts | {9.8} | 6 x 1.0 mm | | 00J18533231801KBAD01 | bonnet-lock
 @bonnetRelease
@@ -328,4 +345,46 @@ Mounting bolts | {9.8} | 6 x 1.0 mm | | 00J18573958551KBAD01 | gate-strut,strut-
 Screws from below | {9.8} | 6 x 1.0 mm | | 00J18513415011KDAD01 | tray-screw
 @rearBumper
 Bolts at the top corners | {9.8} | 6 x 1.0 mm | | 00J18513415012KDAD01 | rear-top-bolt
+@camSensor
+Sensor bolt | {12} | | New O-ring. | US08 5454655 | | | | e
+@crankSensor
+Sensor bolt | {12} | | New O-ring. | US08 5454656 | | | | e
+@knockSensor
+Sensor | {31} | | | US08 5454658 | | | | e
+@coolantSensor
+Sensor | {12} | | New O-ring. Honda 2008 US manual, same sensor. | US08 5454650
+@oilSwitch
+Switch | {18} | | Honda 2008 US manual, same switch. | US08 5454356
+@ecu
+Bracket bolts | {9.8} | 6 x 1.0 mm | | US08 5454663 | | | | e
+@radiator
+Upper bracket bolts | {12} | 6 x 1.0 mm | | US08 5454409 | | | | e
+Fan frame bolts | {7} | 6 x 1.0 mm | | US08 5454414 | | | | e
+Fan blade nut | {5.4} | | | US08 5454414 | | | | e
+@radiator,coolantTank
+Reserve tank bolt | {12} | 6 x 1.0 mm | Honda 2008 US manual, same tank and bolt. | US08 5454405 5454414 | reserve-bolt
+@radiator,acCondenser
+Condenser bracket bolts | {9.8} | 6 x 1.0 mm | Honda 2008 US manual, same bracket and bolt. | US08 5456520
+@acCondenser
+Pipe bolt and nut | {9.8} | 6 x 1.0 mm | New O-rings, with refrigerant oil. Honda 2008 US manual, same condenser. | US08 5456519 5456462
+@hvValve,hvAcPipes
+Long bolts through the pipe flange and the valve | {3.7} | 5 x 0.8 mm | New O-rings, with refrigerant oil. Honda 2008 US manual, same valve and bolts. | US08 5456502
+@subframeWeight
+Bolts | {22} | 8 x 1.25 mm | Honda 2008 US manual, same weight and bolts. | US08 5456424
+@floorBeam
+Beam bolts | {22} | 8 x 1.25 mm | | US08 5456422 | | | | e
+@fillerGuard
+Cover bolts | {22} | 8 x 1.25 mm | | US08 5456423 | | | | e
+@checkStrap
+Bolt on the body | {29} | 8 x 1.25 mm | Thread lock on the bolt. Honda 2008 US manual, same strap and bolt. | US08 5456113 5456140 | strap-front
+@doorHandle
+Handle bolts | {9.8} | 6 x 1.0 mm | | US08 5456100 5456122 | handle-outer-front,handle-outer-rear | | | e
+@mirrors
+Mirror nuts | {9.8} | 6 x 1.0 mm | | US08 5456152 | mirror-nut | | | e
+@centreMirror
+Foot screws | {4} | 5 x 0.8 mm | | US08 5456156 | mirror-foot | | | e
+@sunvisors
+Pivot screws | {3.4} | 5 x 0.8 mm | | US08 5456233 | visor | | | e
+@aerial
+Nut under the roof | {2.9} | | | US08 5456791 | | | | e
 `

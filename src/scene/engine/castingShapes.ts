@@ -73,7 +73,8 @@ export function buildCastings() {
     ...[-1, 1].flatMap(s => [box(6, 14, 338, [OX + s * 56, DK - 7, 0]), box(9, 10, 340, [3 + s * 91, 5, 0]), ...[-160, -80, 0, 80, 160].map(z => cyl(8, DK - 78, 'y', [OX + s * 54, (DK + 78) / 2, z], 8, 18)), ...[-120, -40, 40, 120].map(z => box(5, 60, 5, [OX + s * 55, 120, z])), ...[-140, -100, -60, -20, 20, 60, 100, 140].map(z => box(4, 34, 4, [3 + s * 90, 24, z]))]),
     // front face: breather plate with its meander, sensor bosses, core plugs, webs and lugs [M, block drawing]
     rbox(96, 104, 7, 9).rotateY(Math.PI / 2).translate(FX + 5, 126, -104),
-    ...[[158, -104, 66], [132, -98, 66], [106, -110, 66]].map(([y, z, w]) => bar([FX + 9, y, z - w / 2], [FX + 9, y, z + w / 2], 3.4, 3.4, 10)), bar([FX + 9, 158, -71], [FX + 9, 132, -65], 3.4, 3.4, 10), bar([FX + 9, 132, -131], [FX + 9, 106, -143], 3.4, 3.4, 10),
+    // the meander fills the lower two thirds only; the PCV valve sits above it (ancillaryShapes.ts) [photo of a bare 1.4 engine, 2007]
+    ...[[140, -104, 66], [117, -98, 66], [94, -110, 66]].map(([y, z, w]) => bar([FX + 9, y, z - w / 2], [FX + 9, y, z + w / 2], 3.4, 3.4, 10)), bar([FX + 9, 140, -71], [FX + 9, 117, -65], 3.4, 3.4, 10), bar([FX + 9, 117, -131], [FX + 9, 94, -143], 3.4, 3.4, 10),
     cyl(16, 8, 'x', [FX + 3, 150, 20]), cyl(12, 12, 'x', [FX + 5, 112, -30]), cyl(11, 14, 'x', [FX + 6, 168, -26]), bar([FX + 2, 86, -56], [FX + 2, 86, 150], 11, 11, 20),
     ...[18, 56].map(z => ext(poly([[FX - 1, 86], [FX + 5, 82], [98, 38], [98, 30], [90, 30], [90, 38]]), z, z + 6)), cyl(9, 26, 'x', [FX + 24, 40, 40]),
     // rear face: core plug bosses, cast webs and the engine bracket lug

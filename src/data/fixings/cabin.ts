@@ -12,7 +12,7 @@ export const CABIN: Fixing[] = [
     ['hand-switch-screw', [0.0435, 0.4145, -0.038], [0, 0, -1]]]),
   ...set('bolt', 'Glove box lid, bolt', 'dash', { also: ['glovebox'], torque: '5 N·m (5 x 0.8 mm)', how: 'Close the lid, then undo both bolts from below.', level: 'estimated', note: 'Honda workshop manual (2002 to 2005). Position estimated.' }, [
     ['glovebox-1', [0.6381, 0.725, -0.27], [0, -1, 0]], ['glovebox-2', [0.6312, 0.725, -0.53], [0, -1, 0]]]),
-  ...set('clip', 'Cover under the dash, passenger side, clip', 'dash', { how: 'Pull the rear edge down gently, then draw the cover back off its pins.', level: 'estimated', note: 'Honda workshop manual (2002 to 2005). Position estimated. 1 more clip not marked.' }, [
+  ...set('clip', 'Cover under the dash, passenger side, clip', 'dash', { how: 'Pull the rear edge down gently, then draw the cover back off its pins.', level: 'estimated', note: 'Honda workshop manual (2002 to 2005). Position estimated. Both manuals draw 2.' }, [
     ['undercover-passenger-1', [0.668, 0.6023, -0.17], [0, -1, 0]], ['undercover-passenger-2', [0.668, 0.6028, -0.45], [0, -1, 0]]]),
   ...set('screw', 'Cover under the dash, driver side, lock knob', 'dash', { tool: 'Fingers', how: 'Turn the knob a quarter turn.', level: 'estimated', note: 'Honda workshop manual (2002 to 2005). Position estimated.' }, [
     ['undercover-driver-knob', [0.668, 0.6024, 0.226], [0, -1, 0]]]),
@@ -32,6 +32,8 @@ export const CABIN: Fixing[] = [
     ['console-rear-R', [-0.098, 0.375, 0.069], [0, 0, 1]], ['console-rear-L', [-0.098, 0.375, -0.069], [0, 0, -1]]]),
   ...set('clip', 'Centre console, front clip', 'console', { how: 'Push the centre pin in until it clicks, then pull the whole clip out.', level: 'estimated', note: 'Honda workshop manual (2002 to 2005). Position estimated.' }, [
     ['console-front-R', [0.6, 0.49, 0.1055], [0, 0, 1]], ['console-front-L', [0.6, 0.49, -0.1055], [0, 0, -1]]]),
+  ...set('clip', 'Centre console, clip on the top edge', 'console', { how: 'Undo the screws and the 2 front clips first. Then lift the back of the console and pull it up off this one.', level: 'estimated', note: 'Honda workshop manual (2002 to 2005) and Honda 2008 US manual: 1, about half way along. Position and side estimated.' }, [
+    ['console-side', [0.25, 0.5364, 0.05], [-0.11, 0.979, 0.169]]]),
   ...set('clip', 'Windscreen pillar trim, upper clip', 'cabinTrim', { tool: 'Trim tool', how: 'Pull the trim straight off next to the clip, with a trim tool behind it.', level: 'estimated', note: 'Honda workshop manual (2002 to 2005). Position estimated.' }, [
     ['pillar-upper-R', [0.4392, 1.3261, 0.5675], [0, 0, -1]], ['pillar-upper-L', [0.4392, 1.3261, -0.5675], [0, 0, 1]]]),
   ...set('clip', 'Windscreen pillar trim, lower clip', 'cabinTrim', { tool: 'Trim tool', how: 'Pull the trim straight off next to the clip, with a trim tool behind it.', level: 'estimated', note: 'Honda workshop manual (2002 to 2005). Position estimated.' }, [
@@ -40,19 +42,19 @@ export const CABIN: Fixing[] = [
     ['kick-1-R', [0.8215, 0.5996, 0.699], [0, 0, -1]], ['kick-1-L', [0.8215, 0.5996, -0.699], [0, 0, 1]]]),
   ...set('clip', 'Kick panel, lower clip', 'cabinTrim', { tool: 'Trim tool', how: 'Pull the trim straight off next to the clip, with a trim tool behind it.', level: 'estimated', note: 'Honda workshop manual (2002 to 2005). Position estimated.' }, [
     ['kick-2-R', [0.8124, 0.415, 0.691], [0, 0, -1]], ['kick-2-L', [0.8124, 0.415, -0.691], [0, 0, 1]]]),
-  ...set('screw', 'Grab handle, screw under its cap', 'grabHandles', { tool: 'Phillips screwdriver', torque: '5 N·m (5 x 0.8 mm)', how: 'Lift the small cap at the end of the handle first.', level: 'estimated', note: 'Honda workshop manual (2002 to 2005). Position estimated.' }, [
+  ...set('screw', 'Grab handle, screw under its cap', 'grabHandles', { tool: 'Small socket or Phillips screwdriver', torque: '5 N·m (5 x 0.8 mm)', how: 'Lift the small cap at the end of the handle first.', level: 'estimated', note: 'Honda workshop manual (2002 to 2005). Position estimated.' }, [
     ['handle-front-1-R', [0.0769, 1.4235, 0.4651], [-0.012, -0.739, -0.673]], ['handle-front-1-L', [0.0769, 1.4235, -0.4651], [-0.012, -0.739, 0.673]],
     ['handle-front-2-R', [-0.1171, 1.4259, 0.466], [-0.012, -0.739, -0.673]], ['handle-front-2-L', [-0.1171, 1.4259, -0.466], [-0.012, -0.739, 0.673]],
     ['handle-rear-1-R', [-0.6027, 1.447, 0.446], [0.028, -0.765, -0.643]], ['handle-rear-1-L', [-0.6027, 1.447, -0.446], [0.028, -0.765, 0.643]],
     ['handle-rear-2-R', [-0.7967, 1.4416, 0.444], [0.028, -0.765, -0.643]], ['handle-rear-2-L', [-0.7967, 1.4416, -0.444], [0.028, -0.765, 0.643]]]),
-  ...set('screw', 'Sunvisor pivot, screw', 'sunvisors', { tool: 'Phillips screwdriver', level: 'estimated', note: 'Honda workshop manual (2002 to 2005). Position estimated. No torque found.' }, [
+  ...set('screw', 'Sunvisor pivot, screw', 'sunvisors', { tool: 'Torx T25 bit (estimated)', torque: '3.4 N·m (5 x 0.8 mm), estimated', level: 'estimated', note: 'Honda workshop manual (2002 to 2005). Position estimated. Torque and bit: Honda 2008 US manual.' }, [
     ['visor-1-R', [0.2914, 1.3966, 0.4979], [-0.111, -0.979, 0.174]], ['visor-1-L', [0.2914, 1.3966, -0.4979], [-0.111, -0.979, -0.174]],
     ['visor-2-R', [0.2745, 1.3985, 0.4979], [-0.111, -0.979, 0.174]], ['visor-2-L', [0.2745, 1.3985, -0.4979], [-0.111, -0.979, -0.174]]]),
   ...set('screw', 'Ceiling lamp, screw', 'ceilingLamp', { tool: 'Phillips screwdriver', how: 'Prise the lens off first.', level: 'derived', note: 'Photo and Honda\'s UK parts list. One is 5 x 16 mm and one 6 x 16 mm; which goes where is not known. No torque found.' }, [
     ['ceiling-lamp-1', [-0.496, 1.5056, -0.048], [-0.007, -1, 0]], ['ceiling-lamp-2', [-0.467, 1.5054, 0.051], [-0.007, -1, 0]]]),
   ...set('screw', 'Map lamp, screw', 'mapLamp', { tool: 'Phillips screwdriver', how: 'Prise both lenses off first.', level: 'derived', note: 'Photo. No torque found.' }, [
     ['map-lamp-1', [0.2387, 1.4502, 0.0455], [-0.237, -0.972, 0]], ['map-lamp-2', [0.2387, 1.4502, -0.0455], [-0.237, -0.972, 0]]]),
-  ...set('screw', 'Interior mirror foot, screw', 'centreMirror', { tool: 'Phillips screwdriver', how: 'Take the cap out of the lining first.', level: 'estimated', note: 'Honda parts list. Position estimated. No torque found.' }, [
+  ...set('screw', 'Interior mirror foot, screw', 'centreMirror', { tool: 'Phillips screwdriver', torque: '4 N·m (5 x 0.8 mm), estimated', how: 'Take the cap out of the lining first.', level: 'estimated', note: 'Honda parts list. Position estimated. Number and torque: Honda 2008 US manual.' }, [
     ['mirror-foot-1', [0.3304, 1.4298, 0.014], [-0.238, -0.971, 0]], ['mirror-foot-2', [0.3304, 1.4298, -0.014], [-0.238, -0.971, 0]], ['mirror-foot-3', [0.3032, 1.4365, 0], [-0.238, -0.971, 0]]]),
   ...set('clip', 'Roof lining, rear clip', 'roofLining', { how: 'With the tailgate open. Handles, visors, lamps and pillar trims come off before the lining does.', level: 'derived', note: 'Honda workshop manual (2002 to 2005) and a photo. Spacing estimated.' }, [
     ['lining-rear-R', [-1.451, 1.408, 0.13], [0.521, -0.853, -0.018]], ['lining-rear-L', [-1.451, 1.408, -0.13], [0.521, -0.853, 0.018]]]),

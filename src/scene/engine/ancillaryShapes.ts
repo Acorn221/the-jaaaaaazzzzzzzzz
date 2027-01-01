@@ -11,6 +11,8 @@ import { badgeGeo as makeBadge, coverGeo, labelGeo, nutPlaces, SIDE } from './in
 import { shieldGeo, stain } from './shieldShape'
 
 export const PZ = 232
+/** Puts a piece of the PCV valve, drawn from the origin along x, on the breather cover's face, which leans back with the block. */
+const pcv = (g: THREE.BufferGeometry) => g.rotateZ(Math.atan2(up(1, 0)[1], up(1, 0)[0])).translate(...up(72.5, 155), -136)
 export const ring5 = [BELT.crank, BELT.idler, BELT.alt, BELT.pump, BELT.comp] as const, SGN = [1, -1, 1, -1, 1] as const
 const beltPath = loop(ring5.map(([x, y, r], i) => ({ x, y, r, s: SGN[i] })))
 const REPS = Math.round(beltPath.total / ((4 * Math.PI * BELT.crank[2]) / 40))
@@ -108,6 +110,11 @@ export function buildAncillaries() {
     pumpBolts: pumpPulleyBolts(),
     // both end where the radiator hoses in Chassis.tsx begin
     hoses: fin([hose(TOP, 16, 20), hose(LOW, 15, 20)]), pipe: fin([hose(PIPE, 10.5)]),
+    // PCV valve. PHOTO: bare L13A1 from 2007, a yellow plastic valve in a black grommet, high on the breather cover of the block's front, at its gearbox end. UK parts list: valve 17130-PWA-003, grommet 11855-P72-000, two tubes.
+    // That its hose goes to the intake manifold is from our manual; the hose's path, its end low at the manifold's gearbox end and its clips are EST
+    pcvValve: fin([cyl(7.6, 9, 'x', [9.5, 0, 0], 7.6, 24), cyl(6, 12, 'x', [19, 0, 0], 6, 20), cyl(4.4, 12, 'x', [30, 0, 0], 4.4, 16)].map(pcv)),
+    pcvGrommet: fin([pcv(lathe([[6, 0], [12.5, 0], [12.5, 3.5], [10.5, 5.5], [7.9, 5.5], [6, 0]], 'x', [0, 0, 0], 28))]),
+    pcvHose: fin([hose([[...up(98, 155), -136], [...up(108, 155), -136], [102, 172, -134], [95, 184, -130], [84, 198, -127], [81.5, 212, -126], [90, 224, -128], [102, 236, -130]], 6.2, 12)]),
     breather: fin([hose([[...up(CX + 30, DK + 170.6), -178], [...up(CX + 30, DK + 170.6), -192], [9, 384, -207], [6, 410, -210], [4, 442, -197]], 8.6, 14), ...CZ.map(cuff)]), // from the valve cover's outlet at the gearbox end [photo] to the plenum's neck; its path is EST
     clamps: fin([...clamp(TOP, 0.055, 16), ...clamp(LOW, 0.04, 15)]), pipeClamps: fin([...clamp(PIPE, 0.075, 10.5), ...clamp(PIPE, 0.95, 10.5)]),
     // starter on the front of the engine, meshing with the flywheel ring gear [P1]
