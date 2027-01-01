@@ -21,7 +21,7 @@ test('fixings and wiring are never on together', () => {
   useUI.getState().set({ fixings: true }); showWiring(true); expect(useUI.getState().fixings).toBe(false); expect(useWiring.getState().on).toBe(true)
   useUI.getState().set({ fixings: true }); expect(useWiring.getState().on).toBe(false)
 })
-test('airbag parts carry the airbag warning', () => { expect(Object.entries(CARDS).filter(([, c]) => c.srs).map(([id]) => id).sort()).toEqual(['crash sensor left', 'crash sensor right', 'seat airbag left', 'seat airbag right', 'seat buckle left', 'seat buckle right', 'tensioner left', 'tensioner right']) })
+test('airbag parts carry the airbag warning', () => { expect(Object.entries(CARDS).filter(([, c]) => c.srs).map(([id]) => id).sort()).toEqual(['console plug', 'crash sensor left', 'crash sensor right', 'seat airbag left', 'seat airbag right', 'seat buckle left', 'seat buckle right', 'tensioner left', 'tensioner right']) })
 test('every card not from a Honda drawing of this car says it is not for electrical work', () => { for (const [id, c] of Object.entries(CARDS)) { expect(warning(c).includes('Do not use this route for electrical work.'), id).toBe(c.level !== 'car'); expect(warning(c).includes('airbag'), id).toBe(!!c.srs) } })
 test('cards stay short: one line for the source, no reasons', () => { for (const [id, c] of Object.entries(CARDS)) { expect(c.how.length, id).toBeLessThan(75); expect(c.how.split('. ').length, id).toBe(1); expect(c.way.length, id).toBeLessThan(190) } })
 test('cables that stay live and fans that start by themselves say so first', () => {

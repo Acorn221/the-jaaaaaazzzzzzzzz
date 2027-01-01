@@ -138,6 +138,6 @@ export const CABIN: Fixing[] = [
     ['dash-end-1-L', [0.785, 0.905, -0.7178], [0, 0, -1]], ['dash-end-2-L', [0.815, 0.87, -0.7335], [0, 0, -1]], ['dash-end-3-L', [0.83, 0.82, -0.7589], [0, 0, -1]]]),
   ...set('bolt', 'Front impact sensor, bolt', 'impactSensor', { how: 'Leave this to a garage: it is part of the airbag system.', level: 'estimated', note: 'Honda workshop manual (2002 to 2005). Position estimated.' }, [
     ['crash-front-1-R', [1.595, 0.517, 0.56], [1, 0, 0]], ['crash-front-2-R', [1.595, 0.483, 0.56], [1, 0, 0]], ['crash-front-1-L', [1.595, 0.517, -0.56], [1, 0, 0]], ['crash-front-2-L', [1.595, 0.483, -0.56], [1, 0, 0]]]),
-  ...set('bolt', 'Side impact sensor, bolt', 'impactSensor', { how: 'Leave this to a garage: it is part of the airbag system.', level: 'derived', note: 'Honda workshop manual (2002 to 2005).' }, [
-    ['crash-side-R', [-0.25, 0.5, 0.6846], [0, 0, -1]], ['crash-side-L', [-0.25, 0.5, -0.6846], [0, 0, 1]]]),
+  ...set('bolt', 'Side impact sensor, bolt', 'impactSensor', { how: 'Leave this to a garage: it is part of the airbag system.', level: 'estimated', note: 'Honda workshop manual (2002 to 2005). Position estimated.' }, [
+    ['crash-side-R', [-0.245, 0.279, 0.6412], [0, 0, -1]], ['crash-side-L', [-0.245, 0.262, -0.6412], [0, 0, 1]]]),
 ]

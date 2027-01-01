@@ -26,3 +26,7 @@ test('sidelights light with the headlamps, or alone', () => {
 test('the rear harness is fetched only once something that covers it is gone', () => {
   const u = { ...useUI.getState() }; expect(rearSeen(u)).toBe(false); expect(rearSeen({ ...u, hidden: ['bootTrim'] })).toBe(true); expect(rearSeen({ ...u, body: 'xray' })).toBe(true); expect(rearSeen({ ...u, selected: 'tailLamps' })).toBe(true)
 })
+test('the compressor lead is on the engine bay harness and passes outside the radiator', () => {
+  const n = notes.find(x => x.id === 'compressor clutch')!, end = new Vector3(...n.p[n.p.length - 1]); expect(Math.min(...run('front run bay').getSpacedPoints(3000).map(p => p.distanceTo(end)))).toBeLessThan(5)
+  expect(Math.max(...n.p.filter(p => p[1] > 450 && p[1] < 580).map(p => p[0]))).toBeLessThan(1710); expect(Math.min(...n.p.filter(p => p[1] > 450).map(p => p[2]))).toBeGreaterThan(360)
+})

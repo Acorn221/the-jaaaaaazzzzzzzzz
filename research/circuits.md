@@ -729,9 +729,69 @@ The "on the cover" symbols are from a redrawn cover on fuseandrelay.com, car unk
 | G301 | Left front corner of the engine bay, by the headlamp | likely |
 | G501 | Left sill, just behind the centre pillar | likely |
 | G502 | Right sill, just behind the centre pillar | likely |
-| G401 | not known | unknown |
-| G402 | not known | unknown |
-| G451 | not known | unknown |
+| G401 | Behind the middle of the dash, on its steel beam (American car; side estimated) | related car; still unknown in circuits.json |
+| G402 | Same place as G401, next bolt (American car; side estimated) | related car; still unknown in circuits.json |
+| G451 | Under the driver's side of the dash, by the steering control unit (American car; estimated) | related car; still unknown in circuits.json |
+
+## Check against Honda's 2008 American manual (1 January 2027)
+
+Source: Honda 2008 US manual, pages 1558, 1559, 1638, 1639, 10133 and the circuit diagrams named below. American car: 1.5, left-hand drive. **No fuse number, rating or earth in circuits.json was changed.**
+
+### Fuses under the bonnet: same 16 numbers and uses
+
+Only no. 7 differs in use: mirror heaters here, optional equipment there.
+
+| No. | Ours | US 2008 |
+|---|---|---|
+| 2 steering | 40 A | 60 A |
+| 4 ABS | 40 A (one site 50) | 30 A |
+| 5 blower | 40 A (one site 50) | 40 A |
+| 8 radio, room lamps | 15 A (one site 10) | 10 A |
+| 9 side lights | 10 A (one site 30) | 30 A; it feeds cabin 22 (10 A), which feeds the lamps. Ours has no cabin fuse in that circuit |
+| 10 radiator fan | 20 A | 30 A |
+| 16 horn, brake lamps | 15 A (diagram 10) | 15 A |
+
+### Cabin fuses: the 29-number cover fits
+
+The American box has the same numbers for 1 reversing, 3 instruments, 4 indicators, 6 front wipers, 9 rear screen, 10 heater and mirrors, 11 fuel pump, 12 rear wiper, 13 airbags, 14 engine supply, 15 to 17 windows, 21 front fog, 25 ABS, 26 radio, 27 socket, 28 locks and 29 driver's window. That is 19 of our numbered rows, from a Honda source. It supports the 29-number layout for a 2008 car; it does not prove it for the UK, so every row stays unconfirmed.
+
+| No. | Ours | US 2008 |
+|---|---|---|
+| 2 | Ignition coils, 15 A | Not used; the coils are on 33, 15 A, through a relay |
+| 3 | 7.5 or 10 A | 10 A |
+| 5 | Electronic throttle, 7.5 A | Not used; the throttle is on 32, 15 A, through a relay |
+| 6 | 20 A | 30 A. Also feeds both washer pumps |
+| 7 | Not known | Airbags (second feed), 10 A |
+| 12 | Rear wiper | Rear wiper, and the coil of the window relay and the main window switch |
+| 18 | Rear fog lamp, 10 A | Tyre pressure unit or daytime lamps |
+| 19 | Sunroof | Not used |
+| 22 | Not known | Side and tail lamps, 10 A |
+| 23 | No row | Front oxygen sensor, 10 A |
+| 24 | Ignition coils, 15 A | Not used |
+
+### How the circuits are fed on the American car
+
+| Circuit | Way | Earth | Picture |
+|---|---|---|---|
+| Starter | Bonnet 1, 3, ignition switch, starter cut relay in the cabin box, plug C101, solenoid. The relay's coil is earthed by the clutch pedal switch. Not proven for the UK manual | G403 | G05453996 |
+| Charging | Alternator to bonnet 1; control wires to the engine computer; cabin 3 feeds the regulator | Engine | G05454045 |
+| Fans | Bonnet 10 and 11, a relay each. The engine computer switches both relays with one wire; cabin 10 feeds their coils | G301 | G05454416 |
+| Blower | Bonnet 5, blower relay in the cabin box, motor, resistor, fan switch | G402 (relay), G403 (switch) | G05456469 |
+| Headlamps | Bonnet 9 holds the relay's coil; the relay feeds 12 and 13; the stalk switches the earth side | G402 | G05456617 |
+| Brake lamps | Bonnet 16, pedal switch, three lamps | G501 | G05456621 |
+| Reversing | Cabin 1, switch on the gearbox | G501 | G05456622 |
+| Front wipers | Cabin 6, stalk, motor | G301, G402 | G05456679 |
+| Rear wiper | Cabin 12 to the motor; the stalk switches the earth side | G501, G403 | G05456680 |
+| Horn | Bonnet 16, horn relay; the wheel pad earths the coil | Its own bracket | G05456605 |
+| Windows | Bonnet 6, window relay, cabin 15 to 17; the driver's window has cabin 29 straight from bonnet 6 | G402 | G05456660, 61 |
+| Locks | Bonnet 6, cabin 28, three relays (lock, driver's unlock, others' unlock) worked by the instrument cluster | G402 | G05456581 to 83 |
+| Rear screen | Cabin 9, relay beside the cabin box, glass. Ours names no relay | G501 | G05456737 |
+
+### Worth changing in circuits.json, by whoever owns it
+
+1. Done: `runs['compressor clutch']` is on the engine bay harness, "likely". Two Honda drawings show it (UK 503DBAD02, US G05456552).
+2. `fuel-pump` route: names `console plug` and `floor crossing`. The American pump is on the dash harness, and the console plug is most likely the airbag unit's.
+3. `earths` G401, G402, G451: places above. The American G401 is the radio only and G402 takes the instruments and lamps; the UK diagrams put the instruments on G401, so the numbers are not the same on both cars.
 
 ## (b) Relays
 
@@ -769,7 +829,7 @@ Swap test: only the five under the bonnet. Honda's list shows one kind for that 
 | oil pressure switch | The oil warning light no longer warns. | YEL/RED warning light | 1-wire plug on the switch | 32110-PWE-E03 | none found | - | likely |
 | C122 | Charging or the battery light. | BLK/YEL supply; WHT/BLU battery light; WHT/GRN control; WHT/RED control | 4-pin plug on the alternator | 32110-PWE-E03 | none found | - | likely |
 | starter solenoid | The starter does not turn. | BLK/WHT start signal | Plug on the starter | 32110-PWE-E03 | none found | - | likely |
-| compressor clutch | The air conditioning does not cool. | BLU/RED supply | Plug on the compressor | 32110-PWE-E03 | none found | - | likely |
+| compressor clutch | The air conditioning does not cool. | BLU/RED supply | Plug on the compressor | 32200-SAA-E14 (likely) | none found | - | likely |
 | low run | Alternator control. The start wire. Oil warning light. Knock sensor. | - | - | 32110-PWE-E03 | none found | - | likely |
 | battery to starter | The starter does not turn. | BLK/RED thick cable | Clamp on the battery; Bolted on the starter | 32410-SAA-E01 | No plug. The cable is sold on its own. | Thick cable: never join it, replace the whole cable. No fuse protects it. Take the clamp off the minus pole of the battery first. | likely |
 | alternator cable | The battery is no longer charged. | WHT thick cable | Bolted on the alternator; Bolted in the fuse box | 32110-PWE-E03 | No plug. | Thick cable: never join it, replace the whole cable. The battery end is behind the main fuse; the alternator end is not protected from the alternator. Take the clamp off the minus pole of the battery first. | likely |
@@ -785,9 +845,9 @@ Swap test: only the five under the bonnet. Honda's list shows one kind for that 
 | front wheel sensor right; not at home: abs | ABS stops working. The ABS light comes on. | BLU and GRN/BLK signal, at the ABS unit | 2-pin plug in the engine bay | 32200-SAA-E14 | none found | - | likely |
 | front wheel sensor left; not at home: abs | ABS stops working. The ABS light comes on. | BRN/WHT and BLU/ORN signal, at the ABS unit | 2-pin plug in the engine bay | 32200-SAA-E14 | none found | - | likely |
 | ac pressure switch | The air conditioning compressor does not switch on. | BLU/WHT to the engine computer; BLU from the button | 2-pin plug on the pipe | 32200-SAA-E14 | none found | - | likely |
-| x-wing-right (not drawn) | Both headlamps. Front side lamps and indicators. Cooling fans. Horn and washers. Perhaps ABS. Perhaps a front crash sensor. | - | - | 32200-SAA-E14 | none found | Leave wires in a yellow sleeve, and those of the ABS, alone. | likely |
-| x-horn (not drawn) | Horn. | BLU/RED supply | 1-pin plug on the horn | 32200-SAA-E14 | Plug 04321-S87-305, wires with pins 04320-SP0-U10, 1.25 mm2 | - | likely |
-| x-washers (not drawn) | Front or rear washer. | GRN/BLK supply | 2-pin plug on each pump | 32200-SAA-E14 | Front pump plug 04321-SM4-405, rear pump plug 04321-SM4-309; wires with pins 04320-SP0-U00, 2.0 mm2 | - | likely |
+| x-wing-right | Both headlamps. Front side lamps and indicators. Cooling fans. Horn and washers. Perhaps ABS. Perhaps a front crash sensor. | - | - | 32200-SAA-E14 | none found | Leave wires in a yellow sleeve, and those of the ABS, alone. | likely |
+| x-horn | Horn. | BLU/RED supply | 1-pin plug on the horn | 32200-SAA-E14 | Plug 04321-S87-305, wires with pins 04320-SP0-U10, 1.25 mm2 | - | likely |
+| x-washers | Front or rear washer. | GRN/BLK supply | 2-pin plug on each pump | 32200-SAA-E14 | Front pump plug 04321-SM4-405, rear pump plug 04321-SM4-309; wires with pins 04320-SP0-U00, 2.0 mm2 | - | likely |
 | front indicator right, front indicator left | The front indicator of that side. | - | 2-pin plug on the headlamp | 32200-SAA-E14 | Plug 04321-S5A-305, wires with pins 04320-S5A-A00, 1.25 mm2 | - | likely |
 | sidelight right, sidelight left | The front side lamp of that side. | RED/BLK supply; BLK earth | 2-pin plug on the headlamp | 32200-SAA-E14 | Plug 04321-SM4-309, wires with pins 04320-SP0-S00, 0.5 mm2 | - | likely |
 | x-front-crash (not drawn); not at home: airbag | A front crash sensor. The airbag light comes on. | - | 2-pin plug on each sensor | 32118-SAA-E21 | none found | - | likely |
@@ -832,7 +892,7 @@ Swap test: only the five under the bonnet. Honda's list shows one kind for that 
 | rear run | Rear ignition coils: the engine misfires. | - | - | 32110-PWE-E03 | none found | - | likely |
 | cabin run; not at home: throttle | Almost anything on the engine: it may not start. Reversing lamps. Charging. | - | - | 32110-PWE-E03 | none found | The throttle wires are in this bundle. Leave it to a garage. | likely |
 | battery to box | Everything in the car is dead. | - | Clamp on the battery; Bolted in the fuse box | 32200-SAA-E14 | No plug. Honda sells it with the engine bay harness. | Thick cable: never join it, replace the whole cable. No fuse protects it. Take the clamp off the minus pole of the battery first. | likely |
-| x-bulkhead-right (not drawn); not at home: several | Supply from the bonnet box to the cabin: ignition switch, windows, locks, radio, brake lamps. | - | - | 32200-SAA-E14 | none found | The brake lamp supply, the ignition supply and the power steering cable are here. Leave it to a garage. | likely |
+| x-bulkhead-right; not at home: several | Supply from the bonnet box to the cabin: ignition switch, windows, locks, radio, brake lamps. | - | - | 32200-SAA-E14 | none found | The brake lamp supply, the ignition supply and the power steering cable are here. Leave it to a garage. | likely |
 | x-steering-cord (not drawn); not at home: steering | Power steering: the wheel gets very heavy. | WHT/BLU supply | - | 32125-SAA-E21 | none found | - | likely |
 
 ### Dash
@@ -840,8 +900,8 @@ Swap test: only the five under the bonnet. Honda's list shows one kind for that 
 | Id | Fails if cut | Wires | Plugs | Harness | Repair plug and wire size (estimated) | Note | Level |
 |---|---|---|---|---|---|---|---|
 | control unit; not at home: throttle | The engine computer: the engine may not run. | - | Four plugs on the computer | 32110-PWE-E03 | none found | A bad joint here can change how the car pulls away. Leave it to a garage. | likely |
-| x-dash (not drawn); not at home: airbag | Instruments, radio, heater and switches. The airbag wiring is here too. | - | - | 32117-SAA-E54 | none found | - | likely |
-| x-roof (not drawn) | Room lamps. | - | - | 32156-SAA-901 | none found | - | likely |
+| x-dash; not at home: airbag | Instruments, radio, heater and switches. The airbag wiring is here too. | - | - | 32117-SAA-E54 | none found | - | likely |
+| x-roof | Room lamps. | - | - | 32156-SAA-901 | none found | - | likely |
 
 ### Doors
 

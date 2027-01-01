@@ -296,3 +296,83 @@ Pages to ask for first, by title: Dashboard Wire Harness (RHD); Doors; Roof (RHD
 | LuK clutch guide, techtips.ie | Not opened: the site's robots file shuts out Claude's crawlers by name |
 | Search for photos of Jazz door and tailgate wiring | Nothing for this car |
 | Bulletins in B2 and B3 | Plug sizes only, no routes |
+
+## 18. Honda's 2008 American manual (read 1 January 2027)
+
+A copy of Honda's manual for the American Fit 2007-2008 (1.5, left-hand drive), read from the user's own download. It names every plug on every harness, which the saved UK drawings do not. Level: RELATED. Picture numbers are given as in that copy. Cabin harness, fuse box and column are mirrored on our car at most; nothing there is proven.
+
+### What it settles together with the UK drawings
+
+| Question | Answer | Sources |
+|---|---|---|
+| What hangs on the crossing under the front seats | Two plugs at each front seat, and the plug in the middle is the **airbag unit's floor plug**. The fuel sub-harness plug (C702) is a separate one further back and serves American tank parts | G05456559; UK 051DBAD01 draws the same branch. INFERRED for the UK |
+| Where the compressor's lead comes from | **Engine bay harness**, a long branch down the right front. Not the engine harness | G05456552 no. 29; UK 503DBAD02 draws the same lead |
+| Where the fuel pump's lead comes from | **Dash harness**: through the centre console, past the handbrake switch, down through a grommet. This replaces the estimate in section 9. The UK number C217 is also in the dash group | G05456556 no. 30 |
+| Rear oxygen sensor | Dash harness, in the console | G05456556 no. 33; UK number C218 |
+| Rear wheel sensor plug | Front of the rear wheel arch by the foot of the rear pillar, next to the door switch | G05456559 no. 15; UK 051DBAD01 and 02 |
+| Side crash sensor | On the sill at the foot of the centre pillar, just below the harness, one Torx screw | G05457111; UK drawing has one plug at the sill there |
+| Tailgate harness side | The American car has it on its left, as on the drawing in section 8. So that drawing is of a left-hand drive car, and ours is taken as mirrored | G05456561 |
+| Low run across the block | Chain end to gearbox end: alternator, knock sensor, oil pressure switch, starter | G05456551 |
+
+### Earth points and what hangs on them (American car)
+
+| Point | Place | Carries |
+|---|---|---|
+| G1, G2, G3 | Body beside the battery; right engine mount; gearbox to front left | Battery, engine, gearbox. Same as ours |
+| G101 | Engine, gearbox end, by the thermostat | Crank and cam sensors, coils, EGR valve, speed sensor (manual), engine computer, throttle unit |
+| G201 | Right front, flat on a ledge under the headlamp. Same drawing as the UK one | Right front side lamp, indicator and fog lamp, both washer pumps |
+| G202 | Right front, upright panel, further in and forward | ABS unit |
+| G301 | Left front, upright panel under the headlamp | Left front side lamp, indicator and fog lamp, both fans, front wiper motor |
+| G401, G402, G403 | Three bolts one above the other on the dash beam behind the centre, G403 on top | Radio; instruments, headlamps, windows, locks, blower relay; rear wiper switch, mirrors, rear screen relay, socket, fuel pump, diagnostic socket |
+| G404 | On the tunnel under the front of the console | Airbag unit |
+| G451, G452 | Under the driver's side of the dash, near the steering control unit | Steering control unit; steering gear |
+| G501 | Driver's sill behind the centre pillar | All rear lamps, number plate and boot lamps, rear screen heater, tailgate switch, belt switches. The UK car shares this between G501 and G502, in a way we do not know |
+
+The horn, the door switches, the starter and the alternator are earthed through their own fixing.
+
+### Plugs between harnesses (American numbers, not the UK ones)
+
+| Plug | Ways | Joins | Place |
+|---|---|---|---|
+| C101 | 14 | Engine, dash | Under the dash at the engine computer |
+| C102 | 1 | Engine, engine bay | By the battery |
+| C201 to C204 | 3, 4, 16, 20 | Engine bay, dash | Stacked beside the cabin fuse box |
+| C206, C207 | 5, 20 | Floor, dash | Same stack |
+| C301 | 4 | Right front crash sensor cord, dash | Passenger's end of the dash |
+| C302 | 4 | Steering torque sensor cord, steering cord | On the rack |
+| C403, C404 | 2, 6 | Heater cord, dash | On the heater box, blower side |
+| C501 (23) and fuse box plug (8) | | Driver's door, dash | By the cabin fuse box |
+| C551 | 12 | Passenger's door, dash | Passenger's end of the dash |
+| C601, C651 | 10 | Rear doors, floor | Centre pillars, level with the sleeve |
+| C801 | 10 | Tailgate, floor | Boot corner on the driver's side |
+
+The picture of the right floor branch (G05456560) has numbers 1 and 10 swapped against its table: by the left branch, 1 is the rear door plug and 10 the wheel sensor.
+
+### Relays and control units (American car)
+
+| Item | Place | For our car |
+|---|---|---|
+| Headlamp, compressor, condenser fan, horn and radiator fan relays | Under-bonnet box, same slots as we have | Confirmed order |
+| Lock, two unlock, tail lamp, ignition coil, engine main 1 and 2 relays | Column of relays down one side of the cabin box | Box shape differs from the UK drawing |
+| Starter cut, window, blower relays | Middle of the cabin box | as above |
+| Rear screen, front fog and throttle relays | Small extra box clipped to the cabin box | Not proven |
+| Steering control unit | On the bulkhead by the column, three M6 nuts, 9.8 Nm, plugs on its outer side | Side mirrored, estimated |
+| Immobiliser unit | Round the ignition lock | Same |
+| Imoes unit | Just above the steering control unit | UK page puts ours behind the centre vents |
+| Key receiver | Side panel beside the cabin box | Same as the UK page |
+| Flasher, door lock logic | Inside the instrument cluster | Likely the same |
+| Window control unit | Inside the driver's window switch | Likely the same |
+
+### Doors and roof
+
+Front doors (G05456563, 64): sleeve between the hinges, one branch down to the speaker, one up to the mirror, then along above the armrest past the motor and switches and down to the lock. Rear doors (G05456565, 66): plug in the centre pillar, sleeve, **down behind the speaker**, up to the motor and switch, then to the lock. Roof (G05456562): from the top of the cabin fuse box up the windscreen pillar on that side to the lamp. On our car the box is on the right, so the right pillar is the likely one.
+
+Not found in it: inertia switch (the American car has none), rear fog lamp, side repeaters, headlamp level motors.
+
+### What the 3D model draws since 2027-01-01
+
+- Compressor lead: on the engine bay harness, past the right end of the radiator. Honda's right-hand drive drawing shows the lead but does not name its plug; the American one does.
+- Side crash sensors: on the sill's inner wall at the foot of the centre pillar. Source: Honda's SRS Component Location Index for right-hand drive (SAA2EK4H464), which draws the plug to the front on the right and to the rear on the left, and the UK floor drawings.
+- New runs: cabin to engine bay (grommet place estimated), front wiper motor, washer pumps, horn, G202, G301, four door switches, dash harness (right to left, plug at the left door, plug at the radio).
+- Left as they were, estimated: the console plug and the start of the fuel pump lead. Only the American manual names them.
+- Not drawn: earth points G401, G402, G451 and the other dash branches. No source of ours shows their side on a right-hand drive car.

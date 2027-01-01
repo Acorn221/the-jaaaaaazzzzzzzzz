@@ -39,7 +39,8 @@
   "T": "Honda rodent tape 4019-2317: https://static.nhtsa.gov/odi/tsbs/2022/MC-10220351-0001.pdf (another model) and https://www.vehicleservicepros.com/tsbs/article/53091142/rodent-hot-sauce-2017-07-17",
   "MOD": "The model's own notes in cards.ts; an estimate.",
   "M-lamp": "Same manual, Headlight Replacement (SAA2E00J32133100000KBAD02): the four plugs at each headlamp.",
-  "PH-lamp": "Sellers' photos of the lamp of this shape (Stanley P4944): round holders with 2-pin sockets for the indicator and the side lamp."
+  "PH-lamp": "Sellers' photos of the lamp of this shape (Stanley P4944): round holders with 2-pin sockets for the indicator and the side lamp.",
+  "US08": "Honda 2008 US manual (American Fit: related car, left-hand drive). Pictures: engine bay G05456552 and G05456553, floor G05456559 and G05456560. Places are used only where the drawings of this car agree or leave them open."
  },
  "rules": [
   "Fit the rating printed on your fuse cover. Never a bigger one.",
@@ -532,7 +533,8 @@
    ],
    "route": {
     "runs": [
-     "headlamp right"
+     "headlamp right",
+     "front run bay"
     ],
     "words": "From the box under the bonnet forward along the inner wing to the right headlamp.",
     "level": "likely",
@@ -694,7 +696,8 @@
    ],
    "route": {
     "runs": [
-     "headlamp right"
+     "headlamp right",
+     "front run bay"
     ],
     "words": "From the box under the bonnet forward along the inner wing to the right headlamp.",
     "level": "likely",
@@ -1149,7 +1152,9 @@
      "rear lamp left",
      "rear panel run",
      "rear run right",
-     "sill right"
+     "sill right",
+     "x-wing-right",
+     "x-bulkhead-right"
     ],
     "words": "From the fuse box under the dash along the driver's sill and over the right wheel arch to the right rear lamp, then across the back to the left one.",
     "level": "likely",
@@ -1291,7 +1296,9 @@
     "runs": [
      "rear lamp right",
      "rear run right",
-     "sill right"
+     "sill right",
+     "x-wing-right",
+     "x-bulkhead-right"
     ],
     "words": "From the fuse box under the dash along the driver's sill and over the right wheel arch to the right rear lamp.",
     "level": "likely",
@@ -1437,7 +1444,9 @@
      "tailgate pillar",
      "tailgate join",
      "rear run right",
-     "sill right"
+     "sill right",
+     "x-wing-right",
+     "x-bulkhead-right"
     ],
     "words": "Along the driver's sill to the right rear corner, up the pillar, through the rubber sleeve at the roof and down inside the tailgate.",
     "level": "likely",
@@ -1644,21 +1653,6 @@
     {
      "box": "cabin",
      "byLayout": {
-      "29": {
-       "key": "cabin29:4",
-       "no": 4,
-       "amps": 10,
-       "ampsAll": [
-        10
-       ],
-       "level": "likely",
-       "confirmed": false,
-       "src": [
-        "FD",
-        "FR"
-       ],
-       "lid": "two arrows"
-      },
       "23": {
        "key": "cabin23:5",
        "no": 5,
@@ -1673,6 +1667,21 @@
         "FD"
        ],
        "lid": null
+      },
+      "29": {
+       "key": "cabin29:4",
+       "no": 4,
+       "amps": 10,
+       "ampsAll": [
+        10
+       ],
+       "level": "likely",
+       "confirmed": false,
+       "src": [
+        "FD",
+        "FR"
+       ],
+       "lid": "two arrows"
       }
      },
      "lid": null,
@@ -1878,21 +1887,6 @@
     {
      "box": "cabin",
      "byLayout": {
-      "29": {
-       "key": "cabin29:4",
-       "no": 4,
-       "amps": 10,
-       "ampsAll": [
-        10
-       ],
-       "level": "likely",
-       "confirmed": false,
-       "src": [
-        "FD",
-        "FR"
-       ],
-       "lid": "two arrows"
-      },
       "23": {
        "key": "cabin23:5",
        "no": 5,
@@ -1907,6 +1901,21 @@
         "FD"
        ],
        "lid": null
+      },
+      "29": {
+       "key": "cabin29:4",
+       "no": 4,
+       "amps": 10,
+       "ampsAll": [
+        10
+       ],
+       "level": "likely",
+       "confirmed": false,
+       "src": [
+        "FD",
+        "FR"
+       ],
+       "lid": "two arrows"
       }
      },
      "lid": null,
@@ -2243,7 +2252,9 @@
      "rear lamp left",
      "rear panel run",
      "rear run right",
-     "sill right"
+     "sill right",
+     "x-wing-right",
+     "x-bulkhead-right"
     ],
     "words": "Along the driver's sill and over the right wheel arch to the rear lamps.",
     "level": "likely",
@@ -2366,7 +2377,9 @@
     "runs": [
      "rear lamp right",
      "rear run right",
-     "sill right"
+     "sill right",
+     "x-wing-right",
+     "x-bulkhead-right"
     ],
     "words": "Along the driver's sill and over the right wheel arch to the rear lamps.",
     "level": "likely",
@@ -2476,7 +2489,9 @@
      "tailgate pillar",
      "tailgate join",
      "rear run right",
-     "sill right"
+     "sill right",
+     "x-wing-right",
+     "x-bulkhead-right"
     ],
     "words": "As the brake lamps to the right rear corner, then up the pillar, through the rubber sleeve and along the top of the tailgate.",
     "level": "likely",
@@ -2552,21 +2567,6 @@
     {
      "box": "cabin",
      "byLayout": {
-      "29": {
-       "key": "cabin29:1",
-       "no": 1,
-       "amps": 10,
-       "ampsAll": [
-        10
-       ],
-       "level": "likely",
-       "confirmed": false,
-       "src": [
-        "FD",
-        "FR"
-       ],
-       "lid": "lamp symbol"
-      },
       "23": {
        "key": "cabin23:5",
        "no": 5,
@@ -2581,6 +2581,21 @@
         "FD"
        ],
        "lid": null
+      },
+      "29": {
+       "key": "cabin29:1",
+       "no": 1,
+       "amps": 10,
+       "ampsAll": [
+        10
+       ],
+       "level": "likely",
+       "confirmed": false,
+       "src": [
+        "FD",
+        "FR"
+       ],
+       "lid": "lamp symbol"
       }
      },
      "lid": null,
@@ -2687,7 +2702,9 @@
      "rear run right",
      "rear panel run",
      "rear lamp right",
-     "rear lamp left"
+     "rear lamp left",
+     "x-wing-right",
+     "x-bulkhead-right"
     ],
     "words": "From the gearbox into the cabin, then along the driver's sill to the rear lamps.",
     "level": "likely",
@@ -2770,21 +2787,6 @@
     {
      "box": "cabin",
      "byLayout": {
-      "29": {
-       "key": "cabin29:18",
-       "no": 18,
-       "amps": 10,
-       "ampsAll": [
-        10
-       ],
-       "level": "likely",
-       "confirmed": false,
-       "src": [
-        "FD",
-        "FR"
-       ],
-       "lid": "book symbol"
-      },
       "23": {
        "key": "cabin23:5",
        "no": 5,
@@ -2799,6 +2801,21 @@
         "FD"
        ],
        "lid": null
+      },
+      "29": {
+       "key": "cabin29:18",
+       "no": 18,
+       "amps": 10,
+       "ampsAll": [
+        10
+       ],
+       "level": "likely",
+       "confirmed": false,
+       "src": [
+        "FD",
+        "FR"
+       ],
+       "lid": "book symbol"
       }
      },
      "lid": null,
@@ -2867,7 +2884,9 @@
    "route": {
     "runs": [
      "rear run right",
-     "sill right"
+     "sill right",
+     "x-wing-right",
+     "x-bulkhead-right"
     ],
     "words": "In the rear lamp cluster. Which side has the bulb on this car is not settled.",
     "level": "likely",
@@ -3107,11 +3126,28 @@
     }
    ],
    "route": {
-    "runs": [],
-    "words": "Up a windscreen pillar to the roof. Which pillar is not known.",
+    "runs": [
+     "ceiling lamp",
+     "x-roof",
+     "map lamps",
+     "front door switch right",
+     "rear door switch right",
+     "front door switch left",
+     "rear door switch left",
+     "sill right",
+     "sill left",
+     "floor crossing",
+     "rear run right",
+     "rear run left",
+     "x-wing-right",
+     "x-bulkhead-right"
+    ],
+    "words": "Lamps: up a windscreen pillar to the roof. Which pillar is not known, so that part is not drawn. Door switches: along both sills to the centre pillars and the rear wheel arches.",
     "level": "likely",
     "src": [
-     "U"
+     "U",
+     "M-floor",
+     "US08"
     ]
    },
    "causes": [
@@ -3239,7 +3275,9 @@
      "sill left",
      "floor crossing",
      "tailgate latch",
-     "tailgate pillar"
+     "tailgate pillar",
+     "x-wing-right",
+     "x-bulkhead-right"
     ],
     "words": "Supply: along the passenger's sill to the left of the boot. Switch wire: through the tailgate sleeve.",
     "level": "likely",
@@ -3364,12 +3402,14 @@
    ],
    "route": {
     "runs": [
+     "x-horn",
      "front run bay"
     ],
-    "words": "From the box under the bonnet forward with the headlamp wiring.",
+    "words": "From the box under the bonnet forward with the headlamp wiring, then down by the right headlamp to the horn.",
     "level": "likely",
     "src": [
-     "M-bay"
+     "M-bay",
+     "US08"
     ]
    },
    "causes": [
@@ -3439,21 +3479,6 @@
     {
      "box": "cabin",
      "byLayout": {
-      "29": {
-       "key": "cabin29:6",
-       "no": 6,
-       "amps": 20,
-       "ampsAll": [
-        20
-       ],
-       "level": "likely",
-       "confirmed": false,
-       "src": [
-        "FD",
-        "FR"
-       ],
-       "lid": "windscreen wiper symbol"
-      },
       "23": {
        "key": "cabin23:10",
        "no": 10,
@@ -3468,6 +3493,21 @@
         "FD"
        ],
        "lid": null
+      },
+      "29": {
+       "key": "cabin29:6",
+       "no": 6,
+       "amps": 20,
+       "ampsAll": [
+        20
+       ],
+       "level": "likely",
+       "confirmed": false,
+       "src": [
+        "FD",
+        "FR"
+       ],
+       "lid": "windscreen wiper symbol"
       }
      },
      "lid": null,
@@ -3540,12 +3580,15 @@
    ],
    "route": {
     "runs": [
-     "front run bay"
+     "front wiper motor",
+     "x-wing-right",
+     "x-bulkhead-right"
     ],
-    "words": "With the engine bay harness to the motor below the windscreen. The branch itself is not drawn.",
+    "words": "From the fuse box under the dash through the right front corner of the cabin and under the right wing, then past the strut tower to the motor below the windscreen.",
     "level": "likely",
     "src": [
-     "M-bay"
+     "M-bay",
+     "US08"
     ]
    },
    "causes": [],
@@ -3693,12 +3736,16 @@
    ],
    "route": {
     "runs": [
-     "front run bay"
+     "x-washers",
+     "front run bay",
+     "x-wing-right",
+     "x-bulkhead-right"
     ],
-    "words": "With the engine bay harness to the right front corner.",
+    "words": "From the fuse box under the dash through the right front corner of the cabin and under the right wing, then by the right headlamp down to both pumps.",
     "level": "likely",
     "src": [
-     "M-bay"
+     "M-bay",
+     "US08"
     ]
    },
    "causes": [],
@@ -3758,21 +3805,6 @@
     {
      "box": "cabin",
      "byLayout": {
-      "29": {
-       "key": "cabin29:12",
-       "no": 12,
-       "amps": 10,
-       "ampsAll": [
-        10
-       ],
-       "level": "likely",
-       "confirmed": false,
-       "src": [
-        "FD",
-        "FR"
-       ],
-       "lid": "rear wiper symbol"
-      },
       "23": {
        "key": "cabin23:10",
        "no": 10,
@@ -3787,6 +3819,21 @@
         "FD"
        ],
        "lid": null
+      },
+      "29": {
+       "key": "cabin29:12",
+       "no": 12,
+       "amps": 10,
+       "ampsAll": [
+        10
+       ],
+       "level": "likely",
+       "confirmed": false,
+       "src": [
+        "FD",
+        "FR"
+       ],
+       "lid": "rear wiper symbol"
       }
      },
      "lid": null,
@@ -3861,7 +3908,9 @@
      "tailgate pillar",
      "tailgate join",
      "rear run right",
-     "sill right"
+     "sill right",
+     "x-wing-right",
+     "x-bulkhead-right"
     ],
     "words": "Along the driver's sill to the right rear corner, up the pillar and through the rubber sleeve into the tailgate.",
     "level": "likely",
@@ -3938,21 +3987,6 @@
     {
      "box": "cabin",
      "byLayout": {
-      "29": {
-       "key": "cabin29:29",
-       "no": 29,
-       "amps": 20,
-       "ampsAll": [
-        20
-       ],
-       "level": "likely",
-       "confirmed": false,
-       "src": [
-        "FD",
-        "FR"
-       ],
-       "lid": "window, DR"
-      },
       "23": {
        "key": "cabin23:2",
        "no": 2,
@@ -3967,6 +4001,21 @@
         "FD"
        ],
        "lid": null
+      },
+      "29": {
+       "key": "cabin29:29",
+       "no": 29,
+       "amps": 20,
+       "ampsAll": [
+        20
+       ],
+       "level": "likely",
+       "confirmed": false,
+       "src": [
+        "FD",
+        "FR"
+       ],
+       "lid": "window, DR"
       }
      },
      "lid": null,
@@ -4040,7 +4089,12 @@
     }
    ],
    "route": {
-    "runs": [],
+    "runs": [
+     "door window right",
+     "x-door-driver",
+     "x-wing-right",
+     "x-bulkhead-right"
+    ],
     "words": "From behind the dash into the front edge of the door, through a rubber sleeve between the hinges.",
     "level": "likely",
     "src": [
@@ -4122,21 +4176,6 @@
     {
      "box": "cabin",
      "byLayout": {
-      "29": {
-       "key": "cabin29:17",
-       "no": 17,
-       "amps": 20,
-       "ampsAll": [
-        20
-       ],
-       "level": "likely",
-       "confirmed": false,
-       "src": [
-        "FD",
-        "FR"
-       ],
-       "lid": "window, AS"
-      },
       "23": {
        "key": "cabin23:14",
        "no": 14,
@@ -4151,6 +4190,21 @@
         "FD"
        ],
        "lid": null
+      },
+      "29": {
+       "key": "cabin29:17",
+       "no": 17,
+       "amps": 20,
+       "ampsAll": [
+        20
+       ],
+       "level": "likely",
+       "confirmed": false,
+       "src": [
+        "FD",
+        "FR"
+       ],
+       "lid": "window, AS"
       }
      },
      "lid": null,
@@ -4224,7 +4278,12 @@
     }
    ],
    "route": {
-    "runs": [],
+    "runs": [
+     "door window left",
+     "x-door-passenger",
+     "x-wing-right",
+     "x-bulkhead-right"
+    ],
     "words": "From behind the dash into the front edge of the door, through a rubber sleeve between the hinges.",
     "level": "likely",
     "src": [
@@ -4306,21 +4365,6 @@
     {
      "box": "cabin",
      "byLayout": {
-      "29": {
-       "key": "cabin29:15",
-       "no": 15,
-       "amps": 20,
-       "ampsAll": [
-        20
-       ],
-       "level": "likely",
-       "confirmed": false,
-       "src": [
-        "FD",
-        "FR"
-       ],
-       "lid": "window, RR L"
-      },
       "23": {
        "key": "cabin23:13",
        "no": 13,
@@ -4335,6 +4379,21 @@
         "FD"
        ],
        "lid": null
+      },
+      "29": {
+       "key": "cabin29:15",
+       "no": 15,
+       "amps": 20,
+       "ampsAll": [
+        20
+       ],
+       "level": "likely",
+       "confirmed": false,
+       "src": [
+        "FD",
+        "FR"
+       ],
+       "lid": "window, RR L"
       }
      },
      "lid": null,
@@ -4409,7 +4468,11 @@
    ],
    "route": {
     "runs": [
-     "sill left"
+     "rear door window left",
+     "x-door-rear-left",
+     "sill left",
+     "x-wing-right",
+     "x-bulkhead-right"
     ],
     "words": "Along the sill to the foot of the centre pillar, then into the rear door.",
     "level": "likely",
@@ -4492,21 +4555,6 @@
     {
      "box": "cabin",
      "byLayout": {
-      "29": {
-       "key": "cabin29:16",
-       "no": 16,
-       "amps": 20,
-       "ampsAll": [
-        20
-       ],
-       "level": "likely",
-       "confirmed": false,
-       "src": [
-        "FD",
-        "FR"
-       ],
-       "lid": "window, RR R"
-      },
       "23": {
        "key": "cabin23:4",
        "no": 4,
@@ -4521,6 +4569,21 @@
         "FD"
        ],
        "lid": null
+      },
+      "29": {
+       "key": "cabin29:16",
+       "no": 16,
+       "amps": 20,
+       "ampsAll": [
+        20
+       ],
+       "level": "likely",
+       "confirmed": false,
+       "src": [
+        "FD",
+        "FR"
+       ],
+       "lid": "window, RR R"
       }
      },
      "lid": null,
@@ -4595,7 +4658,11 @@
    ],
    "route": {
     "runs": [
-     "sill right"
+     "rear door window right",
+     "x-door-rear-right",
+     "sill right",
+     "x-wing-right",
+     "x-bulkhead-right"
     ],
     "words": "Along the sill to the foot of the centre pillar, then into the rear door.",
     "level": "likely",
@@ -4677,21 +4744,6 @@
     {
      "box": "cabin",
      "byLayout": {
-      "29": {
-       "key": "cabin29:28",
-       "no": 28,
-       "amps": 20,
-       "ampsAll": [
-        20
-       ],
-       "level": "likely",
-       "confirmed": false,
-       "src": [
-        "FD",
-        "FR"
-       ],
-       "lid": "door lock symbol"
-      },
       "23": {
        "key": "cabin23:3",
        "no": 3,
@@ -4706,6 +4758,21 @@
         "FD"
        ],
        "lid": null
+      },
+      "29": {
+       "key": "cabin29:28",
+       "no": 28,
+       "amps": 20,
+       "ampsAll": [
+        20
+       ],
+       "level": "likely",
+       "confirmed": false,
+       "src": [
+        "FD",
+        "FR"
+       ],
+       "lid": "door lock symbol"
       }
      },
      "lid": null,
@@ -4783,9 +4850,19 @@
    ],
    "route": {
     "runs": [
-     "tailgate latch"
+     "tailgate latch",
+     "x-door-driver",
+     "door lock right",
+     "x-door-passenger",
+     "door lock left",
+     "x-door-rear-right",
+     "rear door lock right",
+     "x-door-rear-left",
+     "rear door lock left",
+     "x-wing-right",
+     "x-bulkhead-right"
     ],
-    "words": "Through the rubber sleeves of the doors and the tailgate. Door wiring is not drawn.",
+    "words": "Through the rubber sleeves of the doors and the tailgate.",
     "level": "likely",
     "src": [
      "U",
@@ -4933,7 +5010,14 @@
     }
    ],
    "route": {
-    "runs": [],
+    "runs": [
+     "door mirror right",
+     "x-door-driver",
+     "door mirror left",
+     "x-door-passenger",
+     "x-wing-right",
+     "x-bulkhead-right"
+    ],
     "words": "Into the front edge of each front door through the rubber sleeve.",
     "level": "likely",
     "src": [
@@ -4997,21 +5081,6 @@
     {
      "box": "cabin",
      "byLayout": {
-      "29": {
-       "key": "cabin29:19",
-       "no": 19,
-       "amps": 20,
-       "ampsAll": [
-        20
-       ],
-       "level": "likely",
-       "confirmed": false,
-       "src": [
-        "FD",
-        "FR"
-       ],
-       "lid": "book symbol"
-      },
       "23": {
        "key": "cabin23:22",
        "no": 22,
@@ -5026,6 +5095,21 @@
         "FD"
        ],
        "lid": null
+      },
+      "29": {
+       "key": "cabin29:19",
+       "no": 19,
+       "amps": 20,
+       "ampsAll": [
+        20
+       ],
+       "level": "likely",
+       "confirmed": false,
+       "src": [
+        "FD",
+        "FR"
+       ],
+       "lid": "book symbol"
       }
      },
      "lid": null,
@@ -5080,7 +5164,14 @@
     }
    ],
    "route": {
-    "runs": [],
+    "runs": [
+     "door mirror right",
+     "x-door-driver",
+     "door mirror left",
+     "x-door-passenger",
+     "x-wing-right",
+     "x-bulkhead-right"
+    ],
     "words": "Into the front edge of each front door through the rubber sleeve.",
     "level": "likely",
     "src": [
@@ -5144,21 +5235,6 @@
     {
      "box": "cabin",
      "byLayout": {
-      "29": {
-       "key": "cabin29:9",
-       "no": 9,
-       "amps": 20,
-       "ampsAll": [
-        20
-       ],
-       "level": "likely",
-       "confirmed": false,
-       "src": [
-        "FD",
-        "FR"
-       ],
-       "lid": "rear screen symbol"
-      },
       "23": {
        "key": "cabin23:12",
        "no": 12,
@@ -5173,6 +5249,21 @@
         "FD"
        ],
        "lid": null
+      },
+      "29": {
+       "key": "cabin29:9",
+       "no": 9,
+       "amps": 20,
+       "ampsAll": [
+        20
+       ],
+       "level": "likely",
+       "confirmed": false,
+       "src": [
+        "FD",
+        "FR"
+       ],
+       "lid": "rear screen symbol"
       }
      },
      "lid": null,
@@ -5244,7 +5335,9 @@
      "tailgate pillar",
      "tailgate join",
      "rear run right",
-     "sill right"
+     "sill right",
+     "x-wing-right",
+     "x-bulkhead-right"
     ],
     "words": "Along the driver's sill to the right rear corner, up the pillar and through the rubber sleeve to both edges of the glass.",
     "level": "likely",
@@ -5333,21 +5426,6 @@
     {
      "box": "cabin",
      "byLayout": {
-      "29": {
-       "key": "cabin29:10",
-       "no": 10,
-       "amps": 7.5,
-       "ampsAll": [
-        7.5
-       ],
-       "level": "likely",
-       "confirmed": false,
-       "src": [
-        "FD",
-        "FR"
-       ],
-       "lid": "book symbol"
-      },
       "23": {
        "key": "cabin23:22",
        "no": 22,
@@ -5362,6 +5440,21 @@
         "FD"
        ],
        "lid": null
+      },
+      "29": {
+       "key": "cabin29:10",
+       "no": 10,
+       "amps": 7.5,
+       "ampsAll": [
+        7.5
+       ],
+       "level": "likely",
+       "confirmed": false,
+       "src": [
+        "FD",
+        "FR"
+       ],
+       "lid": "book symbol"
       }
      },
      "lid": null,
@@ -5546,21 +5639,6 @@
     {
      "box": "cabin",
      "byLayout": {
-      "29": {
-       "key": "cabin29:10",
-       "no": 10,
-       "amps": 7.5,
-       "ampsAll": [
-        7.5
-       ],
-       "level": "likely",
-       "confirmed": false,
-       "src": [
-        "FD",
-        "FR"
-       ],
-       "lid": "book symbol"
-      },
       "23": {
        "key": "cabin23:22",
        "no": 22,
@@ -5575,6 +5653,21 @@
         "FD"
        ],
        "lid": null
+      },
+      "29": {
+       "key": "cabin29:10",
+       "no": 10,
+       "amps": 7.5,
+       "ampsAll": [
+        7.5
+       ],
+       "level": "likely",
+       "confirmed": false,
+       "src": [
+        "FD",
+        "FR"
+       ],
+       "lid": "book symbol"
       }
      },
      "lid": null,
@@ -5702,13 +5795,13 @@
    "route": {
     "runs": [
      "compressor clutch",
-     "front run bay",
-     "low run"
+     "front run bay"
     ],
-    "words": "From the box under the bonnet to the compressor low on the engine.",
+    "words": "From the box under the bonnet with the front harness past the right headlamp, then down to the compressor.",
     "level": "likely",
     "src": [
-     "MOD"
+     "M-bay",
+     "US08"
     ]
    },
    "causes": [
@@ -5797,21 +5890,6 @@
     {
      "box": "cabin",
      "byLayout": {
-      "29": {
-       "key": "cabin29:10",
-       "no": 10,
-       "amps": 7.5,
-       "ampsAll": [
-        7.5
-       ],
-       "level": "likely",
-       "confirmed": false,
-       "src": [
-        "FD",
-        "FR"
-       ],
-       "lid": "book symbol"
-      },
       "23": {
        "key": "cabin23:22",
        "no": 22,
@@ -5826,6 +5904,21 @@
         "FD"
        ],
        "lid": null
+      },
+      "29": {
+       "key": "cabin29:10",
+       "no": 10,
+       "amps": 7.5,
+       "ampsAll": [
+        7.5
+       ],
+       "level": "likely",
+       "confirmed": false,
+       "src": [
+        "FD",
+        "FR"
+       ],
+       "lid": "book symbol"
       }
      },
      "lid": null,
@@ -6021,21 +6114,6 @@
     {
      "box": "cabin",
      "byLayout": {
-      "29": {
-       "key": "cabin29:10",
-       "no": 10,
-       "amps": 7.5,
-       "ampsAll": [
-        7.5
-       ],
-       "level": "likely",
-       "confirmed": false,
-       "src": [
-        "FD",
-        "FR"
-       ],
-       "lid": "book symbol"
-      },
       "23": {
        "key": "cabin23:22",
        "no": 22,
@@ -6050,6 +6128,21 @@
         "FD"
        ],
        "lid": null
+      },
+      "29": {
+       "key": "cabin29:10",
+       "no": 10,
+       "amps": 7.5,
+       "ampsAll": [
+        7.5
+       ],
+       "level": "likely",
+       "confirmed": false,
+       "src": [
+        "FD",
+        "FR"
+       ],
+       "lid": "book symbol"
       }
      },
      "lid": null,
@@ -6245,21 +6338,6 @@
     {
      "box": "cabin",
      "byLayout": {
-      "29": {
-       "key": "cabin29:26",
-       "no": 26,
-       "amps": 7.5,
-       "ampsAll": [
-        7.5
-       ],
-       "level": "likely",
-       "confirmed": false,
-       "src": [
-        "FD",
-        "FR"
-       ],
-       "lid": "radio symbol"
-      },
       "23": {
        "key": "cabin23:17",
        "no": 17,
@@ -6274,6 +6352,21 @@
         "FD"
        ],
        "lid": null
+      },
+      "29": {
+       "key": "cabin29:26",
+       "no": 26,
+       "amps": 7.5,
+       "ampsAll": [
+        7.5
+       ],
+       "level": "likely",
+       "confirmed": false,
+       "src": [
+        "FD",
+        "FR"
+       ],
+       "lid": "radio symbol"
       }
      },
      "lid": null,
@@ -6420,21 +6513,6 @@
     {
      "box": "cabin",
      "byLayout": {
-      "29": {
-       "key": "cabin29:27",
-       "no": 27,
-       "amps": 15,
-       "ampsAll": [
-        15
-       ],
-       "level": "likely",
-       "confirmed": false,
-       "src": [
-        "FD",
-        "FR"
-       ],
-       "lid": "cigarette lighter symbol"
-      },
       "23": {
        "key": "cabin23:8",
        "no": 8,
@@ -6449,6 +6527,21 @@
         "FD"
        ],
        "lid": null
+      },
+      "29": {
+       "key": "cabin29:27",
+       "no": 27,
+       "amps": 15,
+       "ampsAll": [
+        15
+       ],
+       "level": "likely",
+       "confirmed": false,
+       "src": [
+        "FD",
+        "FR"
+       ],
+       "lid": "cigarette lighter symbol"
       }
      },
      "lid": null,
@@ -6595,6 +6688,21 @@
     {
      "box": "cabin",
      "byLayout": {
+      "23": {
+       "key": "cabin23:16",
+       "no": 16,
+       "amps": 7.5,
+       "ampsAll": [
+        7.5
+       ],
+       "level": "likely",
+       "confirmed": false,
+       "src": [
+        "M-index",
+        "FD"
+       ],
+       "lid": null
+      },
       "29": {
        "key": "cabin29:3",
        "no": 3,
@@ -6610,21 +6718,6 @@
         "FR"
        ],
        "lid": "gauge symbol"
-      },
-      "23": {
-       "key": "cabin23:16",
-       "no": 16,
-       "amps": 7.5,
-       "ampsAll": [
-        7.5
-       ],
-       "level": "likely",
-       "confirmed": false,
-       "src": [
-        "M-index",
-        "FD"
-       ],
-       "lid": null
       }
      },
      "lid": null,
@@ -6866,7 +6959,9 @@
      "starter solenoid",
      "battery to starter",
      "low run",
-     "G3"
+     "G3",
+     "x-wing-right",
+     "x-bulkhead-right"
     ],
     "words": "Thick cable from the battery down past the gearbox to the starter. Thin start wire through the engine harness.",
     "level": "likely",
@@ -7465,21 +7560,6 @@
     {
      "box": "cabin",
      "byLayout": {
-      "29": {
-       "key": "cabin29:14",
-       "no": 14,
-       "amps": 15,
-       "ampsAll": [
-        15
-       ],
-       "level": "likely",
-       "confirmed": false,
-       "src": [
-        "FD",
-        "FR"
-       ],
-       "lid": "engine symbol"
-      },
       "23": {
        "key": "cabin23:20",
        "no": 20,
@@ -7494,6 +7574,21 @@
         "FD"
        ],
        "lid": null
+      },
+      "29": {
+       "key": "cabin29:14",
+       "no": 14,
+       "amps": 15,
+       "ampsAll": [
+        15
+       ],
+       "level": "likely",
+       "confirmed": false,
+       "src": [
+        "FD",
+        "FR"
+       ],
+       "lid": "engine symbol"
       }
      },
      "lid": null,
@@ -7649,21 +7744,6 @@
     {
      "box": "cabin",
      "byLayout": {
-      "29": {
-       "key": "cabin29:11",
-       "no": 11,
-       "amps": 15,
-       "ampsAll": [
-        15
-       ],
-       "level": "likely",
-       "confirmed": false,
-       "src": [
-        "FD",
-        "FR"
-       ],
-       "lid": "engine symbol"
-      },
       "23": {
        "key": "cabin23:11",
        "no": 11,
@@ -7678,6 +7758,21 @@
         "FD"
        ],
        "lid": null
+      },
+      "29": {
+       "key": "cabin29:11",
+       "no": 11,
+       "amps": 15,
+       "ampsAll": [
+        15
+       ],
+       "level": "likely",
+       "confirmed": false,
+       "src": [
+        "FD",
+        "FR"
+       ],
+       "lid": "engine symbol"
       }
      },
      "lid": null,
@@ -7766,7 +7861,9 @@
      "fuel pump",
      "console plug",
      "floor crossing",
-     "sill right"
+     "sill right",
+     "x-wing-right",
+     "x-bulkhead-right"
     ],
     "words": "Along the driver's sill, across the floor and under the centre console to the tank.",
     "level": "likely",
@@ -7848,21 +7945,6 @@
     {
      "box": "cabin",
      "byLayout": {
-      "29": {
-       "key": "cabin29:14",
-       "no": 14,
-       "amps": 15,
-       "ampsAll": [
-        15
-       ],
-       "level": "likely",
-       "confirmed": false,
-       "src": [
-        "FD",
-        "FR"
-       ],
-       "lid": "engine symbol"
-      },
       "23": {
        "key": "cabin23:20",
        "no": 20,
@@ -7877,6 +7959,21 @@
         "FD"
        ],
        "lid": null
+      },
+      "29": {
+       "key": "cabin29:14",
+       "no": 14,
+       "amps": 15,
+       "ampsAll": [
+        15
+       ],
+       "level": "likely",
+       "confirmed": false,
+       "src": [
+        "FD",
+        "FR"
+       ],
+       "lid": "engine symbol"
       }
      },
      "lid": null,
@@ -8411,21 +8508,6 @@
     {
      "box": "cabin",
      "byLayout": {
-      "29": {
-       "key": "cabin29:25",
-       "no": 25,
-       "amps": 7.5,
-       "ampsAll": [
-        7.5
-       ],
-       "level": "likely",
-       "confirmed": false,
-       "src": [
-        "FD",
-        "FR"
-       ],
-       "lid": "VSA"
-      },
       "23": {
        "key": "cabin23:16",
        "no": 16,
@@ -8440,6 +8522,21 @@
         "FD"
        ],
        "lid": null
+      },
+      "29": {
+       "key": "cabin29:25",
+       "no": 25,
+       "amps": 7.5,
+       "ampsAll": [
+        7.5
+       ],
+       "level": "likely",
+       "confirmed": false,
+       "src": [
+        "FD",
+        "FR"
+       ],
+       "lid": "VSA"
       }
      },
      "lid": null,
@@ -8828,21 +8925,6 @@
     {
      "box": "cabin",
      "byLayout": {
-      "29": {
-       "key": "cabin29:13",
-       "no": 13,
-       "amps": 10,
-       "ampsAll": [
-        10
-       ],
-       "level": "likely",
-       "confirmed": false,
-       "src": [
-        "FD",
-        "FR"
-       ],
-       "lid": "airbag symbol"
-      },
       "23": {
        "key": "cabin23:15",
        "no": 15,
@@ -8857,6 +8939,21 @@
         "FD"
        ],
        "lid": null
+      },
+      "29": {
+       "key": "cabin29:13",
+       "no": 13,
+       "amps": 10,
+       "ampsAll": [
+        10
+       ],
+       "level": "likely",
+       "confirmed": false,
+       "src": [
+        "FD",
+        "FR"
+       ],
+       "lid": "airbag symbol"
       }
      },
      "lid": null,
@@ -12377,7 +12474,7 @@
   },
   "G202": {
    "where": "On the front panel, right of the middle",
-   "run": null,
+   "run": "G202",
    "level": "likely",
    "src": [
     "M-bay"
@@ -12385,7 +12482,7 @@
   },
   "G301": {
    "where": "Left front corner of the engine bay, by the headlamp",
-   "run": null,
+   "run": "G301",
    "level": "likely",
    "src": [
     "M-bay"
@@ -13468,8 +13565,8 @@
    "plugs": [
     "Plug on the compressor"
    ],
-   "harness": "32110-PWE-E03",
-   "harness_level": "certain",
+   "harness": "32200-SAA-E14",
+   "harness_level": "likely",
    "repairPlug": {
     "v": null,
     "level": "unknown",
@@ -13481,7 +13578,9 @@
    "drawn": true,
    "level": "likely",
    "src": [
-    "M-ac"
+    "M-ac",
+    "M-bay",
+    "US08"
    ],
    "homeRepair": true,
    "moreWires": false,
@@ -14195,6 +14294,8 @@
    "passes": [
     "dip-left",
     "main-left",
+    "dip-right",
+    "main-right",
     "side-front-left",
     "indicator-left",
     "radiator-fan",
@@ -14631,7 +14732,8 @@
     "fuel-pump",
     "window-rear-right",
     "airbags",
-    "abs"
+    "abs",
+    "room-lamps"
    ],
    "cut": [
     "Rear lamps.",
@@ -14669,7 +14771,8 @@
     "boot-lamp",
     "window-rear-left",
     "airbags",
-    "abs"
+    "abs",
+    "room-lamps"
    ],
    "cut": [
     "Boot lamp.",
@@ -14705,7 +14808,8 @@
     "boot-lamp",
     "window-rear-left",
     "fuel-pump",
-    "airbags"
+    "airbags",
+    "room-lamps"
    ],
    "cut": [
     "Everything on the left sill.",
@@ -15136,7 +15240,8 @@
     "reversing",
     "fog-rear",
     "rear-screen",
-    "wiper-rear"
+    "wiper-rear",
+    "room-lamps"
    ],
    "cut": [
     "Rear lamps.",
@@ -15167,7 +15272,8 @@
    "name": "Floor harness over the left wheel arch",
    "area": "boot",
    "passes": [
-    "boot-lamp"
+    "boot-lamp",
+    "room-lamps"
    ],
    "cut": [
     "Boot lamp."
@@ -16045,7 +16151,29 @@
     "horn",
     "washers",
     "abs",
-    "airbags"
+    "airbags",
+    "tail-left",
+    "tail-right",
+    "number-plate",
+    "brake-left",
+    "brake-right",
+    "brake-high",
+    "reversing",
+    "fog-rear",
+    "room-lamps",
+    "boot-lamp",
+    "wiper-front",
+    "wiper-rear",
+    "window-driver",
+    "window-passenger",
+    "window-rear-left",
+    "window-rear-right",
+    "locking",
+    "mirrors",
+    "mirror-heaters",
+    "rear-screen",
+    "starter",
+    "fuel-pump"
    ],
    "cut": [
     "Both headlamps.",
@@ -16068,7 +16196,7 @@
     ],
     "note": "Not in the American list of repair plugs. No list for the UK car was found."
    },
-   "drawn": false,
+   "drawn": true,
    "level": "likely",
    "src": [
     "M-bay"
@@ -16090,7 +16218,24 @@
     "instruments",
     "blower",
     "starter",
-    "power-steering"
+    "power-steering",
+    "tail-left",
+    "tail-right",
+    "number-plate",
+    "reversing",
+    "fog-rear",
+    "room-lamps",
+    "boot-lamp",
+    "wiper-front",
+    "washers",
+    "wiper-rear",
+    "window-passenger",
+    "window-rear-left",
+    "window-rear-right",
+    "mirrors",
+    "mirror-heaters",
+    "rear-screen",
+    "fuel-pump"
    ],
    "cut": [
     "Supply from the bonnet box to the cabin: ignition switch, windows, locks, radio, brake lamps."
@@ -16108,7 +16253,7 @@
     ],
     "note": "Not in the American list of repair plugs. No list for the UK car was found."
    },
-   "drawn": false,
+   "drawn": true,
    "level": "likely",
    "src": [
     "M-bay",
@@ -16155,7 +16300,7 @@
     ],
     "note": "Not in the American list of repair plugs. No list for the UK car was found."
    },
-   "drawn": false,
+   "drawn": true,
    "level": "likely",
    "src": [
     "U",
@@ -16196,7 +16341,7 @@
     ],
     "note": "Not in the American list of repair plugs. No list for the UK car was found."
    },
-   "drawn": false,
+   "drawn": true,
    "level": "likely",
    "src": [
     "U",
@@ -16236,7 +16381,7 @@
     ],
     "note": "Not in the American list of repair plugs. No list for the UK car was found."
    },
-   "drawn": false,
+   "drawn": true,
    "level": "likely",
    "src": [
     "B",
@@ -16276,7 +16421,7 @@
     ],
     "note": "Not in the American list of repair plugs. No list for the UK car was found."
    },
-   "drawn": false,
+   "drawn": true,
    "level": "likely",
    "src": [
     "B",
@@ -16355,7 +16500,7 @@
     ],
     "note": "Not in the American list of repair plugs. No list for the UK car was found."
    },
-   "drawn": false,
+   "drawn": true,
    "level": "likely",
    "src": [
     "U",
@@ -16387,7 +16532,7 @@
     ],
     "note": "Not in the American list of repair plugs. No list for the UK car was found."
    },
-   "drawn": false,
+   "drawn": true,
    "level": "likely",
    "src": [
     "U",
@@ -16463,10 +16608,11 @@
     "tag": "Estimated: compare with your old plug",
     "estimated": true
    },
-   "drawn": false,
+   "drawn": true,
    "level": "likely",
    "src": [
-    "M-horn"
+    "M-horn",
+    "US08"
    ],
    "homeRepair": true,
    "moreWires": false,
@@ -16506,10 +16652,11 @@
     "tag": "Estimated: compare with your old plug",
     "estimated": true
    },
-   "drawn": false,
+   "drawn": true,
    "level": "likely",
    "src": [
-    "M-parts"
+    "M-parts",
+    "US08"
    ],
    "homeRepair": true,
    "moreWires": true,
@@ -16586,6 +16733,968 @@
    "homeRepair": false,
    "notHome": "airbag",
    "moreWires": false
+  },
+  "door window right": {
+   "name": "Window motor lead, right front door",
+   "area": "doors",
+   "passes": [
+    "window-driver"
+   ],
+   "cut": [
+    "Window of this door."
+   ],
+   "wires": [
+    {
+     "colour": "GRN/WHT",
+     "job": "window supply"
+    }
+   ],
+   "wireSize": null,
+   "plugs": [],
+   "harness": "32751-SAA-E01",
+   "harness_level": "likely",
+   "repairPlug": {
+    "v": null,
+    "level": "unknown",
+    "src": [
+     "U-con"
+    ],
+    "note": "Not in the American list of repair plugs. No list for the UK car was found."
+   },
+   "drawn": true,
+   "level": "likely",
+   "src": [
+    "U",
+    "P"
+   ],
+   "homeRepair": true,
+   "moreWires": true,
+   "wiresFrom": "Honda diagram for the 2002-2005 car"
+  },
+  "door lock right": {
+   "name": "Door lock lead, right front door",
+   "area": "doors",
+   "passes": [
+    "locking"
+   ],
+   "cut": [
+    "Lock of this door."
+   ],
+   "wires": [],
+   "wireSize": null,
+   "plugs": [],
+   "harness": "32751-SAA-E01",
+   "harness_level": "likely",
+   "repairPlug": {
+    "v": null,
+    "level": "unknown",
+    "src": [
+     "U-con"
+    ],
+    "note": "Not in the American list of repair plugs. No list for the UK car was found."
+   },
+   "drawn": true,
+   "level": "likely",
+   "src": [
+    "U",
+    "P"
+   ],
+   "homeRepair": true,
+   "moreWires": true
+  },
+  "door speaker right": {
+   "name": "Speaker lead, right front door",
+   "area": "doors",
+   "passes": [
+    "radio"
+   ],
+   "cut": [
+    "Speaker of this door."
+   ],
+   "wires": [],
+   "wireSize": null,
+   "plugs": [],
+   "harness": "32751-SAA-E01",
+   "harness_level": "likely",
+   "repairPlug": {
+    "v": null,
+    "level": "unknown",
+    "src": [
+     "U-con"
+    ],
+    "note": "Not in the American list of repair plugs. No list for the UK car was found."
+   },
+   "drawn": true,
+   "level": "likely",
+   "src": [
+    "U",
+    "P"
+   ],
+   "homeRepair": true,
+   "moreWires": true
+  },
+  "door switches right": {
+   "name": "Window switch lead, right front door",
+   "area": "doors",
+   "passes": [
+    "window-driver",
+    "window-passenger",
+    "window-rear-left",
+    "window-rear-right"
+   ],
+   "cut": [
+    "The main switch for all windows."
+   ],
+   "wires": [],
+   "wireSize": null,
+   "plugs": [],
+   "harness": "32751-SAA-E01",
+   "harness_level": "likely",
+   "repairPlug": {
+    "v": null,
+    "level": "unknown",
+    "src": [
+     "U-con"
+    ],
+    "note": "Not in the American list of repair plugs. No list for the UK car was found."
+   },
+   "drawn": true,
+   "level": "likely",
+   "src": [
+    "U",
+    "P"
+   ],
+   "homeRepair": true,
+   "moreWires": true
+  },
+  "door mirror right": {
+   "name": "Door mirror lead, right front door",
+   "area": "doors",
+   "passes": [
+    "mirrors",
+    "mirror-heaters",
+    "indicator-right"
+   ],
+   "cut": [
+    "Mirror of this door.",
+    "The right side repeater."
+   ],
+   "wires": [],
+   "wireSize": null,
+   "plugs": [],
+   "harness": "32751-SAA-E01",
+   "harness_level": "likely",
+   "repairPlug": {
+    "v": null,
+    "level": "unknown",
+    "src": [
+     "U-con"
+    ],
+    "note": "Not in the American list of repair plugs. No list for the UK car was found."
+   },
+   "drawn": true,
+   "level": "likely",
+   "src": [
+    "U",
+    "P"
+   ],
+   "homeRepair": true,
+   "moreWires": true
+  },
+  "door repeater right": {
+   "name": "Side repeater lead, right mirror",
+   "area": "doors",
+   "passes": [
+    "indicator-right"
+   ],
+   "cut": [
+    "The right side repeater."
+   ],
+   "wires": [],
+   "wireSize": null,
+   "plugs": [],
+   "harness": null,
+   "harness_level": "unknown",
+   "repairPlug": {
+    "v": null,
+    "level": "unknown",
+    "src": [
+     "U-con"
+    ],
+    "note": "Not in the American list of repair plugs. No list for the UK car was found."
+   },
+   "drawn": true,
+   "level": "likely",
+   "src": [
+    "P"
+   ],
+   "homeRepair": true,
+   "moreWires": false
+  },
+  "door window left": {
+   "name": "Window motor lead, left front door",
+   "area": "doors",
+   "passes": [
+    "window-passenger"
+   ],
+   "cut": [
+    "Window of this door."
+   ],
+   "wires": [
+    {
+     "colour": "GRN/BLK",
+     "job": "window supply"
+    }
+   ],
+   "wireSize": null,
+   "plugs": [],
+   "harness": "32752-SAA-E51",
+   "harness_level": "likely",
+   "repairPlug": {
+    "v": null,
+    "level": "unknown",
+    "src": [
+     "U-con"
+    ],
+    "note": "Not in the American list of repair plugs. No list for the UK car was found."
+   },
+   "drawn": true,
+   "level": "likely",
+   "src": [
+    "U",
+    "P"
+   ],
+   "homeRepair": true,
+   "moreWires": true,
+   "wiresFrom": "Honda diagram for the 2002-2005 car"
+  },
+  "door lock left": {
+   "name": "Door lock lead, left front door",
+   "area": "doors",
+   "passes": [
+    "locking"
+   ],
+   "cut": [
+    "Lock of this door."
+   ],
+   "wires": [],
+   "wireSize": null,
+   "plugs": [],
+   "harness": "32752-SAA-E51",
+   "harness_level": "likely",
+   "repairPlug": {
+    "v": null,
+    "level": "unknown",
+    "src": [
+     "U-con"
+    ],
+    "note": "Not in the American list of repair plugs. No list for the UK car was found."
+   },
+   "drawn": true,
+   "level": "likely",
+   "src": [
+    "U",
+    "P"
+   ],
+   "homeRepair": true,
+   "moreWires": true
+  },
+  "door speaker left": {
+   "name": "Speaker lead, left front door",
+   "area": "doors",
+   "passes": [
+    "radio"
+   ],
+   "cut": [
+    "Speaker of this door."
+   ],
+   "wires": [],
+   "wireSize": null,
+   "plugs": [],
+   "harness": "32752-SAA-E51",
+   "harness_level": "likely",
+   "repairPlug": {
+    "v": null,
+    "level": "unknown",
+    "src": [
+     "U-con"
+    ],
+    "note": "Not in the American list of repair plugs. No list for the UK car was found."
+   },
+   "drawn": true,
+   "level": "likely",
+   "src": [
+    "U",
+    "P"
+   ],
+   "homeRepair": true,
+   "moreWires": true
+  },
+  "door switches left": {
+   "name": "Window switch lead, left front door",
+   "area": "doors",
+   "passes": [
+    "window-passenger"
+   ],
+   "cut": [
+    "The window switch in this door."
+   ],
+   "wires": [],
+   "wireSize": null,
+   "plugs": [],
+   "harness": "32752-SAA-E51",
+   "harness_level": "likely",
+   "repairPlug": {
+    "v": null,
+    "level": "unknown",
+    "src": [
+     "U-con"
+    ],
+    "note": "Not in the American list of repair plugs. No list for the UK car was found."
+   },
+   "drawn": true,
+   "level": "likely",
+   "src": [
+    "U",
+    "P"
+   ],
+   "homeRepair": true,
+   "moreWires": true
+  },
+  "door mirror left": {
+   "name": "Door mirror lead, left front door",
+   "area": "doors",
+   "passes": [
+    "mirrors",
+    "mirror-heaters",
+    "indicator-left"
+   ],
+   "cut": [
+    "Mirror of this door.",
+    "The left side repeater."
+   ],
+   "wires": [],
+   "wireSize": null,
+   "plugs": [],
+   "harness": "32752-SAA-E51",
+   "harness_level": "likely",
+   "repairPlug": {
+    "v": null,
+    "level": "unknown",
+    "src": [
+     "U-con"
+    ],
+    "note": "Not in the American list of repair plugs. No list for the UK car was found."
+   },
+   "drawn": true,
+   "level": "likely",
+   "src": [
+    "U",
+    "P"
+   ],
+   "homeRepair": true,
+   "moreWires": true
+  },
+  "door repeater left": {
+   "name": "Side repeater lead, left mirror",
+   "area": "doors",
+   "passes": [
+    "indicator-left"
+   ],
+   "cut": [
+    "The left side repeater."
+   ],
+   "wires": [],
+   "wireSize": null,
+   "plugs": [],
+   "harness": null,
+   "harness_level": "unknown",
+   "repairPlug": {
+    "v": null,
+    "level": "unknown",
+    "src": [
+     "U-con"
+    ],
+    "note": "Not in the American list of repair plugs. No list for the UK car was found."
+   },
+   "drawn": true,
+   "level": "likely",
+   "src": [
+    "P"
+   ],
+   "homeRepair": true,
+   "moreWires": false
+  },
+  "rear door window left": {
+   "name": "Window motor lead, left rear door",
+   "area": "doors",
+   "passes": [
+    "window-rear-left"
+   ],
+   "cut": [
+    "Window of this door."
+   ],
+   "wires": [
+    {
+     "colour": "YEL/RED",
+     "job": "window supply"
+    }
+   ],
+   "wireSize": null,
+   "plugs": [
+    "10-pin plug at the foot of the centre pillar on the American car"
+   ],
+   "harness": "32753-SAA-E10",
+   "harness_level": "likely",
+   "repairPlug": {
+    "v": null,
+    "level": "unknown",
+    "src": [
+     "U-con"
+    ],
+    "note": "Not in the American list of repair plugs. No list for the UK car was found."
+   },
+   "drawn": true,
+   "level": "likely",
+   "src": [
+    "B",
+    "P"
+   ],
+   "homeRepair": true,
+   "moreWires": true,
+   "wiresFrom": "Honda diagram for the 2002-2005 car"
+  },
+  "rear door lock left": {
+   "name": "Door lock lead, left rear door",
+   "area": "doors",
+   "passes": [
+    "locking"
+   ],
+   "cut": [
+    "Lock of this door."
+   ],
+   "wires": [],
+   "wireSize": null,
+   "plugs": [
+    "10-pin plug at the foot of the centre pillar on the American car"
+   ],
+   "harness": "32753-SAA-E10",
+   "harness_level": "likely",
+   "repairPlug": {
+    "v": null,
+    "level": "unknown",
+    "src": [
+     "U-con"
+    ],
+    "note": "Not in the American list of repair plugs. No list for the UK car was found."
+   },
+   "drawn": true,
+   "level": "likely",
+   "src": [
+    "B",
+    "P"
+   ],
+   "homeRepair": true,
+   "moreWires": true
+  },
+  "rear door speaker left": {
+   "name": "Speaker lead, left rear door",
+   "area": "doors",
+   "passes": [
+    "radio"
+   ],
+   "cut": [
+    "Speaker of this door."
+   ],
+   "wires": [],
+   "wireSize": null,
+   "plugs": [
+    "10-pin plug at the foot of the centre pillar on the American car"
+   ],
+   "harness": "32753-SAA-E10",
+   "harness_level": "likely",
+   "repairPlug": {
+    "v": null,
+    "level": "unknown",
+    "src": [
+     "U-con"
+    ],
+    "note": "Not in the American list of repair plugs. No list for the UK car was found."
+   },
+   "drawn": true,
+   "level": "likely",
+   "src": [
+    "B",
+    "P"
+   ],
+   "homeRepair": true,
+   "moreWires": true
+  },
+  "rear door switches left": {
+   "name": "Window switch lead, left rear door",
+   "area": "doors",
+   "passes": [
+    "window-rear-left"
+   ],
+   "cut": [
+    "The window switch in this door."
+   ],
+   "wires": [],
+   "wireSize": null,
+   "plugs": [
+    "10-pin plug at the foot of the centre pillar on the American car"
+   ],
+   "harness": "32753-SAA-E10",
+   "harness_level": "likely",
+   "repairPlug": {
+    "v": null,
+    "level": "unknown",
+    "src": [
+     "U-con"
+    ],
+    "note": "Not in the American list of repair plugs. No list for the UK car was found."
+   },
+   "drawn": true,
+   "level": "likely",
+   "src": [
+    "B",
+    "P"
+   ],
+   "homeRepair": true,
+   "moreWires": true
+  },
+  "rear door window right": {
+   "name": "Window motor lead, right rear door",
+   "area": "doors",
+   "passes": [
+    "window-rear-right"
+   ],
+   "cut": [
+    "Window of this door."
+   ],
+   "wires": [
+    {
+     "colour": "YEL/BLU",
+     "job": "window supply"
+    }
+   ],
+   "wireSize": null,
+   "plugs": [
+    "10-pin plug at the foot of the centre pillar on the American car"
+   ],
+   "harness": "32753-SAA-E10",
+   "harness_level": "likely",
+   "repairPlug": {
+    "v": null,
+    "level": "unknown",
+    "src": [
+     "U-con"
+    ],
+    "note": "Not in the American list of repair plugs. No list for the UK car was found."
+   },
+   "drawn": true,
+   "level": "likely",
+   "src": [
+    "B",
+    "P"
+   ],
+   "homeRepair": true,
+   "moreWires": true,
+   "wiresFrom": "Honda diagram for the 2002-2005 car"
+  },
+  "rear door lock right": {
+   "name": "Door lock lead, right rear door",
+   "area": "doors",
+   "passes": [
+    "locking"
+   ],
+   "cut": [
+    "Lock of this door."
+   ],
+   "wires": [],
+   "wireSize": null,
+   "plugs": [
+    "10-pin plug at the foot of the centre pillar on the American car"
+   ],
+   "harness": "32753-SAA-E10",
+   "harness_level": "likely",
+   "repairPlug": {
+    "v": null,
+    "level": "unknown",
+    "src": [
+     "U-con"
+    ],
+    "note": "Not in the American list of repair plugs. No list for the UK car was found."
+   },
+   "drawn": true,
+   "level": "likely",
+   "src": [
+    "B",
+    "P"
+   ],
+   "homeRepair": true,
+   "moreWires": true
+  },
+  "rear door speaker right": {
+   "name": "Speaker lead, right rear door",
+   "area": "doors",
+   "passes": [
+    "radio"
+   ],
+   "cut": [
+    "Speaker of this door."
+   ],
+   "wires": [],
+   "wireSize": null,
+   "plugs": [
+    "10-pin plug at the foot of the centre pillar on the American car"
+   ],
+   "harness": "32753-SAA-E10",
+   "harness_level": "likely",
+   "repairPlug": {
+    "v": null,
+    "level": "unknown",
+    "src": [
+     "U-con"
+    ],
+    "note": "Not in the American list of repair plugs. No list for the UK car was found."
+   },
+   "drawn": true,
+   "level": "likely",
+   "src": [
+    "B",
+    "P"
+   ],
+   "homeRepair": true,
+   "moreWires": true
+  },
+  "rear door switches right": {
+   "name": "Window switch lead, right rear door",
+   "area": "doors",
+   "passes": [
+    "window-rear-right"
+   ],
+   "cut": [
+    "The window switch in this door."
+   ],
+   "wires": [],
+   "wireSize": null,
+   "plugs": [
+    "10-pin plug at the foot of the centre pillar on the American car"
+   ],
+   "harness": "32753-SAA-E10",
+   "harness_level": "likely",
+   "repairPlug": {
+    "v": null,
+    "level": "unknown",
+    "src": [
+     "U-con"
+    ],
+    "note": "Not in the American list of repair plugs. No list for the UK car was found."
+   },
+   "drawn": true,
+   "level": "likely",
+   "src": [
+    "B",
+    "P"
+   ],
+   "homeRepair": true,
+   "moreWires": true
+  },
+  "map lamps": {
+   "name": "Map lamp lead",
+   "area": "dash",
+   "passes": [
+    "room-lamps"
+   ],
+   "cut": [
+    "Front map lamps."
+   ],
+   "wires": [],
+   "wireSize": null,
+   "plugs": [],
+   "harness": "32156-SAA-901",
+   "harness_level": "likely",
+   "repairPlug": {
+    "v": null,
+    "level": "unknown",
+    "src": [
+     "U-con"
+    ],
+    "note": "Not in the American list of repair plugs. No list for the UK car was found."
+   },
+   "drawn": true,
+   "level": "likely",
+   "src": [
+    "U",
+    "P"
+   ],
+   "homeRepair": true,
+   "moreWires": true
+  },
+  "ceiling lamp": {
+   "name": "Ceiling lamp lead",
+   "area": "dash",
+   "passes": [
+    "room-lamps"
+   ],
+   "cut": [
+    "Ceiling lamp."
+   ],
+   "wires": [],
+   "wireSize": null,
+   "plugs": [],
+   "harness": "32156-SAA-901",
+   "harness_level": "likely",
+   "repairPlug": {
+    "v": null,
+    "level": "unknown",
+    "src": [
+     "U-con"
+    ],
+    "note": "Not in the American list of repair plugs. No list for the UK car was found."
+   },
+   "drawn": true,
+   "level": "likely",
+   "src": [
+    "U",
+    "P"
+   ],
+   "homeRepair": true,
+   "moreWires": true
+  },
+  "front wiper motor": {
+   "name": "Front wiper motor",
+   "area": "behind the engine",
+   "passes": [
+    "wiper-front"
+   ],
+   "cut": [
+    "Front wipers."
+   ],
+   "wires": [],
+   "wireSize": null,
+   "plugs": [
+    "5-pin plug on the motor"
+   ],
+   "harness": "32200-SAA-E14",
+   "harness_level": "likely",
+   "repairPlug": {
+    "v": null,
+    "level": "unknown",
+    "src": [
+     "U-con"
+    ],
+    "note": "Not in the American list of repair plugs. No list for the UK car was found."
+   },
+   "drawn": true,
+   "level": "likely",
+   "src": [
+    "M-bay",
+    "US08"
+   ],
+   "homeRepair": true,
+   "moreWires": true
+  },
+  "G202": {
+   "name": "Front earth point, on the front panel",
+   "area": "engine bay front",
+   "passes": [],
+   "cut": [],
+   "wires": [],
+   "wireSize": null,
+   "plugs": [
+    "2 rings under a bolt"
+   ],
+   "harness": "32200-SAA-E14",
+   "harness_level": "certain",
+   "repairPlug": {
+    "v": "No plug. Clean the ring and the bolt.",
+    "level": "likely",
+    "src": [
+     "MOD"
+    ]
+   },
+   "drawn": true,
+   "level": "likely",
+   "src": [
+    "M-bay"
+   ],
+   "homeRepair": true,
+   "moreWires": true
+  },
+  "G301": {
+   "name": "Front earth point, left",
+   "area": "engine bay front",
+   "passes": [
+    "side-front-left",
+    "radiator-fan",
+    "ac-fan"
+   ],
+   "cut": [
+    "Left front side lamp.",
+    "Both cooling fans."
+   ],
+   "wires": [],
+   "wireSize": null,
+   "plugs": [
+    "5 rings under a bolt"
+   ],
+   "harness": "32200-SAA-E14",
+   "harness_level": "certain",
+   "repairPlug": {
+    "v": "No plug. Clean the ring and the bolt.",
+    "level": "likely",
+    "src": [
+     "MOD"
+    ]
+   },
+   "drawn": true,
+   "level": "likely",
+   "src": [
+    "M-bay",
+    "M-ext",
+    "M-ac",
+    "M-fan"
+   ],
+   "homeRepair": true,
+   "moreWires": true
+  },
+  "front door switch right": {
+   "name": "Door switch, right front door",
+   "area": "cabin floor",
+   "passes": [
+    "room-lamps"
+   ],
+   "cut": [
+    "Room lamps do not come on with this door."
+   ],
+   "wires": [],
+   "wireSize": null,
+   "plugs": [
+    "1-pin plug on the switch"
+   ],
+   "harness": "32107-SAA-E24 or 32107-SAA-E25",
+   "harness_level": "likely",
+   "repairPlug": {
+    "v": null,
+    "level": "unknown",
+    "src": [
+     "U-con"
+    ],
+    "note": "Not in the American list of repair plugs. No list for the UK car was found."
+   },
+   "drawn": true,
+   "level": "likely",
+   "src": [
+    "M-floor",
+    "US08",
+    "M-gauge"
+   ],
+   "homeRepair": true,
+   "moreWires": true
+  },
+  "rear door switch right": {
+   "name": "Door switch, right rear door",
+   "area": "boot",
+   "passes": [
+    "room-lamps"
+   ],
+   "cut": [
+    "Room lamps do not come on with this door."
+   ],
+   "wires": [],
+   "wireSize": null,
+   "plugs": [
+    "1-pin plug on the switch"
+   ],
+   "harness": "32107-SAA-E24 or 32107-SAA-E25",
+   "harness_level": "likely",
+   "repairPlug": {
+    "v": null,
+    "level": "unknown",
+    "src": [
+     "U-con"
+    ],
+    "note": "Not in the American list of repair plugs. No list for the UK car was found."
+   },
+   "drawn": true,
+   "level": "likely",
+   "src": [
+    "M-floor",
+    "US08",
+    "M-gauge"
+   ],
+   "homeRepair": true,
+   "moreWires": true
+  },
+  "front door switch left": {
+   "name": "Door switch, left front door",
+   "area": "cabin floor",
+   "passes": [
+    "room-lamps"
+   ],
+   "cut": [
+    "Room lamps do not come on with this door."
+   ],
+   "wires": [],
+   "wireSize": null,
+   "plugs": [
+    "1-pin plug on the switch"
+   ],
+   "harness": "32107-SAA-E24 or 32107-SAA-E25",
+   "harness_level": "likely",
+   "repairPlug": {
+    "v": null,
+    "level": "unknown",
+    "src": [
+     "U-con"
+    ],
+    "note": "Not in the American list of repair plugs. No list for the UK car was found."
+   },
+   "drawn": true,
+   "level": "likely",
+   "src": [
+    "M-floor",
+    "US08",
+    "M-gauge"
+   ],
+   "homeRepair": true,
+   "moreWires": true
+  },
+  "rear door switch left": {
+   "name": "Door switch, left rear door",
+   "area": "boot",
+   "passes": [
+    "room-lamps"
+   ],
+   "cut": [
+    "Room lamps do not come on with this door."
+   ],
+   "wires": [],
+   "wireSize": null,
+   "plugs": [
+    "1-pin plug on the switch"
+   ],
+   "harness": "32107-SAA-E24 or 32107-SAA-E25",
+   "harness_level": "likely",
+   "repairPlug": {
+    "v": null,
+    "level": "unknown",
+    "src": [
+     "U-con"
+    ],
+    "note": "Not in the American list of repair plugs. No list for the UK car was found."
+   },
+   "drawn": true,
+   "level": "likely",
+   "src": [
+    "M-floor",
+    "US08",
+    "M-gauge"
+   ],
+   "homeRepair": true,
+   "moreWires": true
   }
  },
  "buy": [

@@ -28,7 +28,7 @@ const egrPad: Box[] = [[1.461, 0.678, 0.258, 1.547, 0.697, 0.350]], egrFoot: Box
 const mountRight: Box[] = [[1.312, 0.550, 0.415, 1.458, 0.636, 0.524]], idler: Box[] = [[1.399, 0.459, 0.338, 1.479, 0.539, 0.365]]
 const clutch: Box[] = [[1.504, 0.229, 0.336, 1.618, 0.344, 0.381]], sealBolt: Box[] = [[1.339, 0.469, 0.337, 1.366, 0.497, 0.350]]
 const upperRail: Box[] = [[0.908, 0.663, 0.627, 1.397, 0.939, 0.775]], lampPanel: Box[] = [[1.390, 0.595, 0.459, 1.640, 0.839, 0.714]]
-const sideSensor: Box[] = [[-0.275, 0.459, 0.683, -0.225, 0.525, 0.709]], frontSensor: Box[] = [[1.548, 0.475, 0.540, 1.597, 0.525, 0.580]]
+const sideSensor: Box[] = [[-0.268, 0.262, 0.641, -0.206, 0.296, 0.655], [-0.284, 0.245, -0.655, -0.222, 0.279, -0.641]], frontSensor: Box[] = [[1.548, 0.475, 0.540, 1.597, 0.525, 0.580]]
 const frontDoor: Box[] = [[-0.155, 0.520, 0.690, 0.785, 0.920, 0.775]], rearDoor: Box[] = [[-1.017, 0.535, 0.690, -0.258, 0.880, 0.768]]
 const dipstickRing: Box[] = [[1.505, 0.362, 0.141, 1.520, 0.373, 0.157]]
 const rodDriver: Box[] = [[1.133, 0.972, 0.370, 1.162, 0.988, 0.562]], rodPassenger: Box[] = [[1.151, 0.976, 0.079, 1.249, 0.990, 0.375]]
@@ -298,7 +298,7 @@ export const BAY: Pieces = {
   impactSensor: only('impactSensor', {
     '77930SELN81': { cut: frontSensor },
     '77940SELN81': { cut: flip(frontSensor) },
-    '77970SAAN92': { cut: [...sideSensor, ...flip(sideSensor)], names: [''] },
+    '77970SAAN92': { cut: sideSensor, names: [''] },
   }),
   headlampAdjusters: {
     '33130SJKJ01': { names: ['lamp-motor'] },

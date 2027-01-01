@@ -7,6 +7,7 @@
 import * as THREE from 'three'
 import { floorTop, rest } from '../chassis/geo'
 import type { V3 } from '../../geo/mech'
+import { buildLinkWires } from './linkShapes'
 import { conduit, curve, note, pack, plug, ring, stand, taped, tint, wire } from './kit'
 type G = THREE.BufferGeometry
 
@@ -77,9 +78,10 @@ export function buildFloorWires() {
       codes.forEach((c, i) => { const o = (i - (codes.length - 1) / 2) * 3.6; s.push(wire(run.map(([a, b, d]) => [a, b, d + o]), c, 1.4, 12, c.includes('/') ? 6 : 4)) })
       const M = stand(at, [-1, 0, 0], [0, 1, 0]); for (const g of plug(ways, hex)) s.push(g.scale(0.72, 0.72, 0.72).applyMatrix4(M)); note(id + name, [[476, back[0][1], k * z], ...run, at], at, [...codes])
     }
-    // foot of the centre pillar: on from the loose ends of the airbag control unit's leads, over the sill, to the belt tensioner and the side crash sensor
-    const over: V3[] = [[-200, 230.3, k * 640], [-203, 233.6, k * 642.6], [-207, 240, k * 643.9], [-214, 262, k * 643.9], [-219, 290, k * 643.9], [-223, 312, k * 643.9], [-226, 322, k * 645.5], [-233, 333, k * 652], [-248, 336.5, k * 669]] // up inside the trim, over the sill under its top, and in behind the pillar's cover through the notches in interior/Shell.tsx
-    const ten: V3[] = [...over, [-276, 350, k * 684], [-291, 359, k * 687], [-291, 366, k * 688]], sen: V3[] = [...over.map(([a, b, c]): V3 => [a + 7, b, c]), [-214, 350, k * 694], [-204, 400, k * 700], [-222, 448, k * 697], [-250, 462, k * 695]]
+    // foot of the centre pillar: on from the loose ends of the airbag control unit's leads, over the sill to the belt tensioner and along it to the side crash sensor
+    const over: V3[] = [[-200, 230.3, k * 640], [-201, 236, k * 642.6], [-201, 262, k * 643.4], [-203, 290, k * 643.4], [-214, 312, k * 643.9], [-226, 322, k * 645.5], [-233, 333, k * 652], [-248, 336.5, k * 669]] // up inside the trim, over the sill under its top, and in behind the pillar's cover through the notches in interior/Shell.tsx
+    const ten: V3[] = [...over, [-276, 350, k * 684], [-291, 359, k * 687], [-291, 366, k * 688]], // the sensor is low on the sill's inner wall (interior/dash/sensors.ts SIDE), its plug to the front on the right and to the rear on the left
+      sen: V3[] = R ? [[-193, 230.3, 640], [-189, 236, 643.5], [-186, 252, 646], [-190, 270, 648], [-199, 278, 648.5], [-207, 279, 648.5]] : [[-193, 230.3, -640], [-205, 234, -643], [-225, 236, -645.5], [-262, 236, -646.5], [-285, 240, -647.5], [-296, 251, -648.5], [-292, 261, -648.5], [-283, 262, -648.5]]
     for (const p of [ten, sen]) s.push(tint(new THREE.TubeGeometry(curve(p), 30, 2.2, 5), yellow))
     note('tensioner ' + name, ten, ten[ten.length - 1]); note('crash sensor ' + name, sen, sen[sen.length - 1])
     // earth point behind the pillar: ringed sleeve on the harness, eyelets on one bolt in the sill's inner wall
@@ -91,5 +93,5 @@ export function buildFloorWires() {
     }
     note(R ? 'G502' : 'G501', [[gx, gy, k * 652], [gx + 14, gy + 10, z0], [gx + 30, h2, z0]], [gx, gy, k * 652])
   }
-  return { s: pack(s), m: pack(m) }
+  return { s: pack(s), m: pack(m), links: buildLinkWires() }
 }

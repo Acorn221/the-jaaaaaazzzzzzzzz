@@ -9,7 +9,7 @@ import * as THREE from 'three'
 import { cyl, type V2, type V3 } from '../../geo/mech'
 import { ENGINE_AT } from '../../data/layout'
 import { BAY } from '../bay/layout'
-import { TERMINAL, type Socket } from '../engine/bolton/sockets'
+import { SOCKET, TERMINAL, type Socket } from '../engine/bolton/sockets'
 import { BATTERY, DASHBOX, ECU, FUSEBOX, GROMMET } from './anchors'
 import { band, blade, conduit, FUSE, note, pack, plug, ring, slab, socket, stand, taped, tint, ways, wire } from './kit'
 
@@ -168,6 +168,9 @@ export function buildBodyElectrics() {
   lead('radiator fan', [1690, 612, -30], [0, 1, 0], [-1, 0, 0], ['BLU/BLK', 'BLK'], [[1682, 640, -16], [1674, 643, 40], [1674, 645, 110], [1676, 645, 160]], '#26292d') // radiator fan
   // A/C pressure switch, plugged in from above; pin 1 BLU to the A/C switch, pin 2 BLU/WHT to the ECM [MANUAL, European A/C diagram]. The switch and its socket belong to the A/C pipes; route EST
   lead('ac pressure switch', [1748, 379, 360], [0, 1, 0], [-1, 0, 0], ['BLU', 'BLU/WHT'], [[1748, 412, 360], [1746, 440, 350], [1746, 520, 352], [1748, 600, 360], [1752, 634, 376]], '#26292d', false)
+  // A/C compressor clutch. DRAWING (right-hand drive car): this harness, not the engine's, sends a long lead past the right end of the radiator down to one plug; that it is the compressor's is RELATED (Honda 2008 US manual, picture G05456552).
+  // Colour MANUAL. Way EST: down between the radiator's end and the side rail, then back under the alternator and inboard of the A/C pipes. The compressor brings its own socket (loomShapes.ts)
+  lead('compressor clutch', SOCKET.compressorClutch.at.map((v, i) => v + ENGINE_AT[i] * 1000) as V3, SOCKET.compressorClutch.dir, [0, 1, 0], ['BLU/RED'], [[1537, 367, 262], [1537, 374, 240], [1546, 394, 220], [1565, 401, 213], [1586, 396, 213], [1610, 392, 225], [1645, 400, 285], [1690, 415, 355], [1700, 460, 370], [1700, 570, 370], [1706, 605, 383], [1720, 622, 402], [1729, 628, 404]], '#26282b', false)
   // ABS. MANUAL drawing: a large plug on a branch of its own, which rises from the front run beside G201 to where the unit stands; and on each side a small lead to a plug on the inner wing ahead of the strut tower.
   // The drawing names none of the three: that they are the unit's and the front sensors' is EST. The unit's plug belongs to it (bay/abs.ts), so only the sleeve over its tail is drawn here
   const ABS: V3[] = [[1583, 659.5, 417], [1581.4, 659.5, 408], [1579, 656, 395], [1584, 645, 388], [1597, 632, 392], [1614, 621, 408], [1632, 614, 432], [1646, 613, 456], [1660, 614.5, 464]]

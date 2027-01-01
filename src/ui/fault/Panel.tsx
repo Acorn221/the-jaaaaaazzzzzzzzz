@@ -7,7 +7,7 @@ import { pickWire, useWiring } from '../wiring/state'
 import { BoxMap } from './BoxMap'
 import { BOX, SLOT, SLOTS, type BoxId } from './boxes'
 import { DATA } from './load'
-import { AREAS, amps, buy, called, CHEWED, colour, COVER, drawn, FAN, fansOwn, guessed, beside, both, NOT_HOME, OLDER, mend, order, PLACE, plain, question, redLines, SAME, slotLines, shared, unsure, wanted, WIRES, type Cover, type Step } from './model'
+import { AREAS, amps, buy, called, cards, CHEWED, colour, COVER, drawn, FAN, fansOwn, guessed, beside, both, NOT_HOME, OLDER, mend, order, PLACE, plain, question, redLines, SAME, slotLines, shared, unsure, wanted, WIRES, type Cover, type Step } from './model'
 import { circuitOf } from './problems'
 import { goTo, leave, show, useCover, useFault } from './state'
 import { Worn, WornStop } from '../wrong/Worn'
@@ -61,7 +61,7 @@ function Walk({ id, onBack, onClose }: Props) {
   const lit = asks || first ? null : other ?? s.slot ?? null, box = asks || !first && s.fuse?.box === 'cabin' ? 'cabin' as const : lit ? SLOT.get(lit)?.box ?? null : null, runs = first ? '' : (s.runs ?? []).join('|'), part = first || box ? null : s.part ?? null, side = part?.side, pid = part?.id, name = part?.name, at = part?.at
   useEffect(() => { show({ lit, box, runs: runs ? runs.split('|') : null, part: pid ? { id: pid, side, name, at } : null }) }, [lit, box, runs, pid, side, name, at])
   const to = (k: number) => { setOther(null); setN(k) }, back = () => { if (n) to(n - 1); else if (dead !== null) setDead(null); else onBack() }
-  const see = box ? () => goTo({ box }, doors(box)) : s.runs?.length ? () => goTo({ runs: s.runs!, plug: s.plug }, s.runs!.some(r => /headlamp|front run bay|fan|G201|battery/.test(r)) ? ['bonnet'] : []) : part ? () => goTo({ part }, opens(part.id)) : null
+  const see = box ? () => goTo({ box }, doors(box)) : s.runs?.length ? () => goTo({ runs: s.runs!, plug: s.plug }, under(s.runs!)) : part ? () => goTo({ part }, opens(part.id)) : null
   if (others && first) return <Frame title={c.name} at={id} onBack={onBack} onClose={onClose}>
     <p className="answer">{others.length > 1 ? 'Does any of these still work?' : still(others[0])}</p>
     {others.length > 1 && <ul>{others.map(o => <li key={o}>{o}</li>)}</ul>}
@@ -89,11 +89,15 @@ function Walk({ id, onBack, onClose }: Props) {
   </Frame>
 }
 
+const under = (runs: string[]): Opening[] => (runs.some(r => /headlamp|front run bay|fan|G201|G202|G301|battery|x-wing|front wiper|compressor/.test(r)) ? ['bonnet'] : [])
+/** Runs that bring the supply to the cabin box: not what one of its fuses feeds, but for the two circuits that go back out through them */
+const SUPPLY = new Set(['x-wing-right', 'x-bulkhead-right'])
 function Boxes({ q, onBack, onClose }: Props) {
   const first = wanted(q, D), two = !!shared(q, D), [box, setBox] = useState<BoxId>(first.box), [asked, setKey] = useState<string | null>(first.key ?? null), cover = useCover(s => s.cover), asks = box === 'cabin' && cover === null, older = box === 'cabin' && cover === 23, key = older ? asked?.replace('cabin29', 'cabin23') ?? null : asked // the number that was typed, in one's own box
-  useEffect(() => { show({ lit: asks || older ? null : key, box }) }, [key, box, asks, older])
   useEffect(() => { useFault.setState({ tap: k => { if (useCover.getState().cover) setKey(k); else if (k.startsWith('bonnet') || k.includes(':bonnet:') || useCover.getState().cover === 0) setKey(k) } }); return () => useFault.setState({ tap: null }) }, [])
   const s = key ? SLOT.get(key) ?? { key, no: key.split(':')[1], kind: 'fuse' as const, where: '' } : undefined, f = key ? D.fuses[key] : undefined, relays = Object.values(D.relays).filter(r => r.slot === key && key), circuits = D.circuits.filter(c => (key && f?.circuits.includes(c.id)) || relays.length && c.relays.some(r => relays.some(x => D.relays[r.id] === x)))
+  const wires = key ? drawn([...new Set(circuits.flatMap(c => c.route.runs.filter(r => box === 'bonnet' || !SUPPLY.has(r) || c.id === 'wiper-front' || c.id === 'washers')))]).join('|') : '', [wired, setWired] = useState<string | null>(null), on = !!key && wired === key
+  useEffect(() => { show({ lit: asks || older ? null : key, box, runs: on && wires ? wires.split('|') : null }) }, [key, box, asks, older, on, wires])
   const head = box === 'bonnet' ? 'bonnet:' : older ? 'cabin23:' : 'cabin29:', numbers = (older ? Object.keys(D.fuses) : SLOTS.filter(x => x.kind === 'fuse').map(x => x.key)).filter(k => k.startsWith(head)).sort((a, b) => +a.split(':')[1] - +b.split(':')[1])
   const change = (b: BoxId) => { setBox(b); setKey(null) }
   return <Frame title="Fuses and relays" at={key ?? box} onBack={key ? () => setKey(null) : onBack} onClose={onClose}>
@@ -111,7 +115,9 @@ function Boxes({ q, onBack, onClose }: Props) {
       <p className="answer">{s.kind === 'fuse' ? `${called({ box, no: s.no })}${f && amps(f) ? `, ${amps(f)}` : ''}` : relays.length ? relays.map(r => r.name).join(', ') : 'Relay place'}{(box === 'cabin' || (f ?? relays[0])?.level !== 'certain') && <Est of={s.kind === 'fuse' ? 'Number estimated' : 'Position estimated'} />}</p>
       {two && key === first.key && both(q, key!, D) && <p>{both(q, key!, D)}</p>}
       {s.where && <p className="big">{cap(s.where)}.</p>}
-      <Show go={() => goTo({ box }, doors(box))} />
+      <Show go={() => (on ? goTo({ runs: wires.split('|') }, under(wires.split('|'))) : goTo({ box }, doors(box)))}>{on ? 'Show me the wires' : undefined}</Show>
+      {wires && <button type="button" className="btn wires" aria-pressed={on} onClick={() => setWired(on ? null : key)}>{on ? 'Hide its wires' : 'Show its wires'}</button>}
+      {on && <><Est of="Route estimated" /><p className="care">{WIRES} {cards(wires.split('|'))}</p></>}
       {fansOwn(s.key) && <p className="care">{FAN}</p>}
       {slotLines(s.kind, s.key, f?.warning, circuits).map(t => <p key={t} className="care">{t}</p>)}
       {f && <><p><b>Feeds</b></p><ul>{f.feeds.map(x => <li key={x}>{x}</li>)}</ul></>}

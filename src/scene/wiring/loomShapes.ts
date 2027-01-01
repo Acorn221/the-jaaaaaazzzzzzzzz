@@ -30,7 +30,7 @@ interface Lead {
   /** Honda connector number */ id: string
   /** component it plugs into, and that component's own explode offset */ on: PartId; ex: V3
   at: V3; dir: V3; lock: V3; wires: string[]; via: V3[]; front?: boolean; body?: string
-  /** cream sleeve over the branch */ sleeve?: boolean; /** ribbed sleeve with pale clips */ ribbed?: boolean
+  /** cream sleeve over the branch */ sleeve?: boolean; /** ribbed sleeve with pale clips */ ribbed?: boolean; /** the harness half is not drawn here */ socketOnly?: boolean
   /** sensor body drawn with the socket, where the component does not already have one */ extra?: () => [G[], G[], G[]?]
   /** the plug lies in the cabin, on the console's side of the floor; the third list of `extra` is the lead there */ cabin?: boolean
 }
@@ -93,7 +93,7 @@ function leads(): Lead[] {
     { id: 'oil pressure switch', on: 'block', ex: [0, 0.18, 0], at: [98, 58, -22], dir: [1, 0, 0], lock: [0, 1, 0], wires: ['YEL/RED'], front: true, via: [[124, 62, -24], [130, 130, -44], [128, 138, -46], [120, 148, -48]], extra: () => hexBody([98, 58, -22], [1, 0, 0], 12, 18) },
     { id: 'C122', on: 'alternator', ex: [0.45, 0.12, 0.28], at: [162, 204, 80], dir: [0, 0, -1], lock: [0, 1, 0], wires: ['WHT/GRN', 'BLK/YEL', 'WHT/BLU', 'WHT/RED'], front: true, via: [[158, 206, 48], [142, 180, 30], [122, 147, 2]] },
     { id: 'starter solenoid', on: 'starter', ex: [0.3, 0.02, 0.05], at: [143, 112, -76], dir: [0, 0, 1], lock: [1, 0, 0], wires: ['BLK/WHT'], front: true, via: [[143, 118, -46], [136, 138, -56], [121, 149, -70]] },
-    { id: 'compressor clutch', on: 'compressor', ex: [0.45, -0.02, 0.28], ...SOCKET.compressorClutch, lock: [0, 1, 0], wires: ['RED'], front: true, via: [[136, 4, 138], [143, 18, 128], [144, 36, 126], [142, 56, 120], [128, 72, 92], [124, 110, 58], [125, 143, 4]] },
+    { id: 'compressor clutch', on: 'compressor', ex: [0.45, -0.02, 0.28], ...SOCKET.compressorClutch, lock: [0, 1, 0], wires: ['BLU/RED'], front: true, via: [], socketOnly: true }, // its plug and lead are on the engine bay harness (bodyShapes.ts)
     { id: 'C103', on: 'gearCase', ex: [0, 0, -0.8], at: [-238, 90, -212], dir: [0, 1, 0], lock: [0, 0, -1], wires: ['BLK/YEL', 'BLU/WHT', 'BLK'], via: [[-238, 119, -208], [-212, 156, -180], [-120, 262, -190], [-52, 330, -226], [-14, 368, -222]], extra: () => [[tint(cyl(12, 26, 'y', [-238, 62, -212], 12, 20), DARK)], []] },
     { id: 'reversing lamp switch', on: 'gearCase', ex: [0, 0, -0.8], at: SWITCH, dir: SWITCH_DIR, lock: [1, 0, 0], wires: ['GRN/WHT', 'YEL'], via: [[SWITCH[0] - 2, SWITCH[1] + 29, SWITCH[2] + 4], [-2, 190, -374], [-6, 300, -300], [-10, 364, -222]], extra: () => hexBody(SWITCH, SWITCH_DIR, 11, 18) },
     // Four wires on the front sensor: confirmed (36531-PWE-E01). Its lead's route up to the engine harness is UNPROVEN on the manual car, taken from
@@ -119,8 +119,9 @@ const travel = (on: PartId, e: V3): V3 => (LEANS.has(on) ? [...up(e[0], e[1]), e
 export function buildLoom() {
   const fixed: G[] = [], frontG: G[] = [], brass: G[] = [], cabinL: G[] = [], cabinS: G[] = [], sockets = new Map<string, { on: PartId; ex: V3; front: boolean; p: G[]; m: G[] }>()
   for (const l of leads()) {
-    note(l.id, [l.at, ...l.via], l.at, l.wires)
+    if (!l.socketOnly) note(l.id, [l.at, ...l.via], l.at, l.wires)
     const into = l.cabin ? cabinL : l.front ? frontG : fixed, n = l.wires.length, M = stand(l.at, l.dir, l.lock), body = l.body ?? DARK
+    if (!l.socketOnly) {
     into.push(...plug(n, body).map(g => g.applyMatrix4(M)))
     const [c, ...rest] = l.via, v = new THREE.Vector3(), r = 1.1 + Math.sqrt(n) * 1.05
     ways(n).forEach(([x, z], i) => { // each wire leaves its seal, then gathers into the taped branch
@@ -129,6 +130,7 @@ export function buildLoom() {
     })
     into.push(...(l.ribbed ? [conduit([c, ...rest], 5.5), ...[0.52, 0.8].map(t => band([c, ...rest], t, 6.6, 7, '#d9d8c4'))] : [taped([c, ...rest], r)]))
     if (l.sleeve) into.push(wire([c, ...rest], 'CREAM', r + 1.8, 36, 10), band([c, ...rest], 0.03, r + 2.2, 6), band([c, ...rest], 0.95, r + 2.2, 8)) // PHOTO, same car: only the front coil of cylinder 1 has it
+    }
     const key = l.on + l.ex.join(), s = sockets.get(key) ?? { on: l.on, ex: l.ex, front: !!l.front, p: [], m: [] }; sockets.set(key, s)
     const [p, m] = socket(n, body), [ep, em, ec = []] = l.extra?.() ?? [[], []]
     const own = [...p, ...m].map(g => g.applyMatrix4(M))

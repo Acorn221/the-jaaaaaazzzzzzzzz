@@ -33,3 +33,4 @@
 @media (max-width:900px) and (orientation:portrait){.fault.part{max-height:56dvh;overflow:auto;padding:10px 12px}.fault .nav{bottom:-10px}}
 .hud:has(.fault) .trail{display:none}
 .fault .mark.garage{display:inline-block;margin-top:4px;color:#a3121f;font-size:12.5px;font-weight:600}
+.fault .wires{margin:8px 8px 0 0}
