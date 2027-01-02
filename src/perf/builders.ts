@@ -19,6 +19,7 @@ export const BUILDERS = {
   lampMaps: async () => (await import('../scene/body/lamps/maps')).buildLampMaps,
   engineLoom: async () => (await import('../scene/wiring/loomShapes')).buildLoom,
   bodyElectrics: async () => (await import('../scene/wiring/bodyShapes')).buildBodyElectrics,
+  fuseBoxes: async () => (await import('../scene/wiring/fuseShapes')).buildFuseBoxes,
   floorWires: async () => (await import('../scene/wiring/floorShapes')).buildFloorWires,
   rearWires: async () => (await import('../scene/wiring/rearShapes')).buildRearWires,
   gateWires: async () => (await import('../scene/wiring/rearShapes')).buildGateWires,

@@ -1,24 +1,65 @@
+import css from './fault.css?raw'
+import map from './BoxMap.tsx?raw'
 import panel from './Panel.tsx?raw'
 import { expect, it, test } from 'vitest'
-import type * as THREE from 'three'
-import { buildBodyElectrics } from '../../scene/wiring/bodyShapes'
+import { Color, type BufferGeometry } from 'three'
+import { DASHBOX, FUSEBOX } from '../../scene/wiring/anchors'
+import { FUSE } from '../../scene/wiring/kit'
+import { cellOf, WORDS } from '../../scene/wiring/fuseMarks'
+import { NEUTRAL } from '../../scene/wiring/fuseKit'
+import { buildFuseBoxes, DRAWN, ENDS, RATED } from '../../scene/wiring/fuseShapes'
 import { buildLines } from '../../scene/wiring/view/lines'
 import { near } from '../../scene/fault/Scene'
 import { CARDS } from '../wiring/cards'
-import { BOX, onCar, SLOT, SLOTS } from './boxes'
+import { around, BOX, onCar, SLOT, SLOTS } from './boxes'
 import list from './list.json'
 import { DATA as D } from './load'
 import { FAN, amps, AREAS, beside, BOLTED, buy, colour, fansOwn, fuseCare, garage, LEAVE, mend, order, pick, plain, question, redLines, SAFE, slotLines, steps, unsure, wanted } from './model'
 import { ask, problems } from './problems'
 
+const shapes = buildFuseBoxes()
 test('every slot lies on a fuse or relay of the drawn boxes', () => {
-  const g = buildBodyElectrics(), at = { bonnet: [g.hood, g.hoodM], cabin: [g.dash] }
   for (const s of SLOTS) {
-    if (s.box === 'cabin' && ['7', '8', '20', '22', '23'].includes(s.no) && s.kind === 'fuse') continue // drawn without a fuse
-    const p = onCar(s); let best = 9
-    for (const m of at[s.box] as THREE.BufferGeometry[]) { const a = m.attributes.position; for (let i = 0; i < a.count; i++) best = Math.min(best, Math.hypot(a.getX(i) - p[0], a.getY(i) - p[1], a.getZ(i) - p[2])) }
-    expect(best, s.key).toBeLessThan(0.014)
+    const p = onCar(s), b = shapes[s.box === 'bonnet' ? 'hood' : 'dash'], deep = s.key in DRAWN || s.kind === 'relay' ? 0.001 : 0.012; let best = 9 // an empty place for a fuse lies lower than a fuse's top
+    for (const m of s.kind === 'fuse' ? [b.glass, b.clear, b.metal] : [b.body, b.tray]) { const a = m?.attributes.position; if (a) for (let i = 0; i < a.count; i++) { const q = [a.getX(i) - p[0], a.getY(i) - p[1], a.getZ(i) - p[2]], up = s.box === 'bonnet' ? 1 : 0; if (Math.abs(q[up]) < deep) best = Math.min(best, Math.hypot(...q.filter((_, k) => k !== up))) } }
+    expect(best, s.key).toBeLessThan(s.kind === 'relay' ? Math.hypot(s.w, s.h) / 2000 : Math.hypot(s.w, s.h) / 2000)
   }
+})
+test('every fuse wears the colour of its rating, and one with two ratings in the sources is pale grey without a number', () => {
+  const unsure: string[] = []
+  for (const s of SLOTS) if (s.kind === 'fuse') {
+    const f = D.fuses[s.key], all = f?.ampsAll ?? [], b = shapes[s.box === 'bonnet' ? 'hood' : 'dash'], small = Math.min(s.w, s.h) < 6; if (!all.length) { expect(s.key in DRAWN, s.key).toBe(false); continue }
+    expect([RATED[s.key]].flat(), s.key).toEqual(all); expect(DRAWN[s.key], s.key).toBe(f!.amps ?? null); if (f!.amps == null) unsure.push(s.key)
+    const hex = f!.amps == null ? NEUTRAL : FUSE[f!.amps], [x0, y0, z0, x1, y1, z1] = around(s.key); expect(hex, s.key).toBeTruthy()
+    const inside = (g: BufferGeometry, hue?: Color) => { const a = g.attributes.position, c = g.attributes.color; let n = 0; for (let i = 0; i < a.count; i++) { const x = a.getX(i), y = a.getY(i), z = a.getZ(i); if (x > x0 && x < x1 && y > y0 && y < y1 && z > z0 && z < z1 && (!hue || Math.abs(c.getX(i) - hue.r) + Math.abs(c.getY(i) - hue.g) + Math.abs(c.getZ(i) - hue.b) < 0.01)) n++ } return n }
+    expect(inside(small ? b.glass : b.body, new Color(hex)), s.key).toBeGreaterThan(20)
+    if (small) { expect(inside(b.glass), s.key).toBe(inside(b.glass, new Color(hex))); const a = b.marks.attributes.position, p = onCar(s); let n = 0; for (let i = 0; i < a.count; i += 6) { const c = [0, 1, 2].map(k => [0, 1, 2, 3, 4, 5].reduce((t, j) => t + a.array[(i + j) * 3 + k] / 6, 0)); if (Math.hypot(c[0] - p[0], c[1] - p[1], c[2] - p[2]) < 0.0025) n++ } expect(n, s.key).toBe(f!.amps == null ? 0 : 1) } // one colour only, and its number on top
+  }
+  expect(unsure).toEqual(['bonnet:16', 'cabin29:3']); expect(Object.values(FUSE)).not.toContain(NEUTRAL)
+  for (const hex of [...Object.values(FUSE), 'FUSE[']) { expect(css.toLowerCase()).not.toContain(hex.toLowerCase()); expect(map).not.toContain(hex) } // the flat map gives no fuse a rating's colour
+})
+test('every printed number is nearest to its own fuse', () => {
+  const words = new Map(WORDS.map(w => [cellOf(w).slice(0, 2).map(v => v.toFixed(3)).join(), w])), shown = { bonnet: new Set<string>(), cabin: new Set<string>() }
+  for (const box of ['bonnet', 'cabin'] as const) {
+    const g = shapes[box === 'bonnet' ? 'hood' : 'dash'].marks, a = g.attributes.position, uv = g.attributes.uv, fuses = SLOTS.filter(s => s.box === box && s.kind === 'fuse'), [ox, oy, oz] = box === 'bonnet' ? FUSEBOX.at : DASHBOX.at
+    for (let i = 0; i < a.count; i += 6) {
+      const six = [0, 1, 2, 3, 4, 5].map(k => i + k), mid = (f: (k: number) => number) => six.reduce((t, k) => t + f(k) / 6, 0) * 1000, w = words.get([Math.min(...six.map(k => uv.getX(k))), Math.min(...six.map(k => uv.getY(k)))].map(v => v.toFixed(3)).join())!
+      const x = box === 'bonnet' ? mid(k => oz - a.getZ(k)) : mid(k => a.getZ(k) - oz), y = box === 'bonnet' ? mid(k => a.getX(k) - ox) : mid(k => oy - a.getY(k))
+      const far = fuses.map(s => ({ s, d: Math.hypot(Math.max(0, Math.abs(x - s.x) - s.w / 2), Math.max(0, Math.abs(y - s.y) - s.h / 2)) })).sort((p, q) => p.d - q.d); expect(w, `${x} ${y}`).toBeTruthy()
+      if (far[0].d === 0) { expect(Number(w), far[0].s.key).toBe(DRAWN[far[0].s.key]); continue } // on a fuse: its rating
+      expect(far[0].s.no, `${box} ${w}`).toBe(w); expect(far[1].d - far[0].d, `${box} ${w}`).toBeGreaterThan(1); shown[box].add(w)
+    }
+  }
+  expect(shown.cabin.size).toBe(29); expect([...Array(16)].map((_, i) => String(i + 1)).filter(n => !shown.bonnet.has(n))).toEqual(['1'])
+})
+test('the alternator is on the rear screw of the bonnet box, the battery on the one before the steering feed', () => {
+  const x = (i: number) => FUSEBOX.at[0] + ENDS[i][1] / 1000, last = (id: string) => buildLines().find(l => l.id === id)!.p, near = (id: string, i: number) => { const p = last(id); let d = 9; for (let k = 0; k < p.length; k += 3) d = Math.min(d, Math.hypot(p[k] - x(i), p[k + 2] - FUSEBOX.at[2] + ENDS[i][0] / 1000)); return d }
+  expect(near('alternator cable', 0)).toBeLessThan(0.03); expect(near('battery to box', 1)).toBeLessThan(0.03); expect(near('alternator cable', 1)).toBeGreaterThan(0.03); expect(near('battery to box', 0)).toBeGreaterThan(0.03)
+})
+test('nothing of the bonnet box touches its lid, and both boxes stay modest', () => {
+  const lid = (FUSEBOX.at[1] + 0.02 + 0.0110)
+  for (const g of Object.values(shapes.hood)) { const a = g!.attributes.position; for (let i = 0; i < a.count; i++) expect(a.getY(i)).toBeLessThan(lid) }
+  const n = (b: object) => Object.values(b).reduce((s, g) => s + (g ? (g.index?.count ?? g.attributes.position.count) / 3 : 0), 0); expect(n(shapes.hood)).toBeLessThan(30000); expect(n(shapes.dash)).toBeLessThan(45000)
 })
 test('no two slots share a place, and each lies inside the picture', () => {
   for (const s of SLOTS) { const f = BOX[s.box].frame; expect(s.x - s.w / 2 >= f[0] && s.x + s.w / 2 <= f[0] + f[2] && s.y - s.h / 2 >= f[1] && s.y + s.h / 2 <= f[1] + f[3], s.key).toBe(true)

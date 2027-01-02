@@ -4,7 +4,7 @@ import { BOX, SLOTS, type BoxId } from './boxes'
 /** The box from above, or from the front, as the person sees it, with one slot lit. A tap picks the nearest slot. */
 /** `small`: only to show the lit one, with a big number beside it; of the cabin box the part it is in. */
 export function BoxMap({ box, on, unused, pick, small }: { box: BoxId; on: string | null; unused: Set<string>; pick?: (key: string) => void; small?: boolean }) {
-  const b = BOX[box], frame = small && box === 'cabin' && on?.startsWith('cabin29') ? [-86, 2, 172, 52] : b.frame, l = SLOTS.filter(s => s.box === box), at = l.find(s => s.key === on)
+  const b = BOX[box], frame = small && box === 'cabin' && on?.startsWith('cabin29') ? [-90, 5.2, 190, 47.8] : b.frame, l = SLOTS.filter(s => s.box === box), at = l.find(s => s.key === on)
   const tip = at ? [Math.max(frame[0] + 11, Math.min(frame[0] + frame[2] - 11, at.x + (at.x > 0 ? -19 : 19))), at.y + (at.y > frame[1] + frame[3] / 2 ? -14 : 14)] : [0, 0]
   const tap = (e: MouseEvent<SVGSVGElement>) => {
     const r = e.currentTarget.getBoundingClientRect(), k = Math.min(r.width / frame[2], r.height / frame[3]), x = frame[0] + frame[2] / 2 + (e.clientX - r.left - r.width / 2) / k, y = frame[1] + frame[3] / 2 + (e.clientY - r.top - r.height / 2) / k

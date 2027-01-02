@@ -1,3 +1,4 @@
+import { around, PLUGGED } from '../../ui/fault/boxes'
 import type { Box } from '../../ui/find/places'
 import type { Piece, Pieces } from '.'
 
@@ -10,8 +11,8 @@ const along = (r: number, ...p: V3[]): Box[] => p.slice(1).flatMap((b, i) => {
   const a = p[i], n = Math.max(1, Math.ceil(Math.hypot(b[0] - a[0], b[1] - a[1], b[2] - a[2]) / 0.03)), at = (k: number, t: number) => a[k] + (b[k] - a[k]) * t
   return Array.from({ length: n }, (_, j): Box => { const s = j / n, e = (j + 1) / n, lo = (k: number) => Math.min(at(k, s), at(k, e)) - r, hi = (k: number) => Math.max(at(k, s), at(k, e)) + r; return [lo(0), lo(1), lo(2), hi(0), hi(1), hi(2)] })
 })
-/** Fuses inside the car by their number in the box. Same layout as underDash in scene/wiring/bodyShapes.ts, which is likely, not proven. */
-const fuses = (...n: number[]): Piece => ({ guess: true, cut: n.map((k): Box => { const low = k > 21, z = low ? 0.6348 - (k - 22) * 0.01848 : 0.6403 - (k - 1) * 0.00752, y = low ? 0.6622 : 0.6762, h = low ? 0.0032 : 0.007, w = low ? 0.007 : 0.0032; return [0.795, y - h, z - w, 0.807, y + h, z + w] }) })
+/** Fuses inside the car by their number in the box. The numbers are likely, not proven. */
+const fuses = (...n: number[]): Piece => ({ guess: true, cut: n.map(k => around(`cabin29:${k}`)), names: PLUGGED })
 const UNKNOWN: Piece = { says: 'We do not know where this one goes' }
 
 // right-hand side of the car; the left is its mirror image
@@ -105,7 +106,7 @@ export const CABIN: Pieces = {
   },
   fuseBoxCabin: {
     '38235SX8003': { says: 'Kept with the fuses, for pulling them out', at: 'fuseBoxCabin', guess: true },
-    '9820040750': fuses(3, 5, 10, 25, 26),
+    '9820040750': fuses(5, 10, 25, 26),
     '9820041000': fuses(1, 4, 12, 13, 18),
     '9820041500': fuses(2, 11, 14, 24, 27),
     '9820042000': fuses(6, 9, 15, 16, 17, 19, 21, 28, 29),

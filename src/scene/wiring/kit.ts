@@ -116,8 +116,3 @@ export function ring(at: V3, n: V3, out: V3, size = 6, sleeve = '#1b1c1f', nut =
   const e = new THREE.Vector3(0, size * 0.42, R + size * 3.1).applyMatrix4(M)
   return { m, s: [tint(cyl(size * 0.62, size * 1.7, 'z', [0, size * 0.42, R + size * 2.3], size * 0.62, 12), sleeve).applyMatrix4(M)], end: [e.x, e.y, e.z] }
 }
-/** Mini blade fuse, standing on y 0: clear-coloured body with its two test points. 10.9 mm wide (ISO 8820-3 mini). */
-export const blade = (amps: number, x: number, z: number, along: 'x' | 'z'): G[] => {
-  const g = [tint(slab(10.9, 3.7, 0, 8.5, 0.8), FUSE[amps]), ...[-3, 3].map(a => tint(new THREE.BoxGeometry(1.6, 0.4, 1).translate(a, 8.6, 0), '#c9cdd0'))]
-  return g.map(q => (along === 'z' ? q.rotateY(Math.PI / 2) : q).translate(x, 0, z))
-}

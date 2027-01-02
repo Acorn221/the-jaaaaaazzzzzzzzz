@@ -66,7 +66,7 @@ export function FaultScene() {
     wrap.current.matrix.copy(root.matrixWorld); wrap.current.matrixWorldNeedsUpdate = true
     if (!go || done.current === go.n || ++wait.current < 4) return // by then the panel has its new size
     const to = go.to; let space: Box | null = null, place: Place = { area: 'outside', plain: true, from: [0.5, 0.75, 0.8] }
-    if ('box' in to) { space = spaceOf(to.box); place = to.box === 'bonnet' ? { area: 'bay', plain: true, from: [0.9, 1, -0.05] } : { area: 'cabin', plain: true, from: [-1, 0.05, 0.05] } }
+    if ('box' in to) { space = spaceOf(to.box); place = to.box === 'bonnet' ? { area: 'bay', plain: true, from: [0.45, 1, -0.03] } : { area: 'cabin', plain: true, from: [-1, 0.05, 0.05] } }
     else if ('part' in to) {
       const t = TARGETS.get(to.part.id)!; space = placeOf(to.part.at ? { ...to.part, at: undefined } : to.part) // the whole lamp in sight, not only its bulb
       place = /Bulb$/.test(t.id) ? { area: 'bay', plain: true, from: [0.35, 1, -0.25] } : t.place // the bulbs sit in the back of the lamp: from above, with the bonnet open
@@ -77,7 +77,9 @@ export function FaultScene() {
     } else return
     done.current = go.n; if (!space) return
     rig.measure(); eye.copy(camera.position).applyMatrix4(root.matrixWorld.clone().invert())
-    const p = poseFor(space, place, 'box' in to || 'part' in to ? undefined : (eye.toArray() as [number, number, number])), near = 'box' in to ? 0.58 : 1, w = (q: [number, number, number]) => new THREE.Vector3(...q).applyMatrix4(root.matrixWorld).toArray() as [number, number, number]
+    const p = poseFor(space, place, 'box' in to || 'part' in to ? undefined : (eye.toArray() as [number, number, number])), t = Math.tan((p.fov * Math.PI) / 360), far = Math.hypot(...p.at.map((v, k) => v - p.look[k])),
+      // a box fills the free part of the screen, so that the numbers on its fuses can be read
+      near = 'box' in to ? Math.min(1, Math.max(to.box === 'cabin' ? 0.2 : 0.3, 0.1 / (t * rig.free.w * rig.aspect), 0.075 / (t * rig.free.h)) / far) : 1, w = (q: [number, number, number]) => new THREE.Vector3(...q).applyMatrix4(root.matrixWorld).toArray() as [number, number, number]
     rig.fly({ at: w(p.at.map((v, k) => p.look[k] + (v - p.look[k]) * near) as [number, number, number]), look: w(p.look), fov: p.fov }, true)
   })
   // a tap in the damaged cable part: on a line the wiring view picks it; anywhere else on the car, what runs near that place

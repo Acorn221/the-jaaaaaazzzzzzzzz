@@ -56,6 +56,6 @@ export function buildLower() {
     slot: capsule(0.05, 0.0075).rotateY(-Math.PI / 2).rotateZ(0.33).translate(slot[0] - 0.0012, slot[1], slot[2]),
     clips: merge([clip(z0 + 0.03), clip(z1 - 0.03)]),
     // dark housing round the fuse box, so neither it nor the bulkhead shows from below or from the side
-    well: merge([rbox(0.095, 0.003, z1 - z0 + 0.03, 0.001).translate(0.808, 0.617, (z0 + z1) / 2), rbox(0.09, 0.15, 0.003, 0.001).translate(0.812, 0.692, z0 - 0.012), rbox(0.003, 0.15, z1 - z0 + 0.03, 0.001).translate(0.857, 0.692, (z0 + z1) / 2), cyl(0.004, 0.012, 14).rotateZ(Math.PI / 2).translate(0.852, 0.74, z0 + 0.02)]),
+    well: merge([rbox(0.095, 0.003, z1 - z0 + 0.03, 0.001).translate(0.808, 0.617, (z0 + z1) / 2), rbox(0.09, 0.15, 0.003, 0.001).translate(0.812, 0.692, z0 - 0.012), rbox(0.003, 0.19, z1 - z0 + 0.03, 0.001).translate(0.857, 0.712, (z0 + z1) / 2), cyl(0.004, 0.012, 14).rotateZ(Math.PI / 2).translate(0.852, 0.74, z0 + 0.02)]),
   }
 }
